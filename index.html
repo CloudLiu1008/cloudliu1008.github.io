@@ -1,31 +1,2112 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="个人开发项目集：AI 应用、业务系统与数据创作实践。"><meta name="color-scheme" content="dark"><link rel="icon" href="favicon.ico?v=k1" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=k1"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=k1"><meta name="theme-color" content="#121714"><title>Kiwi · 全栈工程师与项目实践</title><style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}body{margin:0;overflow-x:clip;font-family:Arial,"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}a{color:inherit;text-decoration:none}button,summary{cursor:pointer;font:inherit}a,button,summary{touch-action:manipulation}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15;overflow-wrap:anywhere}h1{font-size:clamp(46px,7.6vw,112px);letter-spacing:-.065em;font-weight:600}h2{font-size:clamp(30px,4vw,54px);letter-spacing:-.035em}h3{font-size:26px;letter-spacing:-.02em}p{max-width:65ch}small,.eyebrow,.meta{font-size:12px;letter-spacing:.09em}.wrap{max-width:1440px;margin:auto;padding:0 6%}.top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:30px 0;border-bottom:1px solid var(--line)}.brand{font-weight:700;letter-spacing:-.04em;font-size:23px}.brand b{color:var(--accent)}nav{display:flex;gap:28px;font-size:14px}nav a:hover{color:var(--accent)}.hero{padding:84px 0 70px;position:relative}.eyebrow{display:block;text-transform:uppercase;margin-bottom:26px;color:var(--muted)}.intro{font-size:17px;color:var(--muted);margin-top:30px;max-width:520px;line-height:1.9}.cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;background:var(--ink);color:var(--bg);margin-top:28px;border:1px solid var(--ink);font-size:14px;transition:background .2s,color .2s}.cta:hover{background:var(--accent);color:var(--bg);border-color:var(--accent)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:28px 0 30px}.section-head p{font-size:14px;color:var(--muted)}.filters{display:flex;flex-wrap:wrap;gap:9px;margin:28px 0}.filters button{border:1px solid var(--line);padding:9px 16px;color:var(--ink);background:transparent;border-radius:30px;font-size:13px;min-height:42px}.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.filters button:hover{border-color:var(--accent)}.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.card{min-width:0;border-top:1px solid var(--line);padding:28px 0;transition:border-color .2s}.card:hover{border-color:var(--accent)}.card .meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);margin-bottom:18px}.card p{font-size:15px;line-height:1.85;margin:18px 0;color:var(--muted)}.english{font-size:13px;display:block;color:var(--muted);margin-top:7px;letter-spacing:.03em}.tech{font-size:12px;color:var(--muted)}details{margin-top:20px;font-size:13px;border-top:1px solid var(--line);padding-top:15px}summary{min-height:30px}details p{font-size:13px!important}.status{display:block;margin-top:15px;color:var(--muted);font-size:12px}.about{margin:70px 0 40px;padding:45px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.4fr;gap:40px}.about p{color:var(--muted);font-size:16px;line-height:2}.about .skills{margin-top:20px;color:var(--ink);font-size:14px}footer{border-top:1px solid var(--line);padding:24px 0 36px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:12px}.skip{position:fixed;left:12px;top:-100px;background:var(--ink);color:var(--bg);padding:12px;z-index:9}.skip:focus{top:12px}[hidden]{display:none!important}.visual{overflow:hidden;position:relative;min-height:270px}.orbit{position:absolute;width:290px;height:290px;border:1px solid currentColor;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-28deg);opacity:.65}.orbit:nth-child(2){width:170px}.orbit:nth-child(3){width:70px}.cross{position:absolute;left:50%;top:50%;width:90%;height:1px;background:currentColor;transform:translate(-50%,-50%) rotate(-28deg);opacity:.3}.visual-label{position:absolute;bottom:22px;left:24px;font-size:11px;letter-spacing:.14em}.visual-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:54px;line-height:1;font-weight:700;letter-spacing:-.08em}.hero-text{position:relative;z-index:1}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.editorial{--bg:#f6f5f0;--ink:#242a24;--accent:#42644d;--muted:#65695f;--line:#cccfc4}.editorial .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:50px;align-items:center}.editorial .hero h1{font-size:clamp(42px,6vw,86px)}.editorial .hero h1 span{font-family:Georgia,"SimSun",serif;font-weight:400;color:var(--accent)}.editorial .hero .visual{height:390px;background:#e6e9dc;color:#42644d;border-radius:48% 48% 0 0}.editorial .hero .visual:before{content:"";position:absolute;width:70%;height:70%;border:1px solid #9ba98f;left:15%;top:15%;border-radius:50%}.editorial .card:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:38px;padding-bottom:40px}.editorial .feature-art{background:#e6e9dc;color:#42644d;min-height:300px}.editorial .card:not(:first-child) .feature-art{display:none}.editorial .section-head{border-top:1px solid var(--ink);padding-top:28px}
-.studio{--bg:#121714;--ink:#edf2e8;--accent:#c9ee8d;--muted:#a6b3a8;--line:#344239}.studio .wrap{padding-left:7%;padding-right:7%}.studio .hero{padding-top:80px;padding-bottom:90px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}.studio h1{font-size:clamp(48px,7.2vw,104px)}.studio h1 span{color:var(--accent)}.studio .hero .visual{height:350px;color:var(--accent)}.studio .orbit{border-radius:0;transform:translate(-50%,-50%) rotate(45deg)}.studio .orbit:nth-child(2){transform:translate(-50%,-50%) rotate(25deg)}.studio .orbit:nth-child(3){transform:translate(-50%,-50%) rotate(5deg)}.studio .visual-center{font-size:30px}.studio .projects{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-left:1px solid var(--line)}.studio .card{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px;position:relative;background:#18201b}.studio .card:hover{background:#202c23;border-color:var(--accent)}.studio .feature-art{height:120px;min-height:120px;color:var(--accent);margin-bottom:28px;background:repeating-linear-gradient(0deg,transparent,transparent 23px,#2c392e 24px),repeating-linear-gradient(90deg,transparent,transparent 23px,#2c392e 24px)}.studio .feature-art .orbit{width:80px;height:80px}.studio .feature-art .orbit:nth-child(2){width:50px;height:50px}.studio .feature-art .orbit:nth-child(3){width:20px;height:20px}.studio .feature-art .visual-center{font-size:20px}.studio .feature-art .visual-label,.studio .feature-art .cross{display:none}.studio .card h3{font-size:23px}.studio .cta{background:var(--accent);color:var(--bg);border-color:var(--accent)}.studio .about h2{color:var(--accent)}
-.play{--bg:#f9f8f5;--ink:#26342f;--accent:#215c46;--muted:#5c6961;--line:#cbd5ce}.play .hero{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center;padding-top:68px}.play h1{font-size:clamp(48px,7.4vw,100px)}.play h1 span{background:#deedb7;box-decoration-break:clone;line-height:1.5;padding:0 12px}.play .hero .visual{background:#e6bfae;border-radius:50% 50% 24px 24px;height:340px;transform:rotate(4deg);color:#714329}.play .visual-center{font-size:70px}.play .hero .orbit{border:25px solid currentColor;opacity:.18;width:220px;height:220px}.play .hero .orbit:nth-child(2){width:130px;height:130px}.play .hero .orbit:nth-child(3){display:none}.play .projects{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.play .card{border:1px solid var(--line);border-radius:20px;padding:25px;background:#fff;box-shadow:0 4px 0 #e5e9df}.play .card:nth-child(3n+1){background:#eaf0dc}.play .card:nth-child(3n+2){background:#f1e7df}.play .card:nth-child(3n){background:#e5ecf0}.play .card h3{font-size:24px}.play .feature-art{min-height:90px;height:90px;margin-bottom:24px;color:#425948}.play .feature-art .orbit,.play .feature-art .cross,.play .feature-art .visual-label{display:none}.play .feature-art .visual-center{font-family:Georgia,serif;font-size:72px}.play .cta{border-radius:30px}.play .about{background:#eaf0dc;padding:35px;border:0;border-radius:20px}.play .section-head p{max-width:280px}
-@media(min-width:901px){.play .card:first-child{grid-column:span 2;display:grid;grid-template-columns:.7fr 1fr;gap:30px}.play .card:first-child .feature-art{height:100%;min-height:220px}.play .card:first-child .visual-center{font-size:140px}}
-@media(max-width:1000px){.studio .projects,.play .projects{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .visual{min-width:0}.orbit{width:230px;height:230px}}
-@media(max-width:700px){.wrap,.studio .wrap{padding:0 6%}.top{padding:22px 0;align-items:start}.brand{font-size:20px}nav{gap:14px;font-size:12px}.hero,.editorial .hero,.studio .hero,.play .hero{grid-template-columns:1fr;padding:50px 0 35px;gap:32px}.hero .visual,.editorial .hero .visual,.studio .hero .visual,.play .hero .visual{height:220px;min-height:220px}.intro{font-size:16px;margin-top:20px}.eyebrow{margin-bottom:18px}.projects,.studio .projects,.play .projects{grid-template-columns:1fr}.editorial .card:first-child{grid-template-columns:1fr;gap:24px}.section-head{align-items:start;flex-direction:column;gap:12px}.about{grid-template-columns:1fr;gap:22px;margin-top:45px}.about h2{font-size:32px}footer{flex-direction:column;gap:8px}.card .meta{font-size:11px}.play .hero .visual{max-width:300px;width:90%;margin:0 auto}.play .about{padding:26px}.feature-art{min-height:220px!important}.studio .feature-art,.play .feature-art{min-height:90px!important}.hero h1{letter-spacing:-.06em}}
-@media(prefers-reduced-motion:no-preference){.hero-text{animation:enter .65s ease-out both}.hero>.visual{animation:enter .9s ease-out both}.card{transition:background .2s,border-color .2s}@keyframes enter{from{opacity:.2;translate:0 15px}to{opacity:1;translate:0 0}}} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Kiwi 个人开发项目集：AI 应用、业务系统与数据创作实践。">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1116">
+  <link rel="icon" href="favicon.ico?v=k1" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=k1">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=k1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet">
+  <title>Kiwi：全栈工程师与项目实践</title>
+  <style>
+/* Hallmark · shape: Workbench · genre: modern-minimal · theme: Vantage (deal 3/3, seed full-stack-engineer-portfolio-showcasing-3503·c44142c4·2026-12-08·r0) · draw: d103f7 · redesign: full · copy: verbatim
+ * hero: Stage · nav: banner over a retracting bar · footer: index columns · imagery: 17 existing SVG workflow diagrams · signature: interactive 3D topographic point-cloud canvas with sweep plane and domain layer toggles · vantage: terrain/steel
+ * axes: dark/grotesk-sans/chromatic-lime · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, 17 projects risk crowding the page; moved full archive into scannable ledger rows with native details disclosure while keeping top 3 flagship cases in a focused workbench */
+:root {
+  color-scheme: dark;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(13.5% 0.012 235); --color-paper-2: oklch(17% 0.014 235); --color-paper-3: oklch(21% 0.016 235);
+  --color-ink: oklch(95% 0.006 230); --color-ink-2: oklch(82% 0.012 230); --color-muted: oklch(66% 0.016 230);
+  --color-rule: oklch(27% 0.014 235); --color-rule-2: oklch(34% 0.016 235);
+  --color-accent: oklch(89% 0.19 126); --color-accent-hi: oklch(93% 0.17 126); --color-accent-ink: oklch(19% 0.04 126); --color-focus: oklch(89% 0.19 126);
+  --point-lo: oklch(42% 0.04 245); --point-mid: oklch(70% 0.04 232); --point-hi: oklch(96% 0.02 215);
+  --color-slot: oklch(21% 0.016 235);
+  --color-surface-hover: oklch(20% 0.016 235);
+  --color-canvas-fade: oklch(13.5% 0.012 235 / 0);
+  --font-display: "Geologica", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif; --font-body: "Geologica", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px;
+  --shadow-card: none;
+  --tracking-display: -0.035em; --display-weight: 300;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 700); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 20ch; font-size: var(--text-display); } h2 { max-width: 30ch; font-size: var(--text-section); } h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: 65ch; }
+img, video { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
+.num, .figure, td.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-slot] { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--color-paper-2, var(--color-paper)), var(--color-paper-3, var(--color-paper))); }
+[data-slot] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+[data-slot]:has(> img) > :not(img):not([data-keep]) { display: none !important; }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) { *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+/* photographs: muted con=6 sat=-20 */
+[data-slot] > img { filter: saturate(0.8) contrast(1.06); }
+body {
+  font-weight: 300;
+  font-variation-settings: "SHRP" 0;
+  color: var(--color-ink-2);
+}
 
-.studio .projects,.play .projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border:0}.studio .card,.play .card{display:block!important;border:1px solid var(--line);padding:0;overflow:hidden;grid-column:auto!important}.card-body{padding:28px}.project-image{margin:0;background:#1b302b;overflow:hidden;position:relative}.project-image img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;display:block;transition:transform .6s ease}.project-image figcaption{position:absolute;bottom:12px;right:16px;color:#dceee7;background:#172e27;padding:3px 9px;font-size:11px;border-radius:20px}.card:hover .project-image img{transform:scale(1.035)}.card h4{font-size:12px;letter-spacing:.1em;margin:25px 0 9px;color:var(--ink)}.card .answer{margin:0;font-size:15px}.stack{display:flex;flex-wrap:wrap;gap:7px}.stack span{font-size:12px;border:1px solid var(--line);padding:4px 9px;border-radius:5px}.status{padding-top:16px;border-top:1px solid var(--line);margin-top:24px}.motion-toggle{font:inherit;font-size:12px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 12px;border-radius:20px;cursor:pointer;min-height:36px}.motion-toggle:focus-visible{outline:3px solid var(--accent)}.hero-art .orbit{animation:orbit-spin 14s linear infinite!important}.hero-art .orbit:nth-child(2){animation-duration:10s!important;animation-direction:reverse!important}.hero-art .orbit:nth-child(3){animation-duration:7s!important}.play .hero-art .visual-center{animation:star-turn 16s linear infinite}.hero-art .cross{animation:scan 7s ease-in-out infinite}.hero-art{isolation:isolate}.play .hero-art{animation:bob 5s ease-in-out infinite!important}.studio .hero-art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 39px,#283c30 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,#283c30 40px);z-index:-1}.card.arriving{animation:rise .7s ease-out both}.motion-paused *,.motion-paused *:before,.motion-paused *:after{animation-play-state:paused!important}.motion-paused .project-image img{transition:none}.motion-paused .card:hover .project-image img{transform:none}@keyframes orbit-spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes star-turn{to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes scan{50%{transform:translate(-50%,-50%) rotate(28deg);opacity:.75}}@keyframes bob{50%{transform:translateY(-16px) rotate(-3deg)}}@keyframes rise{from{opacity:.3;translate:0 32px}to{opacity:1;translate:0 0}}@media(max-width:700px){.studio .projects,.play .projects{grid-template-columns:1fr}.card-body{padding:22px}.top{flex-wrap:wrap;gap:12px}.motion-toggle{margin-left:auto}.card h4{margin-top:20px}.play .hero-art{margin-top:16px}}@media(prefers-reduced-motion:reduce){.hero-art,.hero-art *,.play .hero-art,.play .hero-art .visual-center,.card.arriving{animation:none!important}.project-image img{transition:none}.card:hover .project-image img{transform:none}}
-.studio .card[hidden],.play .card[hidden]{display:none!important}body.motion-paused .hero-art,body.motion-paused .hero-art .orbit,body.motion-paused .hero-art .visual-center,body.motion-paused .hero-art .cross{animation-play-state:paused!important}.studio h1.slogan{font-size:clamp(42px,5.6vw,78px);letter-spacing:-.055em;line-height:1.1}.studio h1 .slogan-line{color:var(--ink);font-size:.78em}.signature{font-size:12px;letter-spacing:.12em;color:var(--muted);margin-top:30px;max-width:100%}.signature strong{font-size:22px;color:var(--accent);font-weight:500;letter-spacing:-.03em}.studio .hero{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.profile{margin:30px 0 0}.profile div{padding:12px 0;border-bottom:1px solid var(--line)}.profile dt{font-size:12px;color:var(--muted)}.profile dd{margin:5px 0 0;font-size:15px;overflow-wrap:anywhere}.profile a{text-decoration:underline;text-underline-offset:4px}.skill-heading{font-size:16px;margin-top:25px}.about .skills{margin-top:10px;line-height:1.9}.credits{margin-top:28px;font-size:13px!important}.brand b{font-size:14px;letter-spacing:0}.stack{overflow-wrap:anywhere}@media(max-width:700px){.studio .hero{grid-template-columns:1fr}.studio h1.slogan{font-size:clamp(44px,11vw,70px)}.signature{font-size:10px;letter-spacing:.08em}.signature strong{font-size:19px}}.contact-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}.contact-identity{font-weight:600;white-space:nowrap}.contact-identity span{color:var(--muted);font-weight:400;margin-left:16px}.contact-links{display:flex;flex-wrap:wrap;gap:12px 28px}.contact-links a{display:inline-flex;align-items:center;gap:10px;min-height:36px;color:var(--ink);white-space:nowrap}.contact-links a span{color:var(--muted);font-size:12px}.contact-links a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:5px}@media(max-width:800px){.contact-bar{align-items:flex-start;flex-direction:column;gap:8px}.contact-links{gap:4px 24px}}@media(max-width:400px){.contact-links{flex-direction:column}.contact-links a{font-size:13px}}</style><style>#ambient-terrain{position:fixed;inset:0;width:100%;height:100dvh;z-index:-1;pointer-events:none}
-.studio .hero-art{opacity:.35}
-.studio .hero-text{text-shadow:0 2px 24px #080d0b}
-@media(prefers-reduced-motion:reduce){#ambient-terrain{display:none}}
-</style></head><body class="studio"><canvas id="ambient-terrain" aria-hidden="true"></canvas><a class="skip" href="#work">跳到项目</a><div class="wrap"><header class="top"><a class="brand" href="#">Kiwi<b> / code &amp; craft</b></a><nav aria-label="主导航"><a href="#work">项目</a><a href="#about">关于</a></nav><button class="motion-toggle" type="button" aria-pressed="false">暂停动效</button></header><aside class="contact-bar" aria-label="个人信息与联系方式"><span class="contact-identity">Kiwi <span>男 · 杭州</span></span><div class="contact-links"><a href="mailto:kiwi1008@foxmail.com"><span>邮箱</span> kiwi1008@foxmail.com</a><a href="tel:+8617682307996"><span>电话</span> +86 17682307996</a></div></aside><main><section class="hero" aria-label="个人介绍"><div class="hero-text"><span class="eyebrow">FULL-STACK ENGINEER / AI &amp; BUSINESS SYSTEMS</span><h1 class="slogan"><span class="slogan-line">talk is cheap，</span><br><span class="slogan-code">show me<br>your code。</span></h1><p class="signature">ALL CODE PROUDLY PRESENTED BY <strong>Kiwi</strong></p><p class="intro">我是 Kiwi，一名资深全栈工程师。把复杂业务做成可用的系统，让 AI、软件与真实工作连接起来。</p><a class="cta" href="#work">浏览项目</a></div><div class="visual hero-art" aria-hidden="true"><i class="orbit"></i><i class="orbit"></i><i class="orbit"></i><i class="cross"></i><span class="visual-center">{ }</span><span class="visual-label">SYSTEMS / IDEAS / CONNECTIONS</span></div></section><section id="work"><div class="section-head"><div><span class="eyebrow">SELECTED WORK / ONGOING EXPLORATIONS</span><h2>项目档案</h2></div><p>AI 应用 / 业务系统 / 数据与创作<br>实现与探索，分别记录。</p></div><div class="filters" role="group" aria-label="按领域筛选"><button type="button" data-filter="全部" aria-pressed="true">全部</button><button type="button" data-filter="AI 与自动化" aria-pressed="false">AI 与自动化</button><button type="button" data-filter="业务系统" aria-pressed="false">业务系统</button><button type="button" data-filter="数据与创作" aria-pressed="false">数据与创作</button></div><p id="result-count" class="sr" role="status" aria-live="polite">当前显示 17 个项目</p><div class="projects"><article class="card" data-category="AI 与自动化"><figure class="project-image"><img src="assets/project-10.svg" alt="Kiwi Desk项目流程示意" width="800" height="500" loading="lazy"><figcaption>项目流程示意 · 非实机截图</figcaption></figure><div class="card-body"><div class="meta"><span>AI 与自动化</span><span>PROJECT NOTES</span></div><h3>Kiwi Desk</h3><span class="english">通用 AI 助手与知识服务平台</span><p>面向知识问答、智能客服与聊天助手的通用能力底座，覆盖会话、模型调用、RAG 检索、引用校验与人工审核。</p><h4>解决什么问题</h4><p class="answer">让模型回答有依据、知识更新可确认、任务执行可追踪，并在扩展不同接入渠道时复用核心能力。</p><h4>主要功能</h4><p class="answer">知识索引候选构建、校验与确认发布，分离候选和活动版本；组织隔离与引用核验；异步任务领取、租约、幂等、重试与取消；任务和 Outbox 同事务创建，索引更新和成功回执同事务提交。<br><br><strong>衍生实践 · Rulio</strong><br>复用知识能力构建商品知识库、店铺规则与回复审核工作台，真实电商平台接入仍待完成。<br><br><strong>衍生实践 · BotLoom</strong><br>连接桌面私聊读取、回复草稿、人工审核和发送前复核，已完成部分实机验证。</p><h4>技术栈</h4><div class="stack"><span>Java</span><span>Vue 3</span><span>TypeScript</span><span>Vite</span><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>RabbitMQ</span><span>RAG</span><span>Embedding</span><span>LangGraph</span><span>MCP</span><span>Docker</span></div><span class="status">个人研发 · 持续完善检索质量、负载与交付验收</span></div></article><article class="card" data-category="业务系统"><figure class="project-image"><img src="assets/project-4.svg" alt="饰品供应链与业务自动化项目流程示意" width="800" height="500" loading="lazy"><figcaption>项目流程示意 · 非实机截图</figcaption></figure><div class="card-body"><div class="meta"><span>业务系统</span><span>PROJECT NOTES</span></div><h3>饰品供应链与业务自动化</h3><span class="english">Supply Workspace · 全栈开发</span><p>从选款、样品开发到采购、质检、入库与供应商结算，贯通跨岗位协同。</p><h4>解决什么问题</h4><p class="answer">业务记录分散、流程交接难追踪，打印与 PDF 信息录入依赖重复人工操作。</p><h4>主要功能</h4><p class="answer">样品节点与审批流转、采购订单、预约送货、入仓质检和结算；自研本地打印 Agent，支持吊牌与面单自定义打印；接入自部署 OCR，提取合同与检测报告 PDF 字段并回填表单。</p><h4>技术栈</h4><div class="stack"><span>Java 17</span><span>Spring Boot</span><span>Spring Security</span><span>MyBatis</span><span>MySQL</span><span>Redis</span><span>Vue 3</span><span>Vite</span><span>Element Plus</span><span>Pinia</span><span>OCR</span><span>Docker Compose</span><span>Nginx</span></div><span class="status">全栈实践 · 业务主体匿名展示</span></div></article><article class="card" data-category="业务系统"><figure class="project-image"><img src="assets/project-7.svg" alt="企业经营中台项目流程示意" width="800" height="500" loading="lazy"><figcaption>项目流程示意 · 非实机截图</figcaption></figure><div class="card-body"><div class="meta"><span>业务系统</span><span>PROJECT NOTES</span></div><h3>企业经营中台</h3><span class="english">Operations Hub · 全栈开发</span><p>以管理端和员工端串联直播、招商、财务与任务通知，统一日常业务入口。</p><h4>解决什么问题</h4><p class="answer">资料散落在表格与聊天记录中，直播排期变动难同步，自然语言查询也需要遵守业务权限。</p><h4>主要功能</h4><p class="answer">直播排期与变更通知、合作资料、报销汇总和发票催收提醒；直播数据采集、上传解析、入库与分析报告；行程语音报备与结构化整理；自然语言指令先经 RBAC 校验再查询业务信息。</p><h4>技术栈</h4><div class="stack"><span>Java 17</span><span>Vue 3</span><span>TypeScript</span><span>Vite</span><span>MySQL</span><span>RBAC</span><span>钉钉集成</span><span>大模型 API</span><span>配置加密</span></div><span class="status">全栈实践 · 功能描述结合简历与本地文档</span></div></article><article class="card" data-category="数据与创作"><figure class="project-image"><img src="assets/project-9.svg" alt="电商 AIGC 无限画布项目流程示意" width="800" height="500" loading="lazy"><figcaption>项目流程示意 · 非实机截图</figcaption></figure><div class="card-body"><div class="meta"><span>数据与创作</span><span>PROJECT NOTES</span></div><h3>电商 AIGC 无限画布</h3><span class="english">Infinite Canvas · 开源项目扩展</span><p>面向电商素材制作，将图像、视频模型和本地 ComfyUI 工作流接入节点式画布。</p><h4>解决什么问题</h4><p class="answer">商品图片需要反复拍摄、修图和调整，多模型工具切换造成流程与生成参数难以复用。</p><h4>主要功能</h4><p class="answer">白底图、模特佩戴图、姿势图、场景图与买家秀素材辅助制作；结构化提示词与生成参数；连续修改、局部编辑与 ComfyUI 细节精修；图片、视频节点与素材流程扩展。</p><h4>技术栈</h4><div class="stack"><span>Python</span><span>FastAPI</span><span>Uvicorn</span><span>Pydantic</span><span>JavaScript</span><span>HTTPX</span><span>Pillow</span><span>图像与视频模型 API</span><span>ComfyUI</span></div><span class="status">基于现有开源项目扩展 · 不将底层框架作为原创成果</span></div></article><article class="card" data-category="业务系统"><figure class="project-image"><img src="assets/warehouse.svg" alt="智能仓储系统项目流程示意" width="800" height="500" loading="lazy"><figcaption>项目流程示意 · 非实机截图</figcaption></figure><div class="card-body"><div class="meta"><span>业务系统</span><span>PROJECT NOTES</span></div><h3>智能仓储系统</h3><span class="english">Smart Warehouse · 全栈开发</span><p>将仓储业务记录与现场货架、箱体和设备定位连接起来。</p><h4>解决什么问题</h4><p class="answer">人工找货与库位分配效率低，实物箱体和系统记录容易脱节。</p><h4>主要功能</h4><p class="answer">入库、出库、调拨；绑定 RFID、二维码与业务记录；对接 STM32 控制货架灯光和语音；同产品优先相邻库位、首次入库优先空位较多区域，出库按先进先出定位箱体。</p><h4>技术栈</h4><div class="stack"><span>Spring Boot</span><span>Spring Security</span><span>MyBatis-Plus</span><span>MySQL</span><span>Redis</span><span>Vue</span><span>STM32</span><span>RFID</span><span>二维码</span></div><span class="status">历史项目 · 全栈开发，基于若依</span></div></article><article class="card" data-category="业务系统"><figure class="project-image"><img src="assets/manufacturing.svg" alt="制造业 ERP 与设备联网项目流程示意" width="800" height="500" loading="lazy"><figcaption>项目流程示意 · 非实机截图</figcaption></figure><div class="card-body"><div class="meta"><span>业务系统</span><span>PROJECT NOTES</span></div><h3>制造业 ERP 与设备联网</h3><span class="english">Manufacturing ERP · 二次开发</span><p>围绕生产、设备、模具与品质管理扩展 ERP，并连接 PLC 实时数据。</p><h4>解决什么问题</h4><p class="answer">产出数据依赖人工汇总，维修保养与采购记录割裂，设备状态缺乏统一观察入口。</p><h4>主要功能</h4><p class="answer">生产效率与未达产原因分析、产品标准与不良记录；设备和模具档案、维修保养提醒、模具采购对账；Modbus 与无线网关接入 PLC，采集打包和 CCD 检测数据；企业微信报餐与刷卡记录差异核对。</p><h4>技术栈</h4><div class="stack"><span>Spring Boot</span><span>Vue</span><span>Ant Design Vue</span><span>MySQL</span><span>Modbus</span><span>PLC</span><span>无线网关</span><span>企业微信</span><span>PDF 访问保护</span></div><span class="status">历史项目 · ERP 二次开发与硬件集成</span></div></article><article class="card" data-category="业务系统"><figure class="project-image"><img src="assets/commerce.svg" alt="多端电商平台项目流程示意" width="800" height="500" loading="lazy"><figcaption>项目流程示意 · 非实机截图</figcaption></figure><div class="card-body"><div class="meta"><span>业务系统</span><span>PROJECT NOTES</span></div><h3>多端电商平台</h3><span class="english">Commerce Platform · 前端与部分后端</span><p>面向管理后台、小程序、App 和 H5，组织商品、订单、渠道与财务功能。</p><h4>解决什么问题</h4><p class="answer">多端体验与后台职责需要协调，商品图片加载影响首页体验，运营数据需要集中呈现。</p><h4>主要功能</h4><p class="answer">公司、供应商与渠道后台拆分；商品及推荐专区、支付集成、App/H5 打包发布；用户地域分布、日销售额和销量排行；缓存、图片懒加载与后端问题修复。</p><h4>技术栈</h4><div class="stack"><span>Vue</span><span>uni-app</span><span>小程序</span><span>App</span><span>H5</span><span>ECharts</span><span>支付 API</span><span>缓存与图片懒加载</span></div><span class="status">历史项目 · 前端开发及部分后端</span></div></article><article class="card" data-category="业务系统"><figure class="project-image"><img src="assets/park.svg" alt="智慧园区平台项目流程示意" width="800" height="500" loading="lazy"><figcaption>项目流程示意 · 非实机截图</figcaption></figure><div class="card-body"><div class="meta"><span>业务系统</span><span>PROJECT NOTES</span></div><h3>智慧园区平台</h3><span class="english">Smart Park · 前端开发</span><p>为园区管理与企业服务提供后台、小程序和户外大屏。</p><h4>解决什么问题</h4><p class="answer">地图、监控、进度和园区信息来自不同系统，需要形成一致的前端操作入口。</p><h4>主要功能</h4><p class="answer">园区服务、安全生产、招商与信息发布；ArcGIS 地图及 SHP 导入展示；基于表格实现甘特图；集成监控 Web 控件 SDK；数据可视化与户外大屏。</p><h4>技术栈</h4><div class="stack"><span>Vue</span><span>Element UI</span><span>ArcGIS</span><span>SHP</span><span>海康 Web SDK</span><span>Tailwind CSS</span><span>ECharts</span><span>若依微服务</span></div><span class="status">历史项目 · 前端交付与 SDK 集成</span></div></article><article class="card" data-category="业务系统"><figure class="project-image"><img src="assets/crm.svg" alt="CRM 桌面管理系统项目流程示意" width="800" height="500" loading="lazy"><figcaption>项目流程示意 · 非实机截图</figcaption></figure><div class="card-body"><div class="meta"><span>业务系统</span><span>PROJECT NOTES</span></div><h3>CRM 桌面管理系统</h3><span class="english">Desktop CRM · 前端开发</span><p>将组织权限、客户业务与在线文档带到桌面客户端。</p><h4>解决什么问题</h4><p class="answer">组织与角色权限复杂，桌面版本需要更新，文件和业务数据入口分散。</p><h4>主要功能</h4><p class="answer">用户、机构、岗位、角色管理；动态路由与菜单/按钮权限展示；客户端自动检测、下载和安装更新；API、上传和人员选择组件；OSS 存储、数据可视化、文档编辑与协议签署。</p><h4>技术栈</h4><div class="stack"><span>Electron</span><span>Vue 3</span><span>Vite</span><span>SCUI</span><span>Element Plus</span><span>ECharts</span><span>autoUpdater</span><span>OSS</span><span>wangEditor</span></div><span class="status">历史项目 · 桌面端前端开发</span></div></article><article class="card" data-category="业务系统"><figure class="project-image"><img src="assets/specialty.svg" alt="垂直电商后台与 App项目流程示意" width="800" height="500" loading="lazy"><figcaption>项目流程示意 · 非实机截图</figcaption></figure><div class="card-body"><div class="meta"><span>业务系统</span><span>PROJECT NOTES</span></div><h3>垂直电商后台与 App</h3><span class="english">Specialty Commerce · 前端开发</span><p>围绕商品、订单、员工权限与商城管理，交付后台及 App 业务页面。</p><h4>解决什么问题</h4><p class="answer">电商业务模块繁多，接口异常和重复查询影响操作体验，页面加载需要优化。</p><h4>主要功能</h4><p class="answer">商品订单与员工管理、菜单/按钮权限、第三方支付与物流 SDK、文件上传和经营数据展示；模块化接口与异常拦截、异步组件、懒加载、防抖与页面缓存。</p><h4>技术栈</h4><div class="stack"><span>Vue 2</span><span>Vue Router</span><span>Vuex</span><span>Element UI</span><span>Axios</span><span>keep-alive</span><span>支付与物流 SDK</span></div><span class="status">历史项目 · 前端开发与持续维护</span></div></article><article class="card" data-category="数据与创作"><figure class="project-image"><img src="assets/voiceframe.svg" alt="语帧 VoiceFrame项目流程示意" width="800" height="500" loading="lazy"><figcaption>项目流程示意 · 非实机截图</figcaption></figure><div class="card-body"><div class="meta"><span>数据与创作</span><span>PROJECT NOTES</span></div><h3>语帧 VoiceFrame</h3><span class="english">Local Transcription Workspace · 个人研发</span><p>将公开视频采集、项目管理、按需下载和语音转写整合为本地工作台。</p><h4>解决什么问题</h4><p class="answer">视频素材采集与转写分散，长任务中断后难恢复，文本缺少可定位的时间轴。</p><h4>主要功能</h4><p class="answer">公开视频链接解析、博主项目管理、作品增量同步、按需下载与本地转写；任务暂停、继续和失败重试；带时间轴文本导出。</p><h4>技术栈</h4><div class="stack"><span>Electron</span><span>React</span><span>TypeScript</span><span>Python</span><span>FastAPI</span><span>SQLite</span><span>FFmpeg</span><span>faster-whisper</span><span>Playwright</span><span>yt-dlp</span></div><span class="status">个人研发 · 项目介绍依据简历</span></div></article><article class="card" data-category="业务系统"><figure class="project-image"><img src="assets/project-3.svg" alt="个人外贸代理流程示意：客户线索、出口报价、持续跟进" width="800" height="500" loading="lazy"><figcaption>项目流程示意 · 非实机截图</figcaption></figure><div class="card-body"><div class="meta"><span>业务系统</span><span>PROJECT NOTES</span></div><h3>个人外贸代理</h3><span class="english">PFT Agent</span><p>围绕独立外贸工作流，将客户线索、供应商研究、报价与消息草稿组织在同一工作台。</p><h4>解决什么问题</h4><p class="answer">个人外贸线索、供应商资料和报价分散，跟进上下文容易丢失。</p><h4>主要功能</h4><p class="answer">客户与供应商档案、选品研究、出口报价、物流报价对比、消息草稿和流程记录。</p><h4>技术栈</h4><div class="stack"><span>TypeScript</span><span>Vercel AI SDK</span><span>Zod</span><span>Vitest</span><span>Docker Compose</span><span>Hono</span><span>Mastra</span><span>PostgreSQL</span><span>Redis</span><span>Drizzle</span></div><span class="status">持续开发</span></div></article><article class="card" data-category="业务系统"><figure class="project-image"><img src="assets/project-5.svg" alt="服装供应链流程示意：样品审款、产品建档、采购跟单" width="800" height="500" loading="lazy"><figcaption>项目流程示意 · 非实机截图</figcaption></figure><div class="card-body"><div class="meta"><span>业务系统</span><span>PROJECT NOTES</span></div><h3>服装供应链</h3><span class="english">Apparel Workspace</span><p>基于模块化后端和管理界面，构建服装供应链业务的管理基础与系统权限能力。</p><h4>解决什么问题</h4><p class="answer">服装开发资料和审批分散，难以追溯审款、成本与生产流转。</p><h4>主要功能</h4><p class="answer">样品池、审款确认、产品资料与 BOM、核价议价、采购跟单、库存质检及对账。</p><h4>技术栈</h4><div class="stack"><span>Spring Boot</span><span>Spring Security</span><span>Vue 3</span><span>MyBatis</span><span>Vite</span><span>MySQL</span></div><span class="status">开发中；匿名展示</span></div></article><article class="card" data-category="业务系统"><figure class="project-image"><img src="assets/project-6.svg" alt="会员积分小程序流程示意：会员签到、积分兑换、履约售后" width="800" height="500" loading="lazy"><figcaption>项目流程示意 · 非实机截图</figcaption></figure><div class="card-body"><div class="meta"><span>业务系统</span><span>PROJECT NOTES</span></div><h3>会员积分小程序</h3><span class="english">Member Studio</span><p>连接会员签到、积分兑换、库存、履约与售后，配套运营后台和共享业务接口。</p><h4>解决什么问题</h4><p class="answer">会员积分、兑换库存与售后分别记账，容易出现扣分和库存不一致。</p><h4>主要功能</h4><p class="answer">签到与积分流水、商品规格与库存、幂等兑换、履约售后、优惠券和角色权限。</p><h4>技术栈</h4><div class="stack"><span>微信小程序</span><span>Vant</span><span>Node.js</span><span>SQLite</span></div><span class="status">核心流程已实现；正式接入待完善</span></div></article><article class="card" data-category="数据与创作"><figure class="project-image"><img src="assets/project-8.svg" alt="本地因子研究流程示意：市场假设、因子检验、组合验证" width="800" height="500" loading="lazy"><figcaption>项目流程示意 · 非实机截图</figcaption></figure><div class="card-body"><div class="meta"><span>数据与创作</span><span>PROJECT NOTES</span></div><h3>本地因子研究</h3><span class="english">Quant Research</span><p>从自然语言市场假设出发，以时间对齐的数据检验因子，记录样本外证据与组合验证。</p><h4>解决什么问题</h4><p class="answer">投资想法难以重复验证，历史数据还可能提前使用未公开信息。</p><h4>主要功能</h4><p class="answer">自然语言假设、公告时间对齐、单因子样本外检验、因子评级、组合验证与数据增量更新。</p><h4>技术栈</h4><div class="stack"><span>Python</span><span>React</span><span>TypeScript</span><span>DuckDB</span><span>Parquet</span><span>SQLite</span><span>Vite</span><span>AkShare</span><span>Rank IC / ICIR</span></div><span class="status">研究工具；不代表未来收益</span></div></article><article class="card" data-category="数据与创作"><figure class="project-image"><img src="assets/project-11.svg" alt="数字人直播探索流程示意：预生成口播、商品特写、返回口播" width="800" height="500" loading="lazy"><figcaption>项目流程示意 · 非实机截图</figcaption></figure><div class="card-body"><div class="meta"><span>数据与创作</span><span>PROJECT NOTES</span></div><h3>数字人直播探索</h3><span class="english">Virtual Presenter</span><p>研究预生成口播、商品特写和顾客问题的衔接，设计可由人工接管的直播播放流程。</p><h4>解决什么问题</h4><p class="answer">希望在连续口播中响应商品问题，同时保留人工审核与接管。</p><h4>规划功能</h4><p class="answer">规划功能：审核口播、预生成视频、播放队列、商品特写切换与问题插播；尚未实现应用。</p><h4>拟用技术与工具</h4><div class="stack"><span>拟用：OBS</span><span>数字人生成服务</span><span>官方评论接口（待核实）</span></div><span class="status">方案阶段；尚无可运行应用</span></div></article><article class="card" data-category="业务系统"><figure class="project-image"><img src="assets/project-12.svg" alt="库存接口验证流程示意：接口鉴权、只读查询、字段映射" width="800" height="500" loading="lazy"><figcaption>项目流程示意 · 非实机截图</figcaption></figure><div class="card-body"><div class="meta"><span>业务系统</span><span>PROJECT NOTES</span></div><h3>库存接口验证</h3><span class="english">Inventory Bridge</span><p>以只读查询验证库存与款式接口，梳理不同系统间的商品编码、鉴权和字段映射。</p><h4>解决什么问题</h4><p class="answer">不同库存系统的商品编码与鉴权方式不同，数据对接前缺少验证。</p><h4>主要功能</h4><p class="answer">只读库存与款式查询、接口鉴权、字段映射、结果记录、失败与空结果区分。</p><h4>技术栈</h4><div class="stack"><span>Python 3</span><span>标准库</span><span>HTTP API</span></div><span class="status">已完成部分只读实测；匿名展示</span></div></article></div></section><section class="about" id="about"><div><span class="eyebrow">ABOUT KIWI</span><h2>理解业务，<br>交付系统。</h2></div><div><p>从需求梳理、技术选型到前后端开发、部署运维，关注完整交付。实践覆盖供应链、企业经营中台、制造业 ERP、智能仓储、多端电商与 AI 应用，也参与团队协作、任务分配与技术培训。</p><h3 class="skill-heading">前端与多端</h3><p class="skills">Vue 2/3 · TypeScript · React · Element UI/Plus · uni-app · 微信小程序 · Electron · ECharts · ArcGIS</p><h3 class="skill-heading">后端与数据</h3><p class="skills">Java · Spring Boot · Spring Security · MyBatis / MyBatis-Plus · Python · FastAPI · MySQL · PostgreSQL · Redis · SQLite · RabbitMQ</p><h3 class="skill-heading">AI 与工程交付</h3><p class="skills">Agent · RAG · Embedding · 大模型 API · OCR · ComfyUI · Linux · Docker / Podman · Nginx · 阿里云 · 云效 Flow · CI/CD</p><p class="credits">业务项目均以通用名称展示。历史项目按实际职责标注；开源扩展与二次开发保留来源性质，不将上游框架作为原创成果。</p></div></section></main><footer><span>ALL CODE PROUDLY PRESENTED BY Kiwi</span><a href="#">回到顶部</a></footer></div><script>document.querySelectorAll('.filters button').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));let count=0;document.querySelectorAll('.card').forEach(card=>{card.hidden=button.dataset.filter!=='全部'&&card.dataset.category!==button.dataset.filter;if(!card.hidden)count++});document.getElementById('result-count').textContent=`当前显示 ${count} 个项目`;}));
-const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
-const motionButton=document.querySelector('.motion-toggle');
-function updateMotion(paused){document.body.classList.toggle('motion-paused',paused);motionButton.setAttribute('aria-pressed',String(paused));motionButton.textContent=paused?'动效已暂停':'暂停动效';}
-updateMotion(motionQuery.matches);motionQuery.addEventListener('change',e=>updateMotion(e.matches));
-motionButton.addEventListener('click',()=>updateMotion(!document.body.classList.contains('motion-paused')));
-if('IntersectionObserver' in window){const observer=new IntersectionObserver(items=>items.forEach(item=>{if(item.isIntersecting){if(!document.body.classList.contains('motion-paused'))item.target.classList.add('arriving');observer.unobserve(item.target)}}),{threshold:.1});document.querySelectorAll('.card').forEach(card=>observer.observe(card));}
-</script><script>(()=>{'use strict';const c=document.getElementById('ambient-terrain'),x=c.getContext('2d');let w=0,h=0,t=0,last=0,raf=0,mx=.7,my=.4;
-function resize(){w=innerWidth;h=innerHeight;const d=Math.min(devicePixelRatio||1,1.5);c.width=Math.round(w*d);c.height=Math.round(h*d);x.setTransform(d,0,0,d,0,0);draw()}
-function glow(px,py,r,color){const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2)}
-function draw(){x.clearRect(0,0,w,h);x.fillStyle='#080d0b';x.fillRect(0,0,w,h);glow(w*.77,h*.5,w*.4,'#102e25');for(let j=0;j<38;j++){x.beginPath();for(let px=-20;px<w+20;px+=9){const u=px/w,ridge=Math.exp(-Math.pow((u-.7)*3,2)),py=h*.15+j*h/38-ridge*Math.sin(u*7+t*.15+j*.105)*h*.24+Math.sin(u*12+j*.17+t*.18)*22;if(px===-20)x.moveTo(px,py);else x.lineTo(px,py)}x.strokeStyle=j%5===0?'#789c787a':'#567e6852';x.lineWidth=j%5===0?1.1:.65;x.stroke()}glow(mx*w,my*h,180,'#376d4220')}
-function frame(now){if(document.hidden||document.body.classList.contains('motion-paused')){raf=0;return}t+=Math.min((now-last)/1000,.05);last=now;draw();raf=requestAnimationFrame(frame)}
-function sync(){if(raf)cancelAnimationFrame(raf);raf=0;draw();if(!document.hidden&&!document.body.classList.contains('motion-paused')){last=performance.now();raf=requestAnimationFrame(frame)}}
-addEventListener('resize',resize);addEventListener('pointermove',e=>{mx=e.clientX/w;my=e.clientY/h});document.addEventListener('visibilitychange',sync);new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});resize();sync()})();
-</script></body></html>
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: "SHRP" 100;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.04;
+  color: var(--color-ink);
+}
 
+h3 {
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.skip {
+  position: absolute;
+  left: var(--space-md);
+  top: calc(-1 * var(--space-3xl));
+  z-index: var(--z-toast);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.skip:focus-visible {
+  top: var(--space-md);
+}
+
+/* Top contact utility bar */
+.utility-bar {
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-sm);
+}
+
+.utility-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-lg);
+  padding-block: var(--space-sm);
+}
+
+.utility-id {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+  color: var(--color-ink);
+  font-weight: 400;
+}
+
+.utility-id__meta {
+  color: var(--color-muted);
+  font-weight: 300;
+}
+
+.utility-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+}
+
+.utility-contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 36px;
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.utility-contacts a:hover {
+  color: var(--color-accent);
+}
+
+.utility-contacts a:active {
+  transform: translateY(1px);
+}
+
+.utility-contacts__label {
+  color: var(--color-muted);
+}
+
+/* Primary sticky navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky-nav);
+  background: color-mix(in oklab, var(--color-paper) 92%, transparent);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  min-height: 72px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark__name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  font-variation-settings: "SHRP" 100;
+  letter-spacing: var(--tracking-display);
+}
+
+.wordmark__role {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.site-nav a:hover {
+  color: var(--color-ink);
+}
+
+.site-nav a:active {
+  transform: translateY(1px);
+}
+
+/* Controls */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 48px;
+  padding: 0 var(--space-lg);
+  border: var(--rule-hair) solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.btn:hover {
+  background: var(--color-accent-hi);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--line {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-rule-2);
+}
+
+.btn--line:hover {
+  background: var(--color-paper-2);
+  border-color: var(--color-ink-2);
+}
+
+.btn--motion {
+  min-height: 40px;
+  padding: 0 var(--space-md);
+  background: transparent;
+  color: var(--color-ink-2);
+  border-color: var(--color-rule-2);
+}
+
+.btn--motion:hover {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+.btn--motion[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Corner ticks frame from Vantage */
+.ticks {
+  position: relative;
+}
+
+.ticks::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  -webkit-mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, var(--color-ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
+  mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, var(--color-ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
+}
+
+/* Hero stage */
+.hero {
+  padding-block: var(--space-xl) var(--space-2xl);
+  min-height: calc(100dvh - 124px);
+  display: flex;
+  align-items: center;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.hero__title {
+  max-width: 16ch;
+  font-size: var(--text-display);
+  line-height: 1.02;
+}
+
+.hero__lead {
+  color: var(--color-ink-2);
+  max-width: 44ch;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.hero__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  width: 100%;
+  padding: var(--space-md);
+  margin: var(--space-sm) 0 0;
+}
+
+.hero__facts div {
+  min-width: 0;
+}
+
+.hero__facts dt {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  margin-bottom: var(--space-2xs);
+}
+
+.hero__facts dd {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 400;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__facts .unit {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  margin-left: var(--space-2xs);
+}
+
+/* Topographic point cloud canvas stage */
+.stage-canvas {
+  position: relative;
+  min-height: 480px;
+  height: 62dvh;
+  max-height: 600px;
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  overflow: hidden;
+}
+
+.stage-canvas canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stage-canvas__hud {
+  position: absolute;
+  inset-inline: var(--space-md);
+  bottom: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.stage-canvas__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-ink-2);
+}
+
+.live-indicator {
+  width: var(--space-xs);
+  height: var(--space-xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  flex-shrink: 0;
+}
+
+body.motion-paused .live-indicator {
+  background: var(--color-muted);
+}
+
+/* Sections */
+.section {
+  padding-block: var(--section-gap-s);
+}
+
+.section--quiet {
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  border-block: var(--rule-hair) solid var(--color-rule);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: var(--gap-columns);
+  align-items: end;
+  margin-bottom: var(--space-2xl);
+}
+
+.section-head__note {
+  color: var(--color-ink-2);
+  max-width: 52ch;
+}
+
+/* Featured workbench switcher */
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--gap-columns);
+  align-items: start;
+}
+
+.workbench__tabs {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.workbench__tab {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-xs) var(--space-md);
+  width: 100%;
+  padding: var(--space-lg) var(--space-md);
+  border: 0;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  background: transparent;
+  color: var(--color-ink-2);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+
+.workbench__tab:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-ink);
+}
+
+.workbench__tab:active {
+  transform: translateY(1px);
+}
+
+.workbench__tab:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.workbench__tab[aria-selected="true"] {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+}
+
+.workbench__num {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.workbench__tab[aria-selected="true"] .workbench__num {
+  color: var(--color-accent);
+}
+
+.workbench__name {
+  font-size: var(--text-lg);
+  font-weight: 400;
+  color: var(--color-ink);
+  line-height: 1.25;
+}
+
+.workbench__cat {
+  grid-column: 2;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.workbench__panel {
+  padding: var(--space-lg);
+  background: var(--color-paper);
+  color: var(--color-ink-2);
+  border-radius: var(--radius-card);
+}
+
+.workbench__media {
+  margin: 0 0 var(--space-lg);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper-3);
+}
+
+.workbench__media img {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+}
+
+.workbench__media figcaption {
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.workbench__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.workbench__sub {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.workbench__summary {
+  margin-bottom: var(--space-lg);
+  color: var(--color-ink);
+}
+
+.dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  margin: 0;
+  padding-top: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.dossier-block dt {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.dossier-block dd {
+  margin: 0;
+  font-size: var(--text-md);
+  color: var(--color-ink-2);
+  line-height: 1.65;
+}
+
+.stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  list-style: none;
+  padding: 0;
+  margin: var(--space-lg) 0 0;
+}
+
+.stack-list li {
+  padding: var(--space-2xs) var(--space-sm);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  font-size: var(--text-md);
+  color: var(--color-ink-2);
+}
+
+.status-note {
+  margin-top: var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+/* Filter bar and 17-project scan ledger */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+
+.filter-btn:hover {
+  border-color: var(--color-ink-2);
+  color: var(--color-ink);
+}
+
+.filter-btn:active {
+  transform: translateY(1px);
+}
+
+.filter-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.filter-btn[aria-pressed="true"] {
+  background: var(--color-paper-3);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.filter-count {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger {
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+}
+
+.ledger-head {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 5fr) minmax(0, 2fr) minmax(0, 4fr) auto;
+  gap: var(--gap-columns);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.ledger-item {
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.ledger-item__summary {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 5fr) minmax(0, 2fr) minmax(0, 4fr) auto;
+  gap: var(--gap-columns);
+  align-items: center;
+  padding: var(--space-lg) var(--space-md);
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.ledger-item__summary::-webkit-details-marker {
+  display: none;
+}
+
+.ledger-item__summary:hover {
+  background: var(--color-paper-2);
+}
+
+.ledger-item[open] .ledger-item__summary {
+  background: var(--color-paper-2);
+}
+
+.ledger-item__id {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-item[open] .ledger-item__id {
+  color: var(--color-accent);
+}
+
+.ledger-item__title-wrap {
+  min-width: 0;
+}
+
+.ledger-item__title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  color: var(--color-ink);
+  line-height: 1.25;
+}
+
+.ledger-item__sub {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  margin-top: var(--space-3xs);
+}
+
+.ledger-item__cat {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
+.ledger-item__status {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.ledger-item__toggle {
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.ledger-item[open] .ledger-item__toggle {
+  color: var(--color-accent);
+}
+
+.ledger-item__body {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--gap-columns);
+  padding: var(--space-lg) var(--space-md) var(--space-xl);
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.ledger-item__figure {
+  margin: 0;
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--color-paper);
+}
+
+.ledger-item__figure img {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+}
+
+.ledger-item__figure figcaption {
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.ledger-item__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.ledger-item__lead {
+  color: var(--color-ink);
+  font-size: var(--text-md);
+}
+
+/* About section */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--gap-columns);
+  align-items: start;
+}
+
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.about-copy p {
+  color: var(--color-ink-2);
+  line-height: 1.7;
+}
+
+.skills-dl {
+  margin: 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.skills-dl__row {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--gap-columns);
+  padding: var(--space-lg) 0;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.skills-dl dt {
+  font-size: var(--text-lg);
+  font-weight: 400;
+  color: var(--color-ink);
+}
+
+.skills-dl dd {
+  margin: 0;
+}
+
+.skill-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--color-ink-2);
+}
+
+.credits {
+  margin-top: var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+/* Footer */
+.site-footer {
+  padding-block: var(--space-2xl) var(--space-xl);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+  gap: var(--gap-columns);
+  padding-bottom: var(--space-xl);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.footer-col h3 {
+  font-size: var(--text-md);
+  color: var(--color-muted);
+  margin-bottom: var(--space-md);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.footer-links a:hover {
+  color: var(--color-accent);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding-top: var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+@media (max-width: 60rem) {
+  .hero {
+    min-height: auto;
+    padding-block: var(--space-xl);
+  }
+
+  .hero__grid,
+  .section-head,
+  .workbench,
+  .dossier-grid,
+  .ledger-item__body,
+  .about-grid,
+  .skills-dl__row,
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage-canvas {
+    min-height: 320px;
+    height: 44dvh;
+  }
+
+  .ledger-head {
+    display: none;
+  }
+
+  .ledger-item__summary {
+    grid-template-columns: 3rem minmax(0, 1fr) auto;
+    gap: var(--space-sm);
+  }
+
+  .ledger-item__cat,
+  .ledger-item__status {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 40rem) {
+  .site-header__inner {
+    flex-wrap: wrap;
+    padding-block: var(--space-sm);
+  }
+
+  .hero__facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .filter-btn,
+  .workbench__tab,
+  .ledger-item__summary,
+  .utility-contacts a,
+  .site-nav a,
+  .footer-links a {
+    transition: none;
+  }
+}
+.filter-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.expand-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-md);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.expand-btn:hover {
+  border-color: var(--color-ink-2);
+  color: var(--color-ink);
+  background: var(--color-paper-2);
+}
+
+.expand-btn:active {
+  transform: translateY(1px);
+}
+
+.expand-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expand-btn {
+    transition: none;
+  }
+}
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#work">跳到项目档案</a>
+
+  <aside class="utility-bar" aria-label="个人信息与联系方式">
+    <div class="container utility-bar__inner">
+      <div class="utility-id">
+        <span>Kiwi</span>
+        <span class="utility-id__meta">男 / 杭州</span>
+      </div>
+      <div class="utility-contacts">
+        <a href="mailto:kiwi1008@foxmail.com"><span class="utility-contacts__label">邮箱</span> kiwi1008@foxmail.com</a>
+        <a href="tel:+8617682307996"><span class="utility-contacts__label">电话</span> +86 17682307996</a>
+      </div>
+    </div>
+  </aside>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="wordmark" href="#top" aria-label="Kiwi 首页">
+        <span class="wordmark__name">Kiwi</span>
+        <span class="wordmark__role">全栈工程师与项目实践</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#featured">重点案例</a>
+        <a href="#work">项目档案</a>
+        <a href="#about">关于</a>
+        <button class="btn btn--motion" type="button" id="motion-toggle" aria-pressed="false">暂停动效</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="个人介绍">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1 class="hero__title">talk is cheap，<br>show me your code。</h1>
+          <p class="lead hero__lead">我是 Kiwi，一名资深全栈工程师。把复杂业务做成可用的系统，让 AI、软件与真实工作连接起来。</p>
+          <div class="hero__actions">
+            <a class="btn" href="#work">浏览项目</a>
+            <a class="btn btn--line" href="mailto:kiwi1008@foxmail.com">邮件联系</a>
+          </div>
+          <dl class="hero__facts ticks" aria-label="项目分布概览">
+            <div>
+              <dt>全部项目</dt>
+              <dd class="num">17<span class="unit">项</span></dd>
+            </div>
+            <div>
+              <dt>业务系统</dt>
+              <dd class="num">12<span class="unit">项</span></dd>
+            </div>
+            <div>
+              <dt>AI 与创作</dt>
+              <dd class="num">5<span class="unit">项</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="stage-canvas ticks" id="terrain-stage">
+          <canvas id="vantage-cloud" aria-hidden="true"></canvas>
+          <div class="stage-canvas__hud">
+            <span class="stage-canvas__status"><span class="live-indicator" aria-hidden="true"></span><span id="motion-status">地形点云运行中</span></span>
+            <span>AI 应用 / 业务系统 / 数据与创作</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--quiet" id="featured" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="featured-heading">重点案例拆解</h2>
+          <p class="section-head__note">选取三个代表性系统，从问题边界、核心能力到架构流程完整展开（配图均为系统流程示意）。</p>
+        </div>
+
+        <div class="workbench">
+          <div class="workbench__tabs" role="tablist" aria-label="切换重点案例">
+            
+            <button class="workbench__tab" type="button" role="tab" id="v-tab-0" aria-selected="true" aria-controls="v-panel-0" tabindex="0">
+              <span class="workbench__num">01</span>
+              <span class="workbench__name">Kiwi Desk</span>
+              <span class="workbench__cat">AI 与自动化</span>
+            </button>
+            <button class="workbench__tab" type="button" role="tab" id="v-tab-1" aria-selected="false" aria-controls="v-panel-1" tabindex="-1">
+              <span class="workbench__num">02</span>
+              <span class="workbench__name">饰品供应链与业务自动化</span>
+              <span class="workbench__cat">业务系统</span>
+            </button>
+            <button class="workbench__tab" type="button" role="tab" id="v-tab-2" aria-selected="false" aria-controls="v-panel-2" tabindex="-1">
+              <span class="workbench__num">03</span>
+              <span class="workbench__name">企业经营中台</span>
+              <span class="workbench__cat">业务系统</span>
+            </button>
+          </div>
+
+          <div>
+            
+            <article class="workbench__panel ticks" role="tabpanel" id="v-panel-0" aria-labelledby="v-tab-0">
+              <figure class="workbench__media">
+                <img src="assets/project-10.svg" alt="Kiwi Desk项目流程示意" width="800" height="500" fetchpriority="high">
+                <figcaption>流程架构：知识索引，引用问答，任务编排</figcaption>
+              </figure>
+              <div class="workbench__header">
+                <h3>Kiwi Desk</h3>
+                <span class="workbench__sub">通用 AI 助手与知识服务平台</span>
+              </div>
+              <p class="workbench__summary">面向知识问答、智能客服与聊天助手的通用能力底座，覆盖会话、模型调用、RAG 检索、引用校验与人工审核。</p>
+              <dl class="dossier-grid">
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>让模型回答有依据、知识更新可确认、任务执行可追踪，并在扩展不同接入渠道时复用核心能力。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>知识索引候选构建、校验与确认发布，分离候选和活动版本；组织隔离与引用核验；异步任务领取、租约、幂等、重试与取消；任务和 Outbox 同事务创建，索引更新和成功回执同事务提交。<br><br><strong>衍生实践：Rulio</strong><br>复用知识能力构建商品知识库、店铺规则与回复审核工作台，真实电商平台接入仍待完成。<br><br><strong>衍生实践：BotLoom</strong><br>连接桌面私聊读取、回复草稿、人工审核和发送前复核，已完成部分实机验证。</dd>
+                </div>
+              </dl>
+              <ul class="stack-list" aria-label="技术栈">
+                <li>Java</li><li>Vue 3</li><li>TypeScript</li><li>Vite</li><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>RabbitMQ</li><li>RAG</li><li>Embedding</li><li>LangGraph</li><li>MCP</li><li>Docker</li>
+              </ul>
+              <p class="status-note">个人研发，持续完善检索质量、负载与交付验收</p>
+            </article>
+            <article class="workbench__panel ticks" role="tabpanel" id="v-panel-1" aria-labelledby="v-tab-1" hidden>
+              <figure class="workbench__media">
+                <img src="assets/project-4.svg" alt="饰品供应链与业务自动化项目流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：样品开发，采购质检，入库结算</figcaption>
+              </figure>
+              <div class="workbench__header">
+                <h3>饰品供应链与业务自动化</h3>
+                <span class="workbench__sub">Supply Workspace，全栈开发</span>
+              </div>
+              <p class="workbench__summary">从选款、样品开发到采购、质检、入库与供应商结算，贯通跨岗位协同。</p>
+              <dl class="dossier-grid">
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>业务记录分散、流程交接难追踪，打印与 PDF 信息录入依赖重复人工操作。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>样品节点与审批流转、采购订单、预约送货、入仓质检和结算；自研本地打印 Agent，支持吊牌与面单自定义打印；接入自部署 OCR，提取合同与检测报告 PDF 字段并回填表单。</dd>
+                </div>
+              </dl>
+              <ul class="stack-list" aria-label="技术栈">
+                <li>Java 17</li><li>Spring Boot</li><li>Spring Security</li><li>MyBatis</li><li>MySQL</li><li>Redis</li><li>Vue 3</li><li>Vite</li><li>Element Plus</li><li>Pinia</li><li>OCR</li><li>Docker Compose</li><li>Nginx</li>
+              </ul>
+              <p class="status-note">全栈实践，业务主体匿名展示</p>
+            </article>
+            <article class="workbench__panel ticks" role="tabpanel" id="v-panel-2" aria-labelledby="v-tab-2" hidden>
+              <figure class="workbench__media">
+                <img src="assets/project-7.svg" alt="企业经营中台项目流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：排期计划，员工协同，工作汇报</figcaption>
+              </figure>
+              <div class="workbench__header">
+                <h3>企业经营中台</h3>
+                <span class="workbench__sub">Operations Hub，全栈开发</span>
+              </div>
+              <p class="workbench__summary">以管理端和员工端串联直播、招商、财务与任务通知，统一日常业务入口。</p>
+              <dl class="dossier-grid">
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>资料散落在表格与聊天记录中，直播排期变动难同步，自然语言查询也需要遵守业务权限。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>直播排期与变更通知、合作资料、报销汇总和发票催收提醒；直播数据采集、上传解析、入库与分析报告；行程语音报备与结构化整理；自然语言指令先经 RBAC 校验再查询业务信息。</dd>
+                </div>
+              </dl>
+              <ul class="stack-list" aria-label="技术栈">
+                <li>Java 17</li><li>Vue 3</li><li>TypeScript</li><li>Vite</li><li>MySQL</li><li>RBAC</li><li>钉钉集成</li><li>大模型 API</li><li>配置加密</li>
+              </ul>
+              <p class="status-note">全栈实践，功能描述结合简历与本地文档</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="work-heading">项目档案</h2>
+          <p class="section-head__note">实现与探索分别记录。按领域筛选，点击任意条目展开完整架构示意与技术细节。</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filters" role="group" aria-label="按领域筛选">
+            <button class="filter-btn" type="button" data-filter="全部" aria-pressed="true">全部 (17)</button>
+            <button class="filter-btn" type="button" data-filter="AI 与自动化" aria-pressed="false">AI 与自动化 (1)</button>
+            <button class="filter-btn" type="button" data-filter="业务系统" aria-pressed="false">业务系统 (12)</button>
+            <button class="filter-btn" type="button" data-filter="数据与创作" aria-pressed="false">数据与创作 (4)</button>
+          </div>
+          <div class="filter-actions">
+            <p class="filter-count" id="result-count" role="status" aria-live="polite">当前显示 17 个项目</p>
+            <button class="expand-btn" type="button" id="expand-all-btn" aria-pressed="false">展开全部</button>
+          </div>
+        </div>
+
+        <div class="ledger">
+          <div class="ledger-head" aria-hidden="true">
+            <span>编号</span>
+            <span>项目名称</span>
+            <span>领域</span>
+            <span>进展与性质</span>
+            <span>详情</span>
+          </div>
+          
+          <details class="ledger-item" data-category="AI 与自动化">
+            <summary class="ledger-item__summary">
+              <span class="ledger-item__id">01</span>
+              <span class="ledger-item__title-wrap">
+                <span class="ledger-item__title">Kiwi Desk</span>
+                <span class="ledger-item__sub">通用 AI 助手与知识服务平台</span>
+              </span>
+              <span class="ledger-item__cat">AI 与自动化</span>
+              <span class="ledger-item__status">个人研发，持续完善检索质量、负载与交付验收</span>
+              <span class="ledger-item__toggle">展开 / 收起</span>
+            </summary>
+            <div class="ledger-item__body">
+              <figure class="ledger-item__figure">
+                <img src="assets/project-10.svg" alt="Kiwi Desk项目流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：知识索引，引用问答，任务编排</figcaption>
+              </figure>
+              <div class="ledger-item__details">
+                <p class="ledger-item__lead">面向知识问答、智能客服与聊天助手的通用能力底座，覆盖会话、模型调用、RAG 检索、引用校验与人工审核。</p>
+                <dl class="dossier-grid">
+                  <div class="dossier-block">
+                    <dt>解决什么问题</dt>
+                    <dd>让模型回答有依据、知识更新可确认、任务执行可追踪，并在扩展不同接入渠道时复用核心能力。</dd>
+                  </div>
+                  <div class="dossier-block">
+                    <dt>主要功能</dt>
+                    <dd>知识索引候选构建、校验与确认发布，分离候选和活动版本；组织隔离与引用核验；异步任务领取、租约、幂等、重试与取消；任务和 Outbox 同事务创建，索引更新和成功回执同事务提交。<br><br><strong>衍生实践：Rulio</strong><br>复用知识能力构建商品知识库、店铺规则与回复审核工作台，真实电商平台接入仍待完成。<br><br><strong>衍生实践：BotLoom</strong><br>连接桌面私聊读取、回复草稿、人工审核和发送前复核，已完成部分实机验证。</dd>
+                  </div>
+                </dl>
+                <ul class="stack-list" aria-label="技术栈">
+                  <li>Java</li><li>Vue 3</li><li>TypeScript</li><li>Vite</li><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>RabbitMQ</li><li>RAG</li><li>Embedding</li><li>LangGraph</li><li>MCP</li><li>Docker</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <details class="ledger-item" data-category="业务系统">
+            <summary class="ledger-item__summary">
+              <span class="ledger-item__id">02</span>
+              <span class="ledger-item__title-wrap">
+                <span class="ledger-item__title">饰品供应链与业务自动化</span>
+                <span class="ledger-item__sub">Supply Workspace，全栈开发</span>
+              </span>
+              <span class="ledger-item__cat">业务系统</span>
+              <span class="ledger-item__status">全栈实践，业务主体匿名展示</span>
+              <span class="ledger-item__toggle">展开 / 收起</span>
+            </summary>
+            <div class="ledger-item__body">
+              <figure class="ledger-item__figure">
+                <img src="assets/project-4.svg" alt="饰品供应链与业务自动化项目流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：样品开发，采购质检，入库结算</figcaption>
+              </figure>
+              <div class="ledger-item__details">
+                <p class="ledger-item__lead">从选款、样品开发到采购、质检、入库与供应商结算，贯通跨岗位协同。</p>
+                <dl class="dossier-grid">
+                  <div class="dossier-block">
+                    <dt>解决什么问题</dt>
+                    <dd>业务记录分散、流程交接难追踪，打印与 PDF 信息录入依赖重复人工操作。</dd>
+                  </div>
+                  <div class="dossier-block">
+                    <dt>主要功能</dt>
+                    <dd>样品节点与审批流转、采购订单、预约送货、入仓质检和结算；自研本地打印 Agent，支持吊牌与面单自定义打印；接入自部署 OCR，提取合同与检测报告 PDF 字段并回填表单。</dd>
+                  </div>
+                </dl>
+                <ul class="stack-list" aria-label="技术栈">
+                  <li>Java 17</li><li>Spring Boot</li><li>Spring Security</li><li>MyBatis</li><li>MySQL</li><li>Redis</li><li>Vue 3</li><li>Vite</li><li>Element Plus</li><li>Pinia</li><li>OCR</li><li>Docker Compose</li><li>Nginx</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <details class="ledger-item" data-category="业务系统">
+            <summary class="ledger-item__summary">
+              <span class="ledger-item__id">03</span>
+              <span class="ledger-item__title-wrap">
+                <span class="ledger-item__title">企业经营中台</span>
+                <span class="ledger-item__sub">Operations Hub，全栈开发</span>
+              </span>
+              <span class="ledger-item__cat">业务系统</span>
+              <span class="ledger-item__status">全栈实践，功能描述结合简历与本地文档</span>
+              <span class="ledger-item__toggle">展开 / 收起</span>
+            </summary>
+            <div class="ledger-item__body">
+              <figure class="ledger-item__figure">
+                <img src="assets/project-7.svg" alt="企业经营中台项目流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：排期计划，员工协同，工作汇报</figcaption>
+              </figure>
+              <div class="ledger-item__details">
+                <p class="ledger-item__lead">以管理端和员工端串联直播、招商、财务与任务通知，统一日常业务入口。</p>
+                <dl class="dossier-grid">
+                  <div class="dossier-block">
+                    <dt>解决什么问题</dt>
+                    <dd>资料散落在表格与聊天记录中，直播排期变动难同步，自然语言查询也需要遵守业务权限。</dd>
+                  </div>
+                  <div class="dossier-block">
+                    <dt>主要功能</dt>
+                    <dd>直播排期与变更通知、合作资料、报销汇总和发票催收提醒；直播数据采集、上传解析、入库与分析报告；行程语音报备与结构化整理；自然语言指令先经 RBAC 校验再查询业务信息。</dd>
+                  </div>
+                </dl>
+                <ul class="stack-list" aria-label="技术栈">
+                  <li>Java 17</li><li>Vue 3</li><li>TypeScript</li><li>Vite</li><li>MySQL</li><li>RBAC</li><li>钉钉集成</li><li>大模型 API</li><li>配置加密</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <details class="ledger-item" data-category="数据与创作">
+            <summary class="ledger-item__summary">
+              <span class="ledger-item__id">04</span>
+              <span class="ledger-item__title-wrap">
+                <span class="ledger-item__title">电商 AIGC 无限画布</span>
+                <span class="ledger-item__sub">Infinite Canvas，开源项目扩展</span>
+              </span>
+              <span class="ledger-item__cat">数据与创作</span>
+              <span class="ledger-item__status">基于现有开源项目扩展，不将底层框架作为原创成果</span>
+              <span class="ledger-item__toggle">展开 / 收起</span>
+            </summary>
+            <div class="ledger-item__body">
+              <figure class="ledger-item__figure">
+                <img src="assets/project-9.svg" alt="电商 AIGC 无限画布项目流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：创作素材，连接节点，生成迭代</figcaption>
+              </figure>
+              <div class="ledger-item__details">
+                <p class="ledger-item__lead">面向电商素材制作，将图像、视频模型和本地 ComfyUI 工作流接入节点式画布。</p>
+                <dl class="dossier-grid">
+                  <div class="dossier-block">
+                    <dt>解决什么问题</dt>
+                    <dd>商品图片需要反复拍摄、修图和调整，多模型工具切换造成流程与生成参数难以复用。</dd>
+                  </div>
+                  <div class="dossier-block">
+                    <dt>主要功能</dt>
+                    <dd>白底图、模特佩戴图、姿势图、场景图与买家秀素材辅助制作；结构化提示词与生成参数；连续修改、局部编辑与 ComfyUI 细节精修；图片、视频节点与素材流程扩展。</dd>
+                  </div>
+                </dl>
+                <ul class="stack-list" aria-label="技术栈">
+                  <li>Python</li><li>FastAPI</li><li>Uvicorn</li><li>Pydantic</li><li>JavaScript</li><li>HTTPX</li><li>Pillow</li><li>图像与视频模型 API</li><li>ComfyUI</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <details class="ledger-item" data-category="业务系统">
+            <summary class="ledger-item__summary">
+              <span class="ledger-item__id">05</span>
+              <span class="ledger-item__title-wrap">
+                <span class="ledger-item__title">智能仓储系统</span>
+                <span class="ledger-item__sub">Smart Warehouse，全栈开发</span>
+              </span>
+              <span class="ledger-item__cat">业务系统</span>
+              <span class="ledger-item__status">历史项目，全栈开发，基于若依</span>
+              <span class="ledger-item__toggle">展开 / 收起</span>
+            </summary>
+            <div class="ledger-item__body">
+              <figure class="ledger-item__figure">
+                <img src="assets/warehouse.svg" alt="智能仓储系统项目流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：货品绑定，库位分配，灯光定位</figcaption>
+              </figure>
+              <div class="ledger-item__details">
+                <p class="ledger-item__lead">将仓储业务记录与现场货架、箱体和设备定位连接起来。</p>
+                <dl class="dossier-grid">
+                  <div class="dossier-block">
+                    <dt>解决什么问题</dt>
+                    <dd>人工找货与库位分配效率低，实物箱体和系统记录容易脱节。</dd>
+                  </div>
+                  <div class="dossier-block">
+                    <dt>主要功能</dt>
+                    <dd>入库、出库、调拨；绑定 RFID、二维码与业务记录；对接 STM32 控制货架灯光和语音；同产品优先相邻库位、首次入库优先空位较多区域，出库按先进先出定位箱体。</dd>
+                  </div>
+                </dl>
+                <ul class="stack-list" aria-label="技术栈">
+                  <li>Spring Boot</li><li>Spring Security</li><li>MyBatis-Plus</li><li>MySQL</li><li>Redis</li><li>Vue</li><li>STM32</li><li>RFID</li><li>二维码</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <details class="ledger-item" data-category="业务系统">
+            <summary class="ledger-item__summary">
+              <span class="ledger-item__id">06</span>
+              <span class="ledger-item__title-wrap">
+                <span class="ledger-item__title">制造业 ERP 与设备联网</span>
+                <span class="ledger-item__sub">Manufacturing ERP，二次开发</span>
+              </span>
+              <span class="ledger-item__cat">业务系统</span>
+              <span class="ledger-item__status">历史项目，ERP 二次开发与硬件集成</span>
+              <span class="ledger-item__toggle">展开 / 收起</span>
+            </summary>
+            <div class="ledger-item__body">
+              <figure class="ledger-item__figure">
+                <img src="assets/manufacturing.svg" alt="制造业 ERP 与设备联网项目流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：设备采集，业务入库，生产分析</figcaption>
+              </figure>
+              <div class="ledger-item__details">
+                <p class="ledger-item__lead">围绕生产、设备、模具与品质管理扩展 ERP，并连接 PLC 实时数据。</p>
+                <dl class="dossier-grid">
+                  <div class="dossier-block">
+                    <dt>解决什么问题</dt>
+                    <dd>产出数据依赖人工汇总，维修保养与采购记录割裂，设备状态缺乏统一观察入口。</dd>
+                  </div>
+                  <div class="dossier-block">
+                    <dt>主要功能</dt>
+                    <dd>生产效率与未达产原因分析、产品标准与不良记录；设备和模具档案、维修保养提醒、模具采购对账；Modbus 与无线网关接入 PLC，采集打包和 CCD 检测数据；企业微信报餐与刷卡记录差异核对。</dd>
+                  </div>
+                </dl>
+                <ul class="stack-list" aria-label="技术栈">
+                  <li>Spring Boot</li><li>Vue</li><li>Ant Design Vue</li><li>MySQL</li><li>Modbus</li><li>PLC</li><li>无线网关</li><li>企业微信</li><li>PDF 访问保护</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <details class="ledger-item" data-category="业务系统">
+            <summary class="ledger-item__summary">
+              <span class="ledger-item__id">07</span>
+              <span class="ledger-item__title-wrap">
+                <span class="ledger-item__title">多端电商平台</span>
+                <span class="ledger-item__sub">Commerce Platform，前端与部分后端</span>
+              </span>
+              <span class="ledger-item__cat">业务系统</span>
+              <span class="ledger-item__status">历史项目，前端开发及部分后端</span>
+              <span class="ledger-item__toggle">展开 / 收起</span>
+            </summary>
+            <div class="ledger-item__body">
+              <figure class="ledger-item__figure">
+                <img src="assets/commerce.svg" alt="多端电商平台项目流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：商品展示，订单支付，运营分析</figcaption>
+              </figure>
+              <div class="ledger-item__details">
+                <p class="ledger-item__lead">面向管理后台、小程序、App 和 H5，组织商品、订单、渠道与财务功能。</p>
+                <dl class="dossier-grid">
+                  <div class="dossier-block">
+                    <dt>解决什么问题</dt>
+                    <dd>多端体验与后台职责需要协调，商品图片加载影响首页体验，运营数据需要集中呈现。</dd>
+                  </div>
+                  <div class="dossier-block">
+                    <dt>主要功能</dt>
+                    <dd>公司、供应商与渠道后台拆分；商品及推荐专区、支付集成、App/H5 打包发布；用户地域分布、日销售额和销量排行；缓存、图片懒加载与后端问题修复。</dd>
+                  </div>
+                </dl>
+                <ul class="stack-list" aria-label="技术栈">
+                  <li>Vue</li><li>uni-app</li><li>小程序</li><li>App</li><li>H5</li><li>ECharts</li><li>支付 API</li><li>缓存与图片懒加载</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <details class="ledger-item" data-category="业务系统">
+            <summary class="ledger-item__summary">
+              <span class="ledger-item__id">08</span>
+              <span class="ledger-item__title-wrap">
+                <span class="ledger-item__title">智慧园区平台</span>
+                <span class="ledger-item__sub">Smart Park，前端开发</span>
+              </span>
+              <span class="ledger-item__cat">业务系统</span>
+              <span class="ledger-item__status">历史项目，前端交付与 SDK 集成</span>
+              <span class="ledger-item__toggle">展开 / 收起</span>
+            </summary>
+            <div class="ledger-item__body">
+              <figure class="ledger-item__figure">
+                <img src="assets/park.svg" alt="智慧园区平台项目流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：地图展示，业务协同，监控大屏</figcaption>
+              </figure>
+              <div class="ledger-item__details">
+                <p class="ledger-item__lead">为园区管理与企业服务提供后台、小程序和户外大屏。</p>
+                <dl class="dossier-grid">
+                  <div class="dossier-block">
+                    <dt>解决什么问题</dt>
+                    <dd>地图、监控、进度和园区信息来自不同系统，需要形成一致的前端操作入口。</dd>
+                  </div>
+                  <div class="dossier-block">
+                    <dt>主要功能</dt>
+                    <dd>园区服务、安全生产、招商与信息发布；ArcGIS 地图及 SHP 导入展示；基于表格实现甘特图；集成监控 Web 控件 SDK；数据可视化与户外大屏。</dd>
+                  </div>
+                </dl>
+                <ul class="stack-list" aria-label="技术栈">
+                  <li>Vue</li><li>Element UI</li><li>ArcGIS</li><li>SHP</li><li>海康 Web SDK</li><li>Tailwind CSS</li><li>ECharts</li><li>若依微服务</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <details class="ledger-item" data-category="业务系统">
+            <summary class="ledger-item__summary">
+              <span class="ledger-item__id">09</span>
+              <span class="ledger-item__title-wrap">
+                <span class="ledger-item__title">CRM 桌面管理系统</span>
+                <span class="ledger-item__sub">Desktop CRM，前端开发</span>
+              </span>
+              <span class="ledger-item__cat">业务系统</span>
+              <span class="ledger-item__status">历史项目，桌面端前端开发</span>
+              <span class="ledger-item__toggle">展开 / 收起</span>
+            </summary>
+            <div class="ledger-item__body">
+              <figure class="ledger-item__figure">
+                <img src="assets/crm.svg" alt="CRM 桌面管理系统项目流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：组织权限，业务协作，自动更新</figcaption>
+              </figure>
+              <div class="ledger-item__details">
+                <p class="ledger-item__lead">将组织权限、客户业务与在线文档带到桌面客户端。</p>
+                <dl class="dossier-grid">
+                  <div class="dossier-block">
+                    <dt>解决什么问题</dt>
+                    <dd>组织与角色权限复杂，桌面版本需要更新，文件和业务数据入口分散。</dd>
+                  </div>
+                  <div class="dossier-block">
+                    <dt>主要功能</dt>
+                    <dd>用户、机构、岗位、角色管理；动态路由与菜单/按钮权限展示；客户端自动检测、下载和安装更新；API、上传和人员选择组件；OSS 存储、数据可视化、文档编辑与协议签署。</dd>
+                  </div>
+                </dl>
+                <ul class="stack-list" aria-label="技术栈">
+                  <li>Electron</li><li>Vue 3</li><li>Vite</li><li>SCUI</li><li>Element Plus</li><li>ECharts</li><li>autoUpdater</li><li>OSS</li><li>wangEditor</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <details class="ledger-item" data-category="业务系统">
+            <summary class="ledger-item__summary">
+              <span class="ledger-item__id">10</span>
+              <span class="ledger-item__title-wrap">
+                <span class="ledger-item__title">垂直电商后台与 App</span>
+                <span class="ledger-item__sub">Specialty Commerce，前端开发</span>
+              </span>
+              <span class="ledger-item__cat">业务系统</span>
+              <span class="ledger-item__status">历史项目，前端开发与持续维护</span>
+              <span class="ledger-item__toggle">展开 / 收起</span>
+            </summary>
+            <div class="ledger-item__body">
+              <figure class="ledger-item__figure">
+                <img src="assets/specialty.svg" alt="垂直电商后台与 App项目流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：商品管理，订单履约，经营数据</figcaption>
+              </figure>
+              <div class="ledger-item__details">
+                <p class="ledger-item__lead">围绕商品、订单、员工权限与商城管理，交付后台及 App 业务页面。</p>
+                <dl class="dossier-grid">
+                  <div class="dossier-block">
+                    <dt>解决什么问题</dt>
+                    <dd>电商业务模块繁多，接口异常和重复查询影响操作体验，页面加载需要优化。</dd>
+                  </div>
+                  <div class="dossier-block">
+                    <dt>主要功能</dt>
+                    <dd>商品订单与员工管理、菜单/按钮权限、第三方支付与物流 SDK、文件上传和经营数据展示；模块化接口与异常拦截、异步组件、懒加载、防抖与页面缓存。</dd>
+                  </div>
+                </dl>
+                <ul class="stack-list" aria-label="技术栈">
+                  <li>Vue 2</li><li>Vue Router</li><li>Vuex</li><li>Element UI</li><li>Axios</li><li>keep-alive</li><li>支付与物流 SDK</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <details class="ledger-item" data-category="数据与创作">
+            <summary class="ledger-item__summary">
+              <span class="ledger-item__id">11</span>
+              <span class="ledger-item__title-wrap">
+                <span class="ledger-item__title">语帧 VoiceFrame</span>
+                <span class="ledger-item__sub">Local Transcription Workspace，个人研发</span>
+              </span>
+              <span class="ledger-item__cat">数据与创作</span>
+              <span class="ledger-item__status">个人研发，项目介绍依据简历</span>
+              <span class="ledger-item__toggle">展开 / 收起</span>
+            </summary>
+            <div class="ledger-item__body">
+              <figure class="ledger-item__figure">
+                <img src="assets/voiceframe.svg" alt="语帧 VoiceFrame项目流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：作品同步，本地转写，时间轴导出</figcaption>
+              </figure>
+              <div class="ledger-item__details">
+                <p class="ledger-item__lead">将公开视频采集、项目管理、按需下载和语音转写整合为本地工作台。</p>
+                <dl class="dossier-grid">
+                  <div class="dossier-block">
+                    <dt>解决什么问题</dt>
+                    <dd>视频素材采集与转写分散，长任务中断后难恢复，文本缺少可定位的时间轴。</dd>
+                  </div>
+                  <div class="dossier-block">
+                    <dt>主要功能</dt>
+                    <dd>公开视频链接解析、博主项目管理、作品增量同步、按需下载与本地转写；任务暂停、继续和失败重试；带时间轴文本导出。</dd>
+                  </div>
+                </dl>
+                <ul class="stack-list" aria-label="技术栈">
+                  <li>Electron</li><li>React</li><li>TypeScript</li><li>Python</li><li>FastAPI</li><li>SQLite</li><li>FFmpeg</li><li>faster-whisper</li><li>Playwright</li><li>yt-dlp</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <details class="ledger-item" data-category="业务系统">
+            <summary class="ledger-item__summary">
+              <span class="ledger-item__id">12</span>
+              <span class="ledger-item__title-wrap">
+                <span class="ledger-item__title">个人外贸代理</span>
+                <span class="ledger-item__sub">PFT Agent</span>
+              </span>
+              <span class="ledger-item__cat">业务系统</span>
+              <span class="ledger-item__status">持续开发</span>
+              <span class="ledger-item__toggle">展开 / 收起</span>
+            </summary>
+            <div class="ledger-item__body">
+              <figure class="ledger-item__figure">
+                <img src="assets/project-3.svg" alt="个人外贸代理流程示意：客户线索、出口报价、持续跟进" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：客户线索，出口报价，持续跟进</figcaption>
+              </figure>
+              <div class="ledger-item__details">
+                <p class="ledger-item__lead">围绕独立外贸工作流，将客户线索、供应商研究、报价与消息草稿组织在同一工作台。</p>
+                <dl class="dossier-grid">
+                  <div class="dossier-block">
+                    <dt>解决什么问题</dt>
+                    <dd>个人外贸线索、供应商资料和报价分散，跟进上下文容易丢失。</dd>
+                  </div>
+                  <div class="dossier-block">
+                    <dt>主要功能</dt>
+                    <dd>客户与供应商档案、选品研究、出口报价、物流报价对比、消息草稿和流程记录。</dd>
+                  </div>
+                </dl>
+                <ul class="stack-list" aria-label="技术栈">
+                  <li>TypeScript</li><li>Vercel AI SDK</li><li>Zod</li><li>Vitest</li><li>Docker Compose</li><li>Hono</li><li>Mastra</li><li>PostgreSQL</li><li>Redis</li><li>Drizzle</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <details class="ledger-item" data-category="业务系统">
+            <summary class="ledger-item__summary">
+              <span class="ledger-item__id">13</span>
+              <span class="ledger-item__title-wrap">
+                <span class="ledger-item__title">服装供应链</span>
+                <span class="ledger-item__sub">Apparel Workspace</span>
+              </span>
+              <span class="ledger-item__cat">业务系统</span>
+              <span class="ledger-item__status">开发中；匿名展示</span>
+              <span class="ledger-item__toggle">展开 / 收起</span>
+            </summary>
+            <div class="ledger-item__body">
+              <figure class="ledger-item__figure">
+                <img src="assets/project-5.svg" alt="服装供应链流程示意：样品审款、产品建档、采购跟单" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：样品审款，产品建档，采购跟单</figcaption>
+              </figure>
+              <div class="ledger-item__details">
+                <p class="ledger-item__lead">基于模块化后端和管理界面，构建服装供应链业务的管理基础与系统权限能力。</p>
+                <dl class="dossier-grid">
+                  <div class="dossier-block">
+                    <dt>解决什么问题</dt>
+                    <dd>服装开发资料和审批分散，难以追溯审款、成本与生产流转。</dd>
+                  </div>
+                  <div class="dossier-block">
+                    <dt>主要功能</dt>
+                    <dd>样品池、审款确认、产品资料与 BOM、核价议价、采购跟单、库存质检及对账。</dd>
+                  </div>
+                </dl>
+                <ul class="stack-list" aria-label="技术栈">
+                  <li>Spring Boot</li><li>Spring Security</li><li>Vue 3</li><li>MyBatis</li><li>Vite</li><li>MySQL</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <details class="ledger-item" data-category="业务系统">
+            <summary class="ledger-item__summary">
+              <span class="ledger-item__id">14</span>
+              <span class="ledger-item__title-wrap">
+                <span class="ledger-item__title">会员积分小程序</span>
+                <span class="ledger-item__sub">Member Studio</span>
+              </span>
+              <span class="ledger-item__cat">业务系统</span>
+              <span class="ledger-item__status">核心流程已实现；正式接入待完善</span>
+              <span class="ledger-item__toggle">展开 / 收起</span>
+            </summary>
+            <div class="ledger-item__body">
+              <figure class="ledger-item__figure">
+                <img src="assets/project-6.svg" alt="会员积分小程序流程示意：会员签到、积分兑换、履约售后" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：会员签到，积分兑换，履约售后</figcaption>
+              </figure>
+              <div class="ledger-item__details">
+                <p class="ledger-item__lead">连接会员签到、积分兑换、库存、履约与售后，配套运营后台和共享业务接口。</p>
+                <dl class="dossier-grid">
+                  <div class="dossier-block">
+                    <dt>解决什么问题</dt>
+                    <dd>会员积分、兑换库存与售后分别记账，容易出现扣分和库存不一致。</dd>
+                  </div>
+                  <div class="dossier-block">
+                    <dt>主要功能</dt>
+                    <dd>签到与积分流水、商品规格与库存、幂等兑换、履约售后、优惠券和角色权限。</dd>
+                  </div>
+                </dl>
+                <ul class="stack-list" aria-label="技术栈">
+                  <li>微信小程序</li><li>Vant</li><li>Node.js</li><li>SQLite</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <details class="ledger-item" data-category="数据与创作">
+            <summary class="ledger-item__summary">
+              <span class="ledger-item__id">15</span>
+              <span class="ledger-item__title-wrap">
+                <span class="ledger-item__title">本地因子研究</span>
+                <span class="ledger-item__sub">Quant Research</span>
+              </span>
+              <span class="ledger-item__cat">数据与创作</span>
+              <span class="ledger-item__status">研究工具；不代表未来收益</span>
+              <span class="ledger-item__toggle">展开 / 收起</span>
+            </summary>
+            <div class="ledger-item__body">
+              <figure class="ledger-item__figure">
+                <img src="assets/project-8.svg" alt="本地因子研究流程示意：市场假设、因子检验、组合验证" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：市场假设，因子检验，组合验证</figcaption>
+              </figure>
+              <div class="ledger-item__details">
+                <p class="ledger-item__lead">从自然语言市场假设出发，以时间对齐的数据检验因子，记录样本外证据与组合验证。</p>
+                <dl class="dossier-grid">
+                  <div class="dossier-block">
+                    <dt>解决什么问题</dt>
+                    <dd>投资想法难以重复验证，历史数据还可能提前使用未公开信息。</dd>
+                  </div>
+                  <div class="dossier-block">
+                    <dt>主要功能</dt>
+                    <dd>自然语言假设、公告时间对齐、单因子样本外检验、因子评级、组合验证与数据增量更新。</dd>
+                  </div>
+                </dl>
+                <ul class="stack-list" aria-label="技术栈">
+                  <li>Python</li><li>React</li><li>TypeScript</li><li>DuckDB</li><li>Parquet</li><li>SQLite</li><li>Vite</li><li>AkShare</li><li>Rank IC / ICIR</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <details class="ledger-item" data-category="数据与创作">
+            <summary class="ledger-item__summary">
+              <span class="ledger-item__id">16</span>
+              <span class="ledger-item__title-wrap">
+                <span class="ledger-item__title">数字人直播探索</span>
+                <span class="ledger-item__sub">Virtual Presenter</span>
+              </span>
+              <span class="ledger-item__cat">数据与创作</span>
+              <span class="ledger-item__status">方案阶段；尚无可运行应用</span>
+              <span class="ledger-item__toggle">展开 / 收起</span>
+            </summary>
+            <div class="ledger-item__body">
+              <figure class="ledger-item__figure">
+                <img src="assets/project-11.svg" alt="数字人直播探索流程示意：预生成口播、商品特写、返回口播" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：预生成口播，商品特写，返回口播</figcaption>
+              </figure>
+              <div class="ledger-item__details">
+                <p class="ledger-item__lead">研究预生成口播、商品特写和顾客问题的衔接，设计可由人工接管的直播播放流程。</p>
+                <dl class="dossier-grid">
+                  <div class="dossier-block">
+                    <dt>解决什么问题</dt>
+                    <dd>希望在连续口播中响应商品问题，同时保留人工审核与接管。</dd>
+                  </div>
+                  <div class="dossier-block">
+                    <dt>规划功能</dt>
+                    <dd>规划功能：审核口播、预生成视频、播放队列、商品特写切换与问题插播；尚未实现应用。</dd>
+                  </div>
+                </dl>
+                <ul class="stack-list" aria-label="拟用技术与工具">
+                  <li>拟用：OBS</li><li>数字人生成服务</li><li>官方评论接口（待核实）</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <details class="ledger-item" data-category="业务系统">
+            <summary class="ledger-item__summary">
+              <span class="ledger-item__id">17</span>
+              <span class="ledger-item__title-wrap">
+                <span class="ledger-item__title">库存接口验证</span>
+                <span class="ledger-item__sub">Inventory Bridge</span>
+              </span>
+              <span class="ledger-item__cat">业务系统</span>
+              <span class="ledger-item__status">已完成部分只读实测；匿名展示</span>
+              <span class="ledger-item__toggle">展开 / 收起</span>
+            </summary>
+            <div class="ledger-item__body">
+              <figure class="ledger-item__figure">
+                <img src="assets/project-12.svg" alt="库存接口验证流程示意：接口鉴权、只读查询、字段映射" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：接口鉴权，只读查询，字段映射</figcaption>
+              </figure>
+              <div class="ledger-item__details">
+                <p class="ledger-item__lead">以只读查询验证库存与款式接口，梳理不同系统间的商品编码、鉴权和字段映射。</p>
+                <dl class="dossier-grid">
+                  <div class="dossier-block">
+                    <dt>解决什么问题</dt>
+                    <dd>不同库存系统的商品编码与鉴权方式不同，数据对接前缺少验证。</dd>
+                  </div>
+                  <div class="dossier-block">
+                    <dt>主要功能</dt>
+                    <dd>只读库存与款式查询、接口鉴权、字段映射、结果记录、失败与空结果区分。</dd>
+                  </div>
+                </dl>
+                <ul class="stack-list" aria-label="技术栈">
+                  <li>Python 3</li><li>标准库</li><li>HTTP API</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--quiet" id="about" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <h2 id="about-heading">理解业务，<br>交付系统。</h2>
+          <p>从需求梳理、技术选型到前后端开发、部署运维，关注完整交付。实践覆盖供应链、企业经营中台、制造业 ERP、智能仓储、多端电商与 AI 应用，也参与团队协作、任务分配与技术培训。</p>
+          <p class="credits">业务项目均以通用名称展示，页面内架构图均为系统流程示意（非实机截图）。历史项目按实际职责标注；开源扩展与二次开发保留来源性质，不将上游框架作为原创成果。</p>
+        </div>
+
+        <dl class="skills-dl" aria-label="技术能力结构">
+          
+          <div class="skills-dl__row">
+            <dt>前端与多端</dt>
+            <dd>
+              <ul class="skill-items">
+                <li>Vue 2/3</li><li>TypeScript</li><li>React</li><li>Element UI/Plus</li><li>uni-app</li><li>微信小程序</li><li>Electron</li><li>ECharts</li><li>ArcGIS</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skills-dl__row">
+            <dt>后端与数据</dt>
+            <dd>
+              <ul class="skill-items">
+                <li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>MyBatis / MyBatis-Plus</li><li>Python</li><li>FastAPI</li><li>MySQL</li><li>PostgreSQL</li><li>Redis</li><li>SQLite</li><li>RabbitMQ</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skills-dl__row">
+            <dt>AI 与工程交付</dt>
+            <dd>
+              <ul class="skill-items">
+                <li>Agent</li><li>RAG</li><li>Embedding</li><li>大模型 API</li><li>OCR</li><li>ComfyUI</li><li>Linux</li><li>Docker / Podman</li><li>Nginx</li><li>阿里云</li><li>云效 Flow</li><li>CI/CD</li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Kiwi</h3>
+          <p>资深全栈工程师，位于杭州。专注于 AI 应用、企业业务系统与工程交付。</p>
+        </div>
+        <div class="footer-col">
+          <h3>联系方式</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:kiwi1008@foxmail.com">kiwi1008@foxmail.com</a></li>
+            <li><a href="tel:+8617682307996">+86 17682307996</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>页面导航</h3>
+          <ul class="footer-links">
+            <li><a href="#featured">重点案例</a></li>
+            <li><a href="#work">项目档案</a></li>
+            <li><a href="#about">关于</a></li>
+            <li><a href="#top">回到顶部</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>All code proudly presented by Kiwi</span>
+        <a href="#top">回到顶部</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // Workbench tabs
+      const tabs = [...document.querySelectorAll('.workbench__tab')];
+      const panels = [...document.querySelectorAll('.workbench__panel')];
+      function activateTab(idx) {
+        tabs.forEach((tab, i) => {
+          const active = i === idx;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+          panels[i].hidden = !active;
+        });
+      }
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => activateTab(i));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            const next = (i + 1) % tabs.length;
+            activateTab(next);
+            tabs[next].focus();
+          } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const prev = (i - 1 + tabs.length) % tabs.length;
+            activateTab(prev);
+            tabs[prev].focus();
+          }
+        });
+      });
+
+      // Domain filter + Expand/Collapse all
+      const filterBtns = [...document.querySelectorAll('.filter-btn')];
+      const ledgerItems = [...document.querySelectorAll('.ledger-item')];
+      const countEl = document.getElementById('result-count');
+      const expandAllBtn = document.getElementById('expand-all-btn');
+
+      function syncExpandLabel() {
+        const visibleItems = ledgerItems.filter((item) => !item.hidden);
+        const allOpen = visibleItems.length > 0 && visibleItems.every((item) => item.open);
+        expandAllBtn.setAttribute('aria-pressed', String(allOpen));
+        expandAllBtn.textContent = allOpen ? '收起全部' : '展开全部';
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          const f = btn.dataset.filter;
+          let visible = 0;
+          ledgerItems.forEach((item) => {
+            const hide = f !== '全部' && item.dataset.category !== f;
+            item.hidden = hide;
+            if (!hide) visible++;
+          });
+          countEl.textContent = '当前显示 ' + visible + ' 个项目';
+          syncExpandLabel();
+        });
+      });
+
+      expandAllBtn.addEventListener('click', () => {
+        const visibleItems = ledgerItems.filter((item) => !item.hidden);
+        const shouldOpen = !visibleItems.every((item) => item.open);
+        visibleItems.forEach((item) => {
+          item.open = shouldOpen;
+        });
+        syncExpandLabel();
+      });
+
+      ledgerItems.forEach((item) => item.addEventListener('toggle', syncExpandLabel));
+
+      // Motion toggle + Vantage oblique topographic point-cloud canvas (points only, no lines, no glow)
+      const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+      const motionBtn = document.getElementById('motion-toggle');
+      const motionStatus = document.getElementById('motion-status');
+      const stage = document.getElementById('terrain-stage');
+      const canvas = document.getElementById('vantage-cloud');
+      const ctx = canvas.getContext('2d');
+
+      let paused = motionQuery.matches;
+      let inView = true;
+      let w = 0;
+      let h = 0;
+      let t = 1.8;
+      let last = 0;
+      let raf = 0;
+      let tiltX = 0;
+      let tiltY = 0;
+
+      const cs = getComputedStyle(document.documentElement);
+      const colPaper = cs.getPropertyValue('--color-paper').trim();
+      const colLo = cs.getPropertyValue('--point-lo').trim();
+      const colMid = cs.getPropertyValue('--point-mid').trim();
+      const colHi = cs.getPropertyValue('--point-hi').trim();
+      const colLime = cs.getPropertyValue('--color-accent').trim();
+
+      const pts = [];
+      const cols = 64;
+      const rows = 44;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const nx = (c / (cols - 1)) * 2 - 1;
+          const nz = (r / (rows - 1)) * 2 - 1;
+          const ridge1 = Math.exp(-((nx - 0.35) ** 2 * 5 + (nz + 0.15) ** 2 * 4)) * 0.65;
+          const ridge2 = Math.exp(-((nx + 0.42) ** 2 * 6 + (nz - 0.25) ** 2 * 5)) * 0.48;
+          const ridge3 = Math.exp(-((nx - 0.05) ** 2 * 8 + (nz - 0.42) ** 2 * 7)) * 0.38;
+          const wave = Math.sin(nx * 5.2) * Math.cos(nz * 4.1) * 0.08;
+          const ny = ridge1 + ridge2 + ridge3 + wave;
+          const found = ridge1 > 0.42 || ridge2 > 0.34;
+          pts.push({ nx, ny, nz, found });
+        }
+      }
+
+      function resize() {
+        const rect = stage.getBoundingClientRect();
+        w = Math.max(1, Math.round(rect.width));
+        h = Math.max(1, Math.round(rect.height));
+        const dpr = Math.min(devicePixelRatio || 1, 1.5);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw();
+      }
+
+      function draw() {
+        ctx.fillStyle = colPaper;
+        ctx.fillRect(0, 0, w, h);
+
+        const angle = t * 0.052 + tiltX * 0.08;
+        const cosA = Math.cos(angle);
+        const sinA = Math.sin(angle);
+        const pitch = 0.62 + tiltY * 0.04;
+        const sweep = ((t * 0.14) % 2.4) - 1.2;
+        const scale = Math.min(w, h) * 0.56;
+        const cx = w * 0.52;
+        const cy = h * 0.56;
+
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          const rx = p.nx * cosA - p.nz * sinA;
+          const rz = p.nx * sinA + p.nz * cosA;
+          const depth = rz + 2.4;
+          const persp = 1.9 / depth;
+          const sx = cx + rx * scale * persp;
+          const sy = cy + (rz * pitch - p.ny * 1.15) * scale * persp;
+
+          const edgeFade = Math.max(0, 1 - Math.hypot(p.nx, p.nz) * 0.72);
+          if (edgeFade <= 0.05) continue;
+
+          const distSweep = Math.abs(rx - sweep);
+          const lit = distSweep < 0.12;
+          const size = Math.max(1, persp * (lit ? 2.2 : p.found ? 1.85 : 1.35));
+
+          ctx.globalAlpha = Math.min(1, edgeFade * (lit ? 0.96 : 0.78));
+          if (p.found && (lit || p.ny > 0.5)) {
+            ctx.fillStyle = colLime;
+          } else if (lit) {
+            ctx.fillStyle = colHi;
+          } else if (p.ny > 0.28) {
+            ctx.fillStyle = colMid;
+          } else {
+            ctx.fillStyle = colLo;
+          }
+          ctx.fillRect(sx, sy, size, size);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function tick(now) {
+        if (paused || !inView || document.hidden) {
+          raf = 0;
+          return;
+        }
+        t += Math.min((now - last) / 1000, 0.05);
+        last = now;
+        draw();
+        raf = requestAnimationFrame(tick);
+      }
+
+      function syncMotion() {
+        document.body.classList.toggle('motion-paused', paused);
+        motionBtn.setAttribute('aria-pressed', String(paused));
+        motionBtn.textContent = paused ? '恢复动效' : '暂停动效';
+        motionStatus.textContent = paused ? '地形点云已暂停（静态帧）' : '地形点云运行中';
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        draw();
+        if (!paused && inView && !document.hidden) {
+          last = performance.now();
+          raf = requestAnimationFrame(tick);
+        }
+      }
+
+      motionBtn.addEventListener('click', () => {
+        paused = !paused;
+        syncMotion();
+      });
+      motionQuery.addEventListener('change', (e) => {
+        paused = e.matches;
+        syncMotion();
+      });
+      document.addEventListener('visibilitychange', syncMotion);
+      stage.addEventListener('pointermove', (e) => {
+        if (paused) return;
+        const r = stage.getBoundingClientRect();
+        tiltX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        tiltY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting;
+          syncMotion();
+        }).observe(stage);
+      }
+      addEventListener('resize', resize);
+      resize();
+      syncMotion();
+    })();
+  </script>
+</body>
+</html>
