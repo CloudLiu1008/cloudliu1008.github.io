@@ -15,7 +15,7 @@
   <title>Kiwi：全栈工程师与项目实践</title>
   <style>
 /* Hallmark · shape: Workbench · genre: modern-minimal · theme: Vantage (deal 3/3, seed full-stack-engineer-portfolio-showcasing-3503·c44142c4·2026-12-08·r0) · draw: d103f7 · redesign: full · copy: verbatim
- * hero: Stage · nav: banner over a retracting bar · footer: index columns · imagery: 17 existing SVG workflow diagrams · signature: interactive 3D topographic point-cloud canvas with sweep plane and domain layer toggles · vantage: terrain/steel
+ * hero: Stage · nav: banner over a retracting bar · footer: index columns · imagery: 18 Vantage architectural SVG workflow schematics · signature: interactive 3D topographic point-cloud canvas with sweep plane and domain layer toggles · vantage: terrain/steel
  * axes: dark/grotesk-sans/chromatic-lime · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, 17 projects risk crowding the page; moved full archive into scannable ledger rows with native details disclosure while keeping top 3 flagship cases in a focused workbench */
 :root {
@@ -1076,7 +1076,7 @@ body.motion-paused .live-indicator {
           <dl class="hero__facts ticks" aria-label="项目分布概览">
             <div>
               <dt>全部项目</dt>
-              <dd class="num">17<span class="unit">项</span></dd>
+              <dd class="num">18<span class="unit">项</span></dd>
             </div>
             <div>
               <dt>业务系统</dt>
@@ -1084,7 +1084,7 @@ body.motion-paused .live-indicator {
             </div>
             <div>
               <dt>AI 与创作</dt>
-              <dd class="num">5<span class="unit">项</span></dd>
+              <dd class="num">6<span class="unit">项</span></dd>
             </div>
           </dl>
         </div>
@@ -1103,7 +1103,7 @@ body.motion-paused .live-indicator {
       <div class="container">
         <div class="section-head">
           <h2 id="featured-heading">重点案例拆解</h2>
-          <p class="section-head__note">选取三个代表性系统，从问题边界、核心能力到架构流程完整展开（配图均为系统流程示意）。</p>
+          <p class="section-head__note">选取四个代表性系统，从演进渊源、问题边界、核心能力到架构流程完整展开（配图均为系统流程示意）。</p>
         </div>
 
         <div class="workbench">
@@ -1116,11 +1116,16 @@ body.motion-paused .live-indicator {
             </button>
             <button class="workbench__tab" type="button" role="tab" id="v-tab-1" aria-selected="false" aria-controls="v-panel-1" tabindex="-1">
               <span class="workbench__num">02</span>
-              <span class="workbench__name">饰品供应链与业务自动化</span>
-              <span class="workbench__cat">业务系统</span>
+              <span class="workbench__name">GoldSail（金帆）</span>
+              <span class="workbench__cat">AI 与自动化</span>
             </button>
             <button class="workbench__tab" type="button" role="tab" id="v-tab-2" aria-selected="false" aria-controls="v-panel-2" tabindex="-1">
               <span class="workbench__num">03</span>
+              <span class="workbench__name">饰品供应链与业务自动化</span>
+              <span class="workbench__cat">业务系统</span>
+            </button>
+            <button class="workbench__tab" type="button" role="tab" id="v-tab-3" aria-selected="false" aria-controls="v-panel-3" tabindex="-1">
+              <span class="workbench__num">04</span>
               <span class="workbench__name">企业经营中台</span>
               <span class="workbench__cat">业务系统</span>
             </button>
@@ -1155,6 +1160,39 @@ body.motion-paused .live-indicator {
             </article>
             <article class="workbench__panel ticks" role="tabpanel" id="v-panel-1" aria-labelledby="v-tab-1" hidden>
               <figure class="workbench__media">
+                <img src="assets/goldsail.svg" alt="GoldSail（金帆）多 Agent 外贸采购代理协同与风控系统流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：背调与闸门一，规格与归一比价，防跳单与履约</figcaption>
+              </figure>
+              <div class="workbench__header">
+                <h3>GoldSail（金帆）</h3>
+                <span class="workbench__sub">多 Agent 外贸采购代理协同与风控工作台</span>
+              </div>
+              <p class="workbench__summary">面向 SOHO 社媒外贸采购代理与轻资产贸易商的多 Agent 协同与风控工作台，将获客背调、规格量化、同口径比价、确定性 FOB 核算、双向防跳单脱敏与长周期跟进收进可控、可审计、可回放的流水线。</p>
+              <dl class="dossier-grid">
+                <div class="dossier-block">
+                  <dt>与 Kiwi Desk 的渊源</dt>
+                  <dd>在 Kiwi Desk 完成单 Agent 工单、RAG、独立知识服务与容器化演进（定版 v1.0-single-agent）后，为保持代码干净解耦而独立开仓打造的新一代多 Agent 实战项目。系统沿用了 Kiwi Desk 在原文引用核验、防 Prompt 注入、HITL 客户端 UUID 幂等回执、跨端 traceId 透传及独立 Eval 评测方面的工程实践，采用独立端口与数据库 Schema 隔离共存，并升级为 1 总控 Coordinator 加 4 专职 Agent 与独立 Critic 的多 Agent 状态机架构。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>外贸采购代理单人作战时，询盘背调耗时、需求规格模糊易扯皮、多厂异口径报价难比对且人工算错 FOB 与退税风险高；同时买家与工厂信息交叉泄露易引发跳单，单靠通用提示词无法守住资金与合规底线。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>多 Agent 分域协作（1 总控 Coordinator 加 Blackboard 共享工作记忆，配合获客背调、供应链比价、规格单证与独立防跳单 Critic）与真实只读 MCP 工具（DNS MX 验活、官网解析、PDF 生成及元数据防泄露扫描）；三道 Java 后端硬状态机闸门（10 条一票否决与分级、Spec Sheet 书面确认与协议签署守卫、合规出口与实到外汇及放单阻断）加确定性 FOB 与 13% 退税计算引擎；长周期跟进调度器、社媒 16 项逐帧去标识化门禁与四张复利表；全栈轨迹与 Token 成本看板及 61 条冻结用例的 Trajectory Eval Harness；支持真实 OpenAI 兼容模型与热更新设置中心、HS256 JWT 鉴权、Fernet 数据库静态加密、真实 IMAP/SMTP 邮件通道与日夜双主题宽屏驾驶舱。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>开发进度</dt>
+                  <dd>Phase 0（三端骨架联通）、Phase 1（询盘背调与闸门一、规格量化与闸门二、三厂归一比价与防泄露 FOB PDF、全栈轨迹看板与 39 例评测）、Phase 2（长周期异步跟进调度与闸门三履约风控）及 Phase 3（社媒 16 项去标识化门禁、四张复利表、Docker Compose 与 kind 部署）全部路线图里程碑均已交付并通过实库与 61 条轨迹级 Eval 验收；后续已继续完成真实模型接入、热更新系统设置中心、JWT 鉴权、Fernet 落盘加密、真实收发邮件通道及宽屏日夜双主题驾驶舱改版。</dd>
+                </div>
+              </dl>
+              <ul class="stack-list" aria-label="技术栈">
+                <li>Java 17</li><li>Spring Boot</li><li>PostgreSQL (pgvector)</li><li>Flyway</li><li>Python 3.12</li><li>FastAPI</li><li>LangGraph</li><li>MCP</li><li>Vue 3</li><li>TypeScript</li><li>Vite</li><li>Docker Compose</li><li>Kubernetes (kind)</li><li>JWT / Fernet</li><li>IMAP / SMTP</li><li>Trajectory Eval</li>
+              </ul>
+              <p class="status-note">个人研发，Phase 0 至 Phase 3 全路线图及真实模型、邮件与安全认证均已交付验收</p>
+            </article>
+            <article class="workbench__panel ticks" role="tabpanel" id="v-panel-2" aria-labelledby="v-tab-2" hidden>
+              <figure class="workbench__media">
                 <img src="assets/project-4.svg" alt="饰品供应链与业务自动化项目流程示意" width="800" height="500" loading="lazy">
                 <figcaption>流程架构：样品开发，采购质检，入库结算</figcaption>
               </figure>
@@ -1178,7 +1216,7 @@ body.motion-paused .live-indicator {
               </ul>
               <p class="status-note">全栈实践，业务主体匿名展示</p>
             </article>
-            <article class="workbench__panel ticks" role="tabpanel" id="v-panel-2" aria-labelledby="v-tab-2" hidden>
+            <article class="workbench__panel ticks" role="tabpanel" id="v-panel-3" aria-labelledby="v-tab-3" hidden>
               <figure class="workbench__media">
                 <img src="assets/project-7.svg" alt="企业经营中台项目流程示意" width="800" height="500" loading="lazy">
                 <figcaption>流程架构：排期计划，员工协同，工作汇报</figcaption>
@@ -1217,13 +1255,13 @@ body.motion-paused .live-indicator {
 
         <div class="filter-bar">
           <div class="filters" role="group" aria-label="按领域筛选">
-            <button class="filter-btn" type="button" data-filter="全部" aria-pressed="true">全部 (17)</button>
-            <button class="filter-btn" type="button" data-filter="AI 与自动化" aria-pressed="false">AI 与自动化 (1)</button>
+            <button class="filter-btn" type="button" data-filter="全部" aria-pressed="true">全部 (18)</button>
+            <button class="filter-btn" type="button" data-filter="AI 与自动化" aria-pressed="false">AI 与自动化 (2)</button>
             <button class="filter-btn" type="button" data-filter="业务系统" aria-pressed="false">业务系统 (12)</button>
             <button class="filter-btn" type="button" data-filter="数据与创作" aria-pressed="false">数据与创作 (4)</button>
           </div>
           <div class="filter-actions">
-            <p class="filter-count" id="result-count" role="status" aria-live="polite">当前显示 17 个项目</p>
+            <p class="filter-count" id="result-count" role="status" aria-live="polite">当前显示 18 个项目</p>
             <button class="expand-btn" type="button" id="expand-all-btn" aria-pressed="false">展开全部</button>
           </div>
         </div>
@@ -1256,14 +1294,14 @@ body.motion-paused .live-indicator {
               <div class="ledger-item__details">
                 <p class="ledger-item__lead">面向知识问答、智能客服与聊天助手的通用能力底座，覆盖会话、模型调用、RAG 检索、引用校验与人工审核。</p>
                 <dl class="dossier-grid">
-                  <div class="dossier-block">
-                    <dt>解决什么问题</dt>
-                    <dd>让模型回答有依据、知识更新可确认、任务执行可追踪，并在扩展不同接入渠道时复用核心能力。</dd>
-                  </div>
-                  <div class="dossier-block">
-                    <dt>主要功能</dt>
-                    <dd>知识索引候选构建、校验与确认发布，分离候选和活动版本；组织隔离与引用核验；异步任务领取、租约、幂等、重试与取消；任务和 Outbox 同事务创建，索引更新和成功回执同事务提交。<br><br><strong>衍生实践：Rulio</strong><br>复用知识能力构建商品知识库、店铺规则与回复审核工作台，真实电商平台接入仍待完成。<br><br><strong>衍生实践：BotLoom</strong><br>连接桌面私聊读取、回复草稿、人工审核和发送前复核，已完成部分实机验证。</dd>
-                  </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>让模型回答有依据、知识更新可确认、任务执行可追踪，并在扩展不同接入渠道时复用核心能力。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>知识索引候选构建、校验与确认发布，分离候选和活动版本；组织隔离与引用核验；异步任务领取、租约、幂等、重试与取消；任务和 Outbox 同事务创建，索引更新和成功回执同事务提交。<br><br><strong>衍生实践：Rulio</strong><br>复用知识能力构建商品知识库、店铺规则与回复审核工作台，真实电商平台接入仍待完成。<br><br><strong>衍生实践：BotLoom</strong><br>连接桌面私聊读取、回复草稿、人工审核和发送前复核，已完成部分实机验证。</dd>
+                </div>
                 </dl>
                 <ul class="stack-list" aria-label="技术栈">
                   <li>Java</li><li>Vue 3</li><li>TypeScript</li><li>Vite</li><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>RabbitMQ</li><li>RAG</li><li>Embedding</li><li>LangGraph</li><li>MCP</li><li>Docker</li>
@@ -1271,9 +1309,51 @@ body.motion-paused .live-indicator {
               </div>
             </div>
           </details>
-          <details class="ledger-item" data-category="业务系统">
+          <details class="ledger-item" data-category="AI 与自动化">
             <summary class="ledger-item__summary">
               <span class="ledger-item__id">02</span>
+              <span class="ledger-item__title-wrap">
+                <span class="ledger-item__title">GoldSail（金帆）</span>
+                <span class="ledger-item__sub">多 Agent 外贸采购代理协同与风控工作台</span>
+              </span>
+              <span class="ledger-item__cat">AI 与自动化</span>
+              <span class="ledger-item__status">个人研发，Phase 0 至 Phase 3 全路线图及真实模型、邮件与安全认证均已交付验收</span>
+              <span class="ledger-item__toggle">展开 / 收起</span>
+            </summary>
+            <div class="ledger-item__body">
+              <figure class="ledger-item__figure">
+                <img src="assets/goldsail.svg" alt="GoldSail（金帆）多 Agent 外贸采购代理协同与风控系统流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：背调与闸门一，规格与归一比价，防跳单与履约</figcaption>
+              </figure>
+              <div class="ledger-item__details">
+                <p class="ledger-item__lead">面向 SOHO 社媒外贸采购代理与轻资产贸易商的多 Agent 协同与风控工作台，将获客背调、规格量化、同口径比价、确定性 FOB 核算、双向防跳单脱敏与长周期跟进收进可控、可审计、可回放的流水线。</p>
+                <dl class="dossier-grid">
+                <div class="dossier-block">
+                  <dt>与 Kiwi Desk 的渊源</dt>
+                  <dd>在 Kiwi Desk 完成单 Agent 工单、RAG、独立知识服务与容器化演进（定版 v1.0-single-agent）后，为保持代码干净解耦而独立开仓打造的新一代多 Agent 实战项目。系统沿用了 Kiwi Desk 在原文引用核验、防 Prompt 注入、HITL 客户端 UUID 幂等回执、跨端 traceId 透传及独立 Eval 评测方面的工程实践，采用独立端口与数据库 Schema 隔离共存，并升级为 1 总控 Coordinator 加 4 专职 Agent 与独立 Critic 的多 Agent 状态机架构。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>外贸采购代理单人作战时，询盘背调耗时、需求规格模糊易扯皮、多厂异口径报价难比对且人工算错 FOB 与退税风险高；同时买家与工厂信息交叉泄露易引发跳单，单靠通用提示词无法守住资金与合规底线。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>多 Agent 分域协作（1 总控 Coordinator 加 Blackboard 共享工作记忆，配合获客背调、供应链比价、规格单证与独立防跳单 Critic）与真实只读 MCP 工具（DNS MX 验活、官网解析、PDF 生成及元数据防泄露扫描）；三道 Java 后端硬状态机闸门（10 条一票否决与分级、Spec Sheet 书面确认与协议签署守卫、合规出口与实到外汇及放单阻断）加确定性 FOB 与 13% 退税计算引擎；长周期跟进调度器、社媒 16 项逐帧去标识化门禁与四张复利表；全栈轨迹与 Token 成本看板及 61 条冻结用例的 Trajectory Eval Harness；支持真实 OpenAI 兼容模型与热更新设置中心、HS256 JWT 鉴权、Fernet 数据库静态加密、真实 IMAP/SMTP 邮件通道与日夜双主题宽屏驾驶舱。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>开发进度</dt>
+                  <dd>Phase 0（三端骨架联通）、Phase 1（询盘背调与闸门一、规格量化与闸门二、三厂归一比价与防泄露 FOB PDF、全栈轨迹看板与 39 例评测）、Phase 2（长周期异步跟进调度与闸门三履约风控）及 Phase 3（社媒 16 项去标识化门禁、四张复利表、Docker Compose 与 kind 部署）全部路线图里程碑均已交付并通过实库与 61 条轨迹级 Eval 验收；后续已继续完成真实模型接入、热更新系统设置中心、JWT 鉴权、Fernet 落盘加密、真实收发邮件通道及宽屏日夜双主题驾驶舱改版。</dd>
+                </div>
+                </dl>
+                <ul class="stack-list" aria-label="技术栈">
+                  <li>Java 17</li><li>Spring Boot</li><li>PostgreSQL (pgvector)</li><li>Flyway</li><li>Python 3.12</li><li>FastAPI</li><li>LangGraph</li><li>MCP</li><li>Vue 3</li><li>TypeScript</li><li>Vite</li><li>Docker Compose</li><li>Kubernetes (kind)</li><li>JWT / Fernet</li><li>IMAP / SMTP</li><li>Trajectory Eval</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+          <details class="ledger-item" data-category="业务系统">
+            <summary class="ledger-item__summary">
+              <span class="ledger-item__id">03</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">饰品供应链与业务自动化</span>
                 <span class="ledger-item__sub">Supply Workspace，全栈开发</span>
@@ -1290,14 +1370,14 @@ body.motion-paused .live-indicator {
               <div class="ledger-item__details">
                 <p class="ledger-item__lead">从选款、样品开发到采购、质检、入库与供应商结算，贯通跨岗位协同。</p>
                 <dl class="dossier-grid">
-                  <div class="dossier-block">
-                    <dt>解决什么问题</dt>
-                    <dd>业务记录分散、流程交接难追踪，打印与 PDF 信息录入依赖重复人工操作。</dd>
-                  </div>
-                  <div class="dossier-block">
-                    <dt>主要功能</dt>
-                    <dd>样品节点与审批流转、采购订单、预约送货、入仓质检和结算；自研本地打印 Agent，支持吊牌与面单自定义打印；接入自部署 OCR，提取合同与检测报告 PDF 字段并回填表单。</dd>
-                  </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>业务记录分散、流程交接难追踪，打印与 PDF 信息录入依赖重复人工操作。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>样品节点与审批流转、采购订单、预约送货、入仓质检和结算；自研本地打印 Agent，支持吊牌与面单自定义打印；接入自部署 OCR，提取合同与检测报告 PDF 字段并回填表单。</dd>
+                </div>
                 </dl>
                 <ul class="stack-list" aria-label="技术栈">
                   <li>Java 17</li><li>Spring Boot</li><li>Spring Security</li><li>MyBatis</li><li>MySQL</li><li>Redis</li><li>Vue 3</li><li>Vite</li><li>Element Plus</li><li>Pinia</li><li>OCR</li><li>Docker Compose</li><li>Nginx</li>
@@ -1307,7 +1387,7 @@ body.motion-paused .live-indicator {
           </details>
           <details class="ledger-item" data-category="业务系统">
             <summary class="ledger-item__summary">
-              <span class="ledger-item__id">03</span>
+              <span class="ledger-item__id">04</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">企业经营中台</span>
                 <span class="ledger-item__sub">Operations Hub，全栈开发</span>
@@ -1324,14 +1404,14 @@ body.motion-paused .live-indicator {
               <div class="ledger-item__details">
                 <p class="ledger-item__lead">以管理端和员工端串联直播、招商、财务与任务通知，统一日常业务入口。</p>
                 <dl class="dossier-grid">
-                  <div class="dossier-block">
-                    <dt>解决什么问题</dt>
-                    <dd>资料散落在表格与聊天记录中，直播排期变动难同步，自然语言查询也需要遵守业务权限。</dd>
-                  </div>
-                  <div class="dossier-block">
-                    <dt>主要功能</dt>
-                    <dd>直播排期与变更通知、合作资料、报销汇总和发票催收提醒；直播数据采集、上传解析、入库与分析报告；行程语音报备与结构化整理；自然语言指令先经 RBAC 校验再查询业务信息。</dd>
-                  </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>资料散落在表格与聊天记录中，直播排期变动难同步，自然语言查询也需要遵守业务权限。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>直播排期与变更通知、合作资料、报销汇总和发票催收提醒；直播数据采集、上传解析、入库与分析报告；行程语音报备与结构化整理；自然语言指令先经 RBAC 校验再查询业务信息。</dd>
+                </div>
                 </dl>
                 <ul class="stack-list" aria-label="技术栈">
                   <li>Java 17</li><li>Vue 3</li><li>TypeScript</li><li>Vite</li><li>MySQL</li><li>RBAC</li><li>钉钉集成</li><li>大模型 API</li><li>配置加密</li>
@@ -1341,7 +1421,7 @@ body.motion-paused .live-indicator {
           </details>
           <details class="ledger-item" data-category="数据与创作">
             <summary class="ledger-item__summary">
-              <span class="ledger-item__id">04</span>
+              <span class="ledger-item__id">05</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">电商 AIGC 无限画布</span>
                 <span class="ledger-item__sub">Infinite Canvas，开源项目扩展</span>
@@ -1358,14 +1438,14 @@ body.motion-paused .live-indicator {
               <div class="ledger-item__details">
                 <p class="ledger-item__lead">面向电商素材制作，将图像、视频模型和本地 ComfyUI 工作流接入节点式画布。</p>
                 <dl class="dossier-grid">
-                  <div class="dossier-block">
-                    <dt>解决什么问题</dt>
-                    <dd>商品图片需要反复拍摄、修图和调整，多模型工具切换造成流程与生成参数难以复用。</dd>
-                  </div>
-                  <div class="dossier-block">
-                    <dt>主要功能</dt>
-                    <dd>白底图、模特佩戴图、姿势图、场景图与买家秀素材辅助制作；结构化提示词与生成参数；连续修改、局部编辑与 ComfyUI 细节精修；图片、视频节点与素材流程扩展。</dd>
-                  </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>商品图片需要反复拍摄、修图和调整，多模型工具切换造成流程与生成参数难以复用。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>白底图、模特佩戴图、姿势图、场景图与买家秀素材辅助制作；结构化提示词与生成参数；连续修改、局部编辑与 ComfyUI 细节精修；图片、视频节点与素材流程扩展。</dd>
+                </div>
                 </dl>
                 <ul class="stack-list" aria-label="技术栈">
                   <li>Python</li><li>FastAPI</li><li>Uvicorn</li><li>Pydantic</li><li>JavaScript</li><li>HTTPX</li><li>Pillow</li><li>图像与视频模型 API</li><li>ComfyUI</li>
@@ -1375,7 +1455,7 @@ body.motion-paused .live-indicator {
           </details>
           <details class="ledger-item" data-category="业务系统">
             <summary class="ledger-item__summary">
-              <span class="ledger-item__id">05</span>
+              <span class="ledger-item__id">06</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">智能仓储系统</span>
                 <span class="ledger-item__sub">Smart Warehouse，全栈开发</span>
@@ -1392,14 +1472,14 @@ body.motion-paused .live-indicator {
               <div class="ledger-item__details">
                 <p class="ledger-item__lead">将仓储业务记录与现场货架、箱体和设备定位连接起来。</p>
                 <dl class="dossier-grid">
-                  <div class="dossier-block">
-                    <dt>解决什么问题</dt>
-                    <dd>人工找货与库位分配效率低，实物箱体和系统记录容易脱节。</dd>
-                  </div>
-                  <div class="dossier-block">
-                    <dt>主要功能</dt>
-                    <dd>入库、出库、调拨；绑定 RFID、二维码与业务记录；对接 STM32 控制货架灯光和语音；同产品优先相邻库位、首次入库优先空位较多区域，出库按先进先出定位箱体。</dd>
-                  </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>人工找货与库位分配效率低，实物箱体和系统记录容易脱节。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>入库、出库、调拨；绑定 RFID、二维码与业务记录；对接 STM32 控制货架灯光和语音；同产品优先相邻库位、首次入库优先空位较多区域，出库按先进先出定位箱体。</dd>
+                </div>
                 </dl>
                 <ul class="stack-list" aria-label="技术栈">
                   <li>Spring Boot</li><li>Spring Security</li><li>MyBatis-Plus</li><li>MySQL</li><li>Redis</li><li>Vue</li><li>STM32</li><li>RFID</li><li>二维码</li>
@@ -1409,7 +1489,7 @@ body.motion-paused .live-indicator {
           </details>
           <details class="ledger-item" data-category="业务系统">
             <summary class="ledger-item__summary">
-              <span class="ledger-item__id">06</span>
+              <span class="ledger-item__id">07</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">制造业 ERP 与设备联网</span>
                 <span class="ledger-item__sub">Manufacturing ERP，二次开发</span>
@@ -1426,14 +1506,14 @@ body.motion-paused .live-indicator {
               <div class="ledger-item__details">
                 <p class="ledger-item__lead">围绕生产、设备、模具与品质管理扩展 ERP，并连接 PLC 实时数据。</p>
                 <dl class="dossier-grid">
-                  <div class="dossier-block">
-                    <dt>解决什么问题</dt>
-                    <dd>产出数据依赖人工汇总，维修保养与采购记录割裂，设备状态缺乏统一观察入口。</dd>
-                  </div>
-                  <div class="dossier-block">
-                    <dt>主要功能</dt>
-                    <dd>生产效率与未达产原因分析、产品标准与不良记录；设备和模具档案、维修保养提醒、模具采购对账；Modbus 与无线网关接入 PLC，采集打包和 CCD 检测数据；企业微信报餐与刷卡记录差异核对。</dd>
-                  </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>产出数据依赖人工汇总，维修保养与采购记录割裂，设备状态缺乏统一观察入口。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>生产效率与未达产原因分析、产品标准与不良记录；设备和模具档案、维修保养提醒、模具采购对账；Modbus 与无线网关接入 PLC，采集打包和 CCD 检测数据；企业微信报餐与刷卡记录差异核对。</dd>
+                </div>
                 </dl>
                 <ul class="stack-list" aria-label="技术栈">
                   <li>Spring Boot</li><li>Vue</li><li>Ant Design Vue</li><li>MySQL</li><li>Modbus</li><li>PLC</li><li>无线网关</li><li>企业微信</li><li>PDF 访问保护</li>
@@ -1443,7 +1523,7 @@ body.motion-paused .live-indicator {
           </details>
           <details class="ledger-item" data-category="业务系统">
             <summary class="ledger-item__summary">
-              <span class="ledger-item__id">07</span>
+              <span class="ledger-item__id">08</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">多端电商平台</span>
                 <span class="ledger-item__sub">Commerce Platform，前端与部分后端</span>
@@ -1460,14 +1540,14 @@ body.motion-paused .live-indicator {
               <div class="ledger-item__details">
                 <p class="ledger-item__lead">面向管理后台、小程序、App 和 H5，组织商品、订单、渠道与财务功能。</p>
                 <dl class="dossier-grid">
-                  <div class="dossier-block">
-                    <dt>解决什么问题</dt>
-                    <dd>多端体验与后台职责需要协调，商品图片加载影响首页体验，运营数据需要集中呈现。</dd>
-                  </div>
-                  <div class="dossier-block">
-                    <dt>主要功能</dt>
-                    <dd>公司、供应商与渠道后台拆分；商品及推荐专区、支付集成、App/H5 打包发布；用户地域分布、日销售额和销量排行；缓存、图片懒加载与后端问题修复。</dd>
-                  </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>多端体验与后台职责需要协调，商品图片加载影响首页体验，运营数据需要集中呈现。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>公司、供应商与渠道后台拆分；商品及推荐专区、支付集成、App/H5 打包发布；用户地域分布、日销售额和销量排行；缓存、图片懒加载与后端问题修复。</dd>
+                </div>
                 </dl>
                 <ul class="stack-list" aria-label="技术栈">
                   <li>Vue</li><li>uni-app</li><li>小程序</li><li>App</li><li>H5</li><li>ECharts</li><li>支付 API</li><li>缓存与图片懒加载</li>
@@ -1477,7 +1557,7 @@ body.motion-paused .live-indicator {
           </details>
           <details class="ledger-item" data-category="业务系统">
             <summary class="ledger-item__summary">
-              <span class="ledger-item__id">08</span>
+              <span class="ledger-item__id">09</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">智慧园区平台</span>
                 <span class="ledger-item__sub">Smart Park，前端开发</span>
@@ -1494,14 +1574,14 @@ body.motion-paused .live-indicator {
               <div class="ledger-item__details">
                 <p class="ledger-item__lead">为园区管理与企业服务提供后台、小程序和户外大屏。</p>
                 <dl class="dossier-grid">
-                  <div class="dossier-block">
-                    <dt>解决什么问题</dt>
-                    <dd>地图、监控、进度和园区信息来自不同系统，需要形成一致的前端操作入口。</dd>
-                  </div>
-                  <div class="dossier-block">
-                    <dt>主要功能</dt>
-                    <dd>园区服务、安全生产、招商与信息发布；ArcGIS 地图及 SHP 导入展示；基于表格实现甘特图；集成监控 Web 控件 SDK；数据可视化与户外大屏。</dd>
-                  </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>地图、监控、进度和园区信息来自不同系统，需要形成一致的前端操作入口。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>园区服务、安全生产、招商与信息发布；ArcGIS 地图及 SHP 导入展示；基于表格实现甘特图；集成监控 Web 控件 SDK；数据可视化与户外大屏。</dd>
+                </div>
                 </dl>
                 <ul class="stack-list" aria-label="技术栈">
                   <li>Vue</li><li>Element UI</li><li>ArcGIS</li><li>SHP</li><li>海康 Web SDK</li><li>Tailwind CSS</li><li>ECharts</li><li>若依微服务</li>
@@ -1511,7 +1591,7 @@ body.motion-paused .live-indicator {
           </details>
           <details class="ledger-item" data-category="业务系统">
             <summary class="ledger-item__summary">
-              <span class="ledger-item__id">09</span>
+              <span class="ledger-item__id">10</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">CRM 桌面管理系统</span>
                 <span class="ledger-item__sub">Desktop CRM，前端开发</span>
@@ -1528,14 +1608,14 @@ body.motion-paused .live-indicator {
               <div class="ledger-item__details">
                 <p class="ledger-item__lead">将组织权限、客户业务与在线文档带到桌面客户端。</p>
                 <dl class="dossier-grid">
-                  <div class="dossier-block">
-                    <dt>解决什么问题</dt>
-                    <dd>组织与角色权限复杂，桌面版本需要更新，文件和业务数据入口分散。</dd>
-                  </div>
-                  <div class="dossier-block">
-                    <dt>主要功能</dt>
-                    <dd>用户、机构、岗位、角色管理；动态路由与菜单/按钮权限展示；客户端自动检测、下载和安装更新；API、上传和人员选择组件；OSS 存储、数据可视化、文档编辑与协议签署。</dd>
-                  </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>组织与角色权限复杂，桌面版本需要更新，文件和业务数据入口分散。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>用户、机构、岗位、角色管理；动态路由与菜单/按钮权限展示；客户端自动检测、下载和安装更新；API、上传和人员选择组件；OSS 存储、数据可视化、文档编辑与协议签署。</dd>
+                </div>
                 </dl>
                 <ul class="stack-list" aria-label="技术栈">
                   <li>Electron</li><li>Vue 3</li><li>Vite</li><li>SCUI</li><li>Element Plus</li><li>ECharts</li><li>autoUpdater</li><li>OSS</li><li>wangEditor</li>
@@ -1545,7 +1625,7 @@ body.motion-paused .live-indicator {
           </details>
           <details class="ledger-item" data-category="业务系统">
             <summary class="ledger-item__summary">
-              <span class="ledger-item__id">10</span>
+              <span class="ledger-item__id">11</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">垂直电商后台与 App</span>
                 <span class="ledger-item__sub">Specialty Commerce，前端开发</span>
@@ -1562,14 +1642,14 @@ body.motion-paused .live-indicator {
               <div class="ledger-item__details">
                 <p class="ledger-item__lead">围绕商品、订单、员工权限与商城管理，交付后台及 App 业务页面。</p>
                 <dl class="dossier-grid">
-                  <div class="dossier-block">
-                    <dt>解决什么问题</dt>
-                    <dd>电商业务模块繁多，接口异常和重复查询影响操作体验，页面加载需要优化。</dd>
-                  </div>
-                  <div class="dossier-block">
-                    <dt>主要功能</dt>
-                    <dd>商品订单与员工管理、菜单/按钮权限、第三方支付与物流 SDK、文件上传和经营数据展示；模块化接口与异常拦截、异步组件、懒加载、防抖与页面缓存。</dd>
-                  </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>电商业务模块繁多，接口异常和重复查询影响操作体验，页面加载需要优化。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>商品订单与员工管理、菜单/按钮权限、第三方支付与物流 SDK、文件上传和经营数据展示；模块化接口与异常拦截、异步组件、懒加载、防抖与页面缓存。</dd>
+                </div>
                 </dl>
                 <ul class="stack-list" aria-label="技术栈">
                   <li>Vue 2</li><li>Vue Router</li><li>Vuex</li><li>Element UI</li><li>Axios</li><li>keep-alive</li><li>支付与物流 SDK</li>
@@ -1579,7 +1659,7 @@ body.motion-paused .live-indicator {
           </details>
           <details class="ledger-item" data-category="数据与创作">
             <summary class="ledger-item__summary">
-              <span class="ledger-item__id">11</span>
+              <span class="ledger-item__id">12</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">语帧 VoiceFrame</span>
                 <span class="ledger-item__sub">Local Transcription Workspace，个人研发</span>
@@ -1596,14 +1676,14 @@ body.motion-paused .live-indicator {
               <div class="ledger-item__details">
                 <p class="ledger-item__lead">将公开视频采集、项目管理、按需下载和语音转写整合为本地工作台。</p>
                 <dl class="dossier-grid">
-                  <div class="dossier-block">
-                    <dt>解决什么问题</dt>
-                    <dd>视频素材采集与转写分散，长任务中断后难恢复，文本缺少可定位的时间轴。</dd>
-                  </div>
-                  <div class="dossier-block">
-                    <dt>主要功能</dt>
-                    <dd>公开视频链接解析、博主项目管理、作品增量同步、按需下载与本地转写；任务暂停、继续和失败重试；带时间轴文本导出。</dd>
-                  </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>视频素材采集与转写分散，长任务中断后难恢复，文本缺少可定位的时间轴。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>公开视频链接解析、博主项目管理、作品增量同步、按需下载与本地转写；任务暂停、继续和失败重试；带时间轴文本导出。</dd>
+                </div>
                 </dl>
                 <ul class="stack-list" aria-label="技术栈">
                   <li>Electron</li><li>React</li><li>TypeScript</li><li>Python</li><li>FastAPI</li><li>SQLite</li><li>FFmpeg</li><li>faster-whisper</li><li>Playwright</li><li>yt-dlp</li>
@@ -1613,7 +1693,7 @@ body.motion-paused .live-indicator {
           </details>
           <details class="ledger-item" data-category="业务系统">
             <summary class="ledger-item__summary">
-              <span class="ledger-item__id">12</span>
+              <span class="ledger-item__id">13</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">个人外贸代理</span>
                 <span class="ledger-item__sub">PFT Agent</span>
@@ -1630,14 +1710,14 @@ body.motion-paused .live-indicator {
               <div class="ledger-item__details">
                 <p class="ledger-item__lead">围绕独立外贸工作流，将客户线索、供应商研究、报价与消息草稿组织在同一工作台。</p>
                 <dl class="dossier-grid">
-                  <div class="dossier-block">
-                    <dt>解决什么问题</dt>
-                    <dd>个人外贸线索、供应商资料和报价分散，跟进上下文容易丢失。</dd>
-                  </div>
-                  <div class="dossier-block">
-                    <dt>主要功能</dt>
-                    <dd>客户与供应商档案、选品研究、出口报价、物流报价对比、消息草稿和流程记录。</dd>
-                  </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>个人外贸线索、供应商资料和报价分散，跟进上下文容易丢失。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>客户与供应商档案、选品研究、出口报价、物流报价对比、消息草稿和流程记录。</dd>
+                </div>
                 </dl>
                 <ul class="stack-list" aria-label="技术栈">
                   <li>TypeScript</li><li>Vercel AI SDK</li><li>Zod</li><li>Vitest</li><li>Docker Compose</li><li>Hono</li><li>Mastra</li><li>PostgreSQL</li><li>Redis</li><li>Drizzle</li>
@@ -1647,7 +1727,7 @@ body.motion-paused .live-indicator {
           </details>
           <details class="ledger-item" data-category="业务系统">
             <summary class="ledger-item__summary">
-              <span class="ledger-item__id">13</span>
+              <span class="ledger-item__id">14</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">服装供应链</span>
                 <span class="ledger-item__sub">Apparel Workspace</span>
@@ -1664,14 +1744,14 @@ body.motion-paused .live-indicator {
               <div class="ledger-item__details">
                 <p class="ledger-item__lead">基于模块化后端和管理界面，构建服装供应链业务的管理基础与系统权限能力。</p>
                 <dl class="dossier-grid">
-                  <div class="dossier-block">
-                    <dt>解决什么问题</dt>
-                    <dd>服装开发资料和审批分散，难以追溯审款、成本与生产流转。</dd>
-                  </div>
-                  <div class="dossier-block">
-                    <dt>主要功能</dt>
-                    <dd>样品池、审款确认、产品资料与 BOM、核价议价、采购跟单、库存质检及对账。</dd>
-                  </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>服装开发资料和审批分散，难以追溯审款、成本与生产流转。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>样品池、审款确认、产品资料与 BOM、核价议价、采购跟单、库存质检及对账。</dd>
+                </div>
                 </dl>
                 <ul class="stack-list" aria-label="技术栈">
                   <li>Spring Boot</li><li>Spring Security</li><li>Vue 3</li><li>MyBatis</li><li>Vite</li><li>MySQL</li>
@@ -1681,7 +1761,7 @@ body.motion-paused .live-indicator {
           </details>
           <details class="ledger-item" data-category="业务系统">
             <summary class="ledger-item__summary">
-              <span class="ledger-item__id">14</span>
+              <span class="ledger-item__id">15</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">会员积分小程序</span>
                 <span class="ledger-item__sub">Member Studio</span>
@@ -1698,14 +1778,14 @@ body.motion-paused .live-indicator {
               <div class="ledger-item__details">
                 <p class="ledger-item__lead">连接会员签到、积分兑换、库存、履约与售后，配套运营后台和共享业务接口。</p>
                 <dl class="dossier-grid">
-                  <div class="dossier-block">
-                    <dt>解决什么问题</dt>
-                    <dd>会员积分、兑换库存与售后分别记账，容易出现扣分和库存不一致。</dd>
-                  </div>
-                  <div class="dossier-block">
-                    <dt>主要功能</dt>
-                    <dd>签到与积分流水、商品规格与库存、幂等兑换、履约售后、优惠券和角色权限。</dd>
-                  </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>会员积分、兑换库存与售后分别记账，容易出现扣分和库存不一致。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>签到与积分流水、商品规格与库存、幂等兑换、履约售后、优惠券和角色权限。</dd>
+                </div>
                 </dl>
                 <ul class="stack-list" aria-label="技术栈">
                   <li>微信小程序</li><li>Vant</li><li>Node.js</li><li>SQLite</li>
@@ -1715,7 +1795,7 @@ body.motion-paused .live-indicator {
           </details>
           <details class="ledger-item" data-category="数据与创作">
             <summary class="ledger-item__summary">
-              <span class="ledger-item__id">15</span>
+              <span class="ledger-item__id">16</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">本地因子研究</span>
                 <span class="ledger-item__sub">Quant Research</span>
@@ -1732,14 +1812,14 @@ body.motion-paused .live-indicator {
               <div class="ledger-item__details">
                 <p class="ledger-item__lead">从自然语言市场假设出发，以时间对齐的数据检验因子，记录样本外证据与组合验证。</p>
                 <dl class="dossier-grid">
-                  <div class="dossier-block">
-                    <dt>解决什么问题</dt>
-                    <dd>投资想法难以重复验证，历史数据还可能提前使用未公开信息。</dd>
-                  </div>
-                  <div class="dossier-block">
-                    <dt>主要功能</dt>
-                    <dd>自然语言假设、公告时间对齐、单因子样本外检验、因子评级、组合验证与数据增量更新。</dd>
-                  </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>投资想法难以重复验证，历史数据还可能提前使用未公开信息。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>自然语言假设、公告时间对齐、单因子样本外检验、因子评级、组合验证与数据增量更新。</dd>
+                </div>
                 </dl>
                 <ul class="stack-list" aria-label="技术栈">
                   <li>Python</li><li>React</li><li>TypeScript</li><li>DuckDB</li><li>Parquet</li><li>SQLite</li><li>Vite</li><li>AkShare</li><li>Rank IC / ICIR</li>
@@ -1749,7 +1829,7 @@ body.motion-paused .live-indicator {
           </details>
           <details class="ledger-item" data-category="数据与创作">
             <summary class="ledger-item__summary">
-              <span class="ledger-item__id">16</span>
+              <span class="ledger-item__id">17</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">数字人直播探索</span>
                 <span class="ledger-item__sub">Virtual Presenter</span>
@@ -1766,14 +1846,14 @@ body.motion-paused .live-indicator {
               <div class="ledger-item__details">
                 <p class="ledger-item__lead">研究预生成口播、商品特写和顾客问题的衔接，设计可由人工接管的直播播放流程。</p>
                 <dl class="dossier-grid">
-                  <div class="dossier-block">
-                    <dt>解决什么问题</dt>
-                    <dd>希望在连续口播中响应商品问题，同时保留人工审核与接管。</dd>
-                  </div>
-                  <div class="dossier-block">
-                    <dt>规划功能</dt>
-                    <dd>规划功能：审核口播、预生成视频、播放队列、商品特写切换与问题插播；尚未实现应用。</dd>
-                  </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>希望在连续口播中响应商品问题，同时保留人工审核与接管。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>规划功能</dt>
+                  <dd>规划功能：审核口播、预生成视频、播放队列、商品特写切换与问题插播；尚未实现应用。</dd>
+                </div>
                 </dl>
                 <ul class="stack-list" aria-label="拟用技术与工具">
                   <li>拟用：OBS</li><li>数字人生成服务</li><li>官方评论接口（待核实）</li>
@@ -1783,7 +1863,7 @@ body.motion-paused .live-indicator {
           </details>
           <details class="ledger-item" data-category="业务系统">
             <summary class="ledger-item__summary">
-              <span class="ledger-item__id">17</span>
+              <span class="ledger-item__id">18</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">库存接口验证</span>
                 <span class="ledger-item__sub">Inventory Bridge</span>
@@ -1800,14 +1880,14 @@ body.motion-paused .live-indicator {
               <div class="ledger-item__details">
                 <p class="ledger-item__lead">以只读查询验证库存与款式接口，梳理不同系统间的商品编码、鉴权和字段映射。</p>
                 <dl class="dossier-grid">
-                  <div class="dossier-block">
-                    <dt>解决什么问题</dt>
-                    <dd>不同库存系统的商品编码与鉴权方式不同，数据对接前缺少验证。</dd>
-                  </div>
-                  <div class="dossier-block">
-                    <dt>主要功能</dt>
-                    <dd>只读库存与款式查询、接口鉴权、字段映射、结果记录、失败与空结果区分。</dd>
-                  </div>
+                <div class="dossier-block">
+                  <dt>解决什么问题</dt>
+                  <dd>不同库存系统的商品编码与鉴权方式不同，数据对接前缺少验证。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>主要功能</dt>
+                  <dd>只读库存与款式查询、接口鉴权、字段映射、结果记录、失败与空结果区分。</dd>
+                </div>
                 </dl>
                 <ul class="stack-list" aria-label="技术栈">
                   <li>Python 3</li><li>标准库</li><li>HTTP API</li>
