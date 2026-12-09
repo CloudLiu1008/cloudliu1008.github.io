@@ -1076,11 +1076,11 @@ body.motion-paused .live-indicator {
           <dl class="hero__facts ticks" aria-label="项目分布概览">
             <div>
               <dt>全部项目</dt>
-              <dd class="num">18<span class="unit">项</span></dd>
+              <dd class="num">17<span class="unit">项</span></dd>
             </div>
             <div>
               <dt>业务系统</dt>
-              <dd class="num">12<span class="unit">项</span></dd>
+              <dd class="num">11<span class="unit">项</span></dd>
             </div>
             <div>
               <dt>AI 与创作</dt>
@@ -1121,7 +1121,7 @@ body.motion-paused .live-indicator {
             </button>
             <button class="workbench__tab" type="button" role="tab" id="v-tab-2" aria-selected="false" aria-controls="v-panel-2" tabindex="-1">
               <span class="workbench__num">03</span>
-              <span class="workbench__name">饰品供应链与业务自动化</span>
+              <span class="workbench__name">SCM 系统</span>
               <span class="workbench__cat">业务系统</span>
             </button>
             <button class="workbench__tab" type="button" role="tab" id="v-tab-3" aria-selected="false" aria-controls="v-panel-3" tabindex="-1">
@@ -1193,28 +1193,36 @@ body.motion-paused .live-indicator {
             </article>
             <article class="workbench__panel ticks" role="tabpanel" id="v-panel-2" aria-labelledby="v-tab-2" hidden>
               <figure class="workbench__media">
-                <img src="assets/project-4.svg" alt="饰品供应链与业务自动化项目流程示意" width="800" height="500" loading="lazy">
-                <figcaption>流程架构：样品开发，采购质检，入库结算</figcaption>
+                <img src="assets/project-4.svg" alt="SCM 系统饰品与服装双线供应链及老系统平替流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：饰品 SCM 闭环，服装 SCM 全链路，商业系统测绘平替</figcaption>
               </figure>
               <div class="workbench__header">
-                <h3>饰品供应链与业务自动化</h3>
-                <span class="workbench__sub">Supply Workspace，全栈开发</span>
+                <h3>SCM 系统</h3>
+                <span class="workbench__sub">Supply Chain Management，饰品与服装双线全栈重构</span>
               </div>
-              <p class="workbench__summary">从选款、样品开发到采购、质检、入库与供应商结算，贯通跨岗位协同。</p>
+              <p class="workbench__summary">覆盖饰品与服装两条供应链业务线的全栈 SCM 实践，既包含从零落地的饰品全流程协同与打印/OCR 自动化，也重点推进了用于替代既有商业服装 SCM 系统的全链路自研重构、静态测绘与平滑迁移工程。</p>
               <dl class="dossier-grid">
                 <div class="dossier-block">
                   <dt>解决什么问题</dt>
-                  <dd>业务记录分散、流程交接难追踪，打印与 PDF 信息录入依赖重复人工操作。</dd>
+                  <dd>饰品与服装供应链均存在跨岗位资料分散、审款与采产流转难追溯、单据打印与核验依赖人工等痛点；服装线更面临原有老牌商业 SCM 系统陈旧封闭、定制成本高且难以随业务流程演进的问题，需要既能承载新业务又能平滑承接历史数据与高频单据的自主可控系统。</dd>
                 </div>
                 <div class="dossier-block">
-                  <dt>主要功能</dt>
-                  <dd>样品节点与审批流转、采购订单、预约送货、入仓质检和结算；自研本地打印 Agent，支持吊牌与面单自定义打印；接入自部署 OCR，提取合同与检测报告 PDF 字段并回填表单。</dd>
+                  <dt>饰品 SCM（全流程协同与自动化）</dt>
+                  <dd>打通从选款、样品开发到采购订单、预约送货、入仓质检与供应商结算的跨岗位协同；自研本地打印 Agent 支持吊牌与面单自定义打印，并接入自部署 OCR 自动提取合同与检测报告 PDF 字段回填表单。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>服装 SCM（全链路自研与商业系统平替）</dt>
+                  <dd>围绕服装研发与大货生产构建样品池、自研与外供双线管理、审款工作台与交期/质量/价格三岗并行确认、SPU/SKU 与 BOM/尺寸工艺/吊牌资料包、首翻单需求自动分流（物料与外发加工、成品采购）、大货跟单、成品与物料双仓出入库调拨，以及财务往来账单、成本对账与收付款全闭环。针对原有老牌商业服装 SCM（.NET 与 SQL Server 架构、700 余张业务表），通过离线静态 ECMA-335 CIL 程序集扫描与百万级操作日志活跃度分析，测绘 8 大真实在用业务域并收敛高频核心范围；配套 SQL Server 备份与事务日志链离线同步、PostgreSQL 迁移重构、单据级 Redis 并发锁与审核状态 CAS 保护及精细按钮权限门控，完成多轮核心业务复刻与双角色实库闭环验收。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>工程架构与迁移保障</dt>
+                  <dd>后端基于 Java 17、Spring Boot、Spring Security 与 MyBatis，兼容 MySQL 与 PostgreSQL 双线运行，整合 Redis 并发锁、定时调度、本地打印 Agent、自部署 OCR 及外部 ERP 与电子合同同步契约；前端基于 Vue 3、Vite、Element Plus 构建支持拖拽列宽、字段持久化与多视图切换的公共表格工作台，全链路落实保数据增量迁移与实库自动化测试。</dd>
                 </div>
               </dl>
               <ul class="stack-list" aria-label="技术栈">
-                <li>Java 17</li><li>Spring Boot</li><li>Spring Security</li><li>MyBatis</li><li>MySQL</li><li>Redis</li><li>Vue 3</li><li>Vite</li><li>Element Plus</li><li>Pinia</li><li>OCR</li><li>Docker Compose</li><li>Nginx</li>
+                <li>Java 17</li><li>Spring Boot</li><li>Spring Security</li><li>MyBatis</li><li>MySQL</li><li>PostgreSQL</li><li>SQL Server</li><li>Redis</li><li>Vue 3</li><li>Vite</li><li>Element Plus</li><li>Pinia</li><li>OCR</li><li>本地打印 Agent</li><li>CIL 静态测绘</li><li>Docker Compose</li><li>Nginx</li>
               </ul>
-              <p class="status-note">全栈实践，业务主体匿名展示</p>
+              <p class="status-note">全栈实践，业务主体匿名展示，饰品线已交付运行，服装线持续推进平替验收</p>
             </article>
             <article class="workbench__panel ticks" role="tabpanel" id="v-panel-3" aria-labelledby="v-tab-3" hidden>
               <figure class="workbench__media">
@@ -1263,13 +1271,13 @@ body.motion-paused .live-indicator {
 
         <div class="filter-bar">
           <div class="filters" role="group" aria-label="按领域筛选">
-            <button class="filter-btn" type="button" data-filter="全部" aria-pressed="true">全部 (18)</button>
+            <button class="filter-btn" type="button" data-filter="全部" aria-pressed="true">全部 (17)</button>
             <button class="filter-btn" type="button" data-filter="AI 与自动化" aria-pressed="false">AI 与自动化 (2)</button>
-            <button class="filter-btn" type="button" data-filter="业务系统" aria-pressed="false">业务系统 (12)</button>
+            <button class="filter-btn" type="button" data-filter="业务系统" aria-pressed="false">业务系统 (11)</button>
             <button class="filter-btn" type="button" data-filter="数据与创作" aria-pressed="false">数据与创作 (4)</button>
           </div>
           <div class="filter-actions">
-            <p class="filter-count" id="result-count" role="status" aria-live="polite">当前显示 18 个项目</p>
+            <p class="filter-count" id="result-count" role="status" aria-live="polite">当前显示 17 个项目</p>
             <button class="expand-btn" type="button" id="expand-all-btn" aria-pressed="false">展开全部</button>
           </div>
         </div>
@@ -1363,32 +1371,40 @@ body.motion-paused .live-indicator {
             <summary class="ledger-item__summary">
               <span class="ledger-item__id">03</span>
               <span class="ledger-item__title-wrap">
-                <span class="ledger-item__title">饰品供应链与业务自动化</span>
-                <span class="ledger-item__sub">Supply Workspace，全栈开发</span>
+                <span class="ledger-item__title">SCM 系统</span>
+                <span class="ledger-item__sub">Supply Chain Management，饰品与服装双线全栈重构</span>
               </span>
               <span class="ledger-item__cat">业务系统</span>
-              <span class="ledger-item__status">全栈实践，业务主体匿名展示</span>
+              <span class="ledger-item__status">全栈实践，业务主体匿名展示，饰品线已交付运行，服装线持续推进平替验收</span>
               <span class="ledger-item__toggle">展开 / 收起</span>
             </summary>
             <div class="ledger-item__body">
               <figure class="ledger-item__figure">
-                <img src="assets/project-4.svg" alt="饰品供应链与业务自动化项目流程示意" width="800" height="500" loading="lazy">
-                <figcaption>流程架构：样品开发，采购质检，入库结算</figcaption>
+                <img src="assets/project-4.svg" alt="SCM 系统饰品与服装双线供应链及老系统平替流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：饰品 SCM 闭环，服装 SCM 全链路，商业系统测绘平替</figcaption>
               </figure>
               <div class="ledger-item__details">
-                <p class="ledger-item__lead">从选款、样品开发到采购、质检、入库与供应商结算，贯通跨岗位协同。</p>
+                <p class="ledger-item__lead">覆盖饰品与服装两条供应链业务线的全栈 SCM 实践，既包含从零落地的饰品全流程协同与打印/OCR 自动化，也重点推进了用于替代既有商业服装 SCM 系统的全链路自研重构、静态测绘与平滑迁移工程。</p>
                 <dl class="dossier-grid">
                 <div class="dossier-block">
                   <dt>解决什么问题</dt>
-                  <dd>业务记录分散、流程交接难追踪，打印与 PDF 信息录入依赖重复人工操作。</dd>
+                  <dd>饰品与服装供应链均存在跨岗位资料分散、审款与采产流转难追溯、单据打印与核验依赖人工等痛点；服装线更面临原有老牌商业 SCM 系统陈旧封闭、定制成本高且难以随业务流程演进的问题，需要既能承载新业务又能平滑承接历史数据与高频单据的自主可控系统。</dd>
                 </div>
                 <div class="dossier-block">
-                  <dt>主要功能</dt>
-                  <dd>样品节点与审批流转、采购订单、预约送货、入仓质检和结算；自研本地打印 Agent，支持吊牌与面单自定义打印；接入自部署 OCR，提取合同与检测报告 PDF 字段并回填表单。</dd>
+                  <dt>饰品 SCM（全流程协同与自动化）</dt>
+                  <dd>打通从选款、样品开发到采购订单、预约送货、入仓质检与供应商结算的跨岗位协同；自研本地打印 Agent 支持吊牌与面单自定义打印，并接入自部署 OCR 自动提取合同与检测报告 PDF 字段回填表单。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>服装 SCM（全链路自研与商业系统平替）</dt>
+                  <dd>围绕服装研发与大货生产构建样品池、自研与外供双线管理、审款工作台与交期/质量/价格三岗并行确认、SPU/SKU 与 BOM/尺寸工艺/吊牌资料包、首翻单需求自动分流（物料与外发加工、成品采购）、大货跟单、成品与物料双仓出入库调拨，以及财务往来账单、成本对账与收付款全闭环。针对原有老牌商业服装 SCM（.NET 与 SQL Server 架构、700 余张业务表），通过离线静态 ECMA-335 CIL 程序集扫描与百万级操作日志活跃度分析，测绘 8 大真实在用业务域并收敛高频核心范围；配套 SQL Server 备份与事务日志链离线同步、PostgreSQL 迁移重构、单据级 Redis 并发锁与审核状态 CAS 保护及精细按钮权限门控，完成多轮核心业务复刻与双角色实库闭环验收。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>工程架构与迁移保障</dt>
+                  <dd>后端基于 Java 17、Spring Boot、Spring Security 与 MyBatis，兼容 MySQL 与 PostgreSQL 双线运行，整合 Redis 并发锁、定时调度、本地打印 Agent、自部署 OCR 及外部 ERP 与电子合同同步契约；前端基于 Vue 3、Vite、Element Plus 构建支持拖拽列宽、字段持久化与多视图切换的公共表格工作台，全链路落实保数据增量迁移与实库自动化测试。</dd>
                 </div>
                 </dl>
                 <ul class="stack-list" aria-label="技术栈">
-                  <li>Java 17</li><li>Spring Boot</li><li>Spring Security</li><li>MyBatis</li><li>MySQL</li><li>Redis</li><li>Vue 3</li><li>Vite</li><li>Element Plus</li><li>Pinia</li><li>OCR</li><li>Docker Compose</li><li>Nginx</li>
+                  <li>Java 17</li><li>Spring Boot</li><li>Spring Security</li><li>MyBatis</li><li>MySQL</li><li>PostgreSQL</li><li>SQL Server</li><li>Redis</li><li>Vue 3</li><li>Vite</li><li>Element Plus</li><li>Pinia</li><li>OCR</li><li>本地打印 Agent</li><li>CIL 静态测绘</li><li>Docker Compose</li><li>Nginx</li>
                 </ul>
               </div>
             </div>
@@ -1745,40 +1761,6 @@ body.motion-paused .live-indicator {
             <summary class="ledger-item__summary">
               <span class="ledger-item__id">14</span>
               <span class="ledger-item__title-wrap">
-                <span class="ledger-item__title">服装供应链</span>
-                <span class="ledger-item__sub">Apparel Workspace</span>
-              </span>
-              <span class="ledger-item__cat">业务系统</span>
-              <span class="ledger-item__status">开发中；匿名展示</span>
-              <span class="ledger-item__toggle">展开 / 收起</span>
-            </summary>
-            <div class="ledger-item__body">
-              <figure class="ledger-item__figure">
-                <img src="assets/project-5.svg" alt="服装供应链流程示意：样品审款、产品建档、采购跟单" width="800" height="500" loading="lazy">
-                <figcaption>流程架构：样品审款，产品建档，采购跟单</figcaption>
-              </figure>
-              <div class="ledger-item__details">
-                <p class="ledger-item__lead">基于模块化后端和管理界面，构建服装供应链业务的管理基础与系统权限能力。</p>
-                <dl class="dossier-grid">
-                <div class="dossier-block">
-                  <dt>解决什么问题</dt>
-                  <dd>服装开发资料和审批分散，难以追溯审款、成本与生产流转。</dd>
-                </div>
-                <div class="dossier-block">
-                  <dt>主要功能</dt>
-                  <dd>样品池、审款确认、产品资料与 BOM、核价议价、采购跟单、库存质检及对账。</dd>
-                </div>
-                </dl>
-                <ul class="stack-list" aria-label="技术栈">
-                  <li>Spring Boot</li><li>Spring Security</li><li>Vue 3</li><li>MyBatis</li><li>Vite</li><li>MySQL</li>
-                </ul>
-              </div>
-            </div>
-          </details>
-          <details class="ledger-item" data-category="业务系统">
-            <summary class="ledger-item__summary">
-              <span class="ledger-item__id">15</span>
-              <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">会员积分小程序</span>
                 <span class="ledger-item__sub">Member Studio</span>
               </span>
@@ -1811,7 +1793,7 @@ body.motion-paused .live-indicator {
           </details>
           <details class="ledger-item" data-category="数据与创作">
             <summary class="ledger-item__summary">
-              <span class="ledger-item__id">16</span>
+              <span class="ledger-item__id">15</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">本地因子研究</span>
                 <span class="ledger-item__sub">Quant Research</span>
@@ -1845,7 +1827,7 @@ body.motion-paused .live-indicator {
           </details>
           <details class="ledger-item" data-category="数据与创作">
             <summary class="ledger-item__summary">
-              <span class="ledger-item__id">17</span>
+              <span class="ledger-item__id">16</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">数字人直播探索</span>
                 <span class="ledger-item__sub">Virtual Presenter</span>
@@ -1879,7 +1861,7 @@ body.motion-paused .live-indicator {
           </details>
           <details class="ledger-item" data-category="业务系统">
             <summary class="ledger-item__summary">
-              <span class="ledger-item__id">18</span>
+              <span class="ledger-item__id">17</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">库存接口验证</span>
                 <span class="ledger-item__sub">Inventory Bridge</span>
