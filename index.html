@@ -554,7 +554,7 @@ body.motion-paused .live-indicator {
 
 .workbench__media figcaption {
   padding: var(--space-xs) var(--space-md);
-  font-size: var(--text-xs);
+  font-size: var(--text-md);
   color: var(--color-muted);
   border-top: var(--rule-hair) solid var(--color-rule);
 }
@@ -802,7 +802,7 @@ body.motion-paused .live-indicator {
 
 .ledger-item__figure figcaption {
   padding: var(--space-xs) var(--space-sm);
-  font-size: var(--text-xs);
+  font-size: var(--text-md);
   color: var(--color-muted);
   border-top: var(--rule-hair) solid var(--color-rule);
 }
@@ -1218,28 +1218,36 @@ body.motion-paused .live-indicator {
             </article>
             <article class="workbench__panel ticks" role="tabpanel" id="v-panel-3" aria-labelledby="v-tab-3" hidden>
               <figure class="workbench__media">
-                <img src="assets/project-7.svg" alt="企业经营中台项目流程示意" width="800" height="500" loading="lazy">
-                <figcaption>流程架构：排期计划，员工协同，工作汇报</figcaption>
+                <img src="assets/project-7.svg" alt="企业经营中台 AI 协同与视觉 RPA 采集系统流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：视觉 RPA 采集，AI 权限助手，全域经营中台</figcaption>
               </figure>
               <div class="workbench__header">
                 <h3>企业经营中台</h3>
-                <span class="workbench__sub">Operations Hub，全栈开发</span>
+                <span class="workbench__sub">Operations Hub，全业务经营中台与视觉采集系统</span>
               </div>
-              <p class="workbench__summary">以管理端和员工端串联直播、招商、财务与任务通知，统一日常业务入口。</p>
+              <p class="workbench__summary">面向直播电商团队的双端经营中台，以细粒度 RBAC 与钉钉微应用单入口为底座，整合多模型 AI 工作助手、历经数十版迭代的本地视觉/RPA 采集体系，以及覆盖直播、店铺、招商、样品物流、财务与任务协同的十余个核心业务工作台。</p>
               <dl class="dossier-grid">
                 <div class="dossier-block">
                   <dt>解决什么问题</dt>
-                  <dd>资料散落在表格与聊天记录中，直播排期变动难同步，自然语言查询也需要遵守业务权限。</dd>
+                  <dd>直播电商团队的日常运转横跨直播排期、招商与品牌合作、主播助理日常及样品物流、多店铺与多场次直播数据、财务收票与备用金报销、运营行程和跨部门任务等十余个高频环节，原有信息散落在平台后台、表格、审批单与聊天群中，协同断层且口径不一；同时人工逐场导出直播双表极易漏采，而在企业内部落地 AI 问答与自动简报时，又必须严守跨岗位数据权限、防提示注入与财务隐私红线。</dd>
                 </div>
                 <div class="dossier-block">
-                  <dt>主要功能</dt>
-                  <dd>直播排期与变更通知、合作资料、报销汇总和发票催收提醒；直播数据采集、上传解析、入库与分析报告；行程语音报备与结构化整理；自然语言指令先经 RBAC 校验再查询业务信息。</dd>
+                  <dt>AI 能力与安全边界</dt>
+                  <dd>内置多国产大模型配置中心（支持 DeepSeek、GLM、MiMo、Kimi、Qwen 加密托管与 Agent 策略治理）。员工端首页提供受控 AI 输入台，支持自然语言查询分时段直播经营指标与运营总监近 3 天行程、语音或文字报备行程与工作记录整理（自动抽取时间、地点、人物、品牌并生成带时效的操作草案，人工确认后再落库通知）；所有涉密经营查询均由后端基于已验证的钉钉会话先行完成 RBAC 权限点与店铺/直播间/公司级数据范围校验，未授权请求不进入模型，彻底拦截伪造身份等提示注入风险。同时支持按权限范围定时推送每日与每周直播经营简报；财务审批发票附件则限定在本地通过 PDFBox 与 OCR 核验，敏感单据绝不外发第三方模型。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>多代采集器演进（数十版实战打磨）</dt>
+                  <dd>针对直播双表与热浪/联盟榜单采集需求，采集器从早期 Playwright 浏览器验证工具，历经桌面采集端、Windows 原生 UIA 加中文 OCR 桌面 RPA（0.3.x 系列持续打磨数十版），最终升级为融合本机视觉大模型（支持 Ollama / OpenAI 兼容 VLM 严格列表识别模式）与 UIA 页面控件交叉核验的视觉采集器（0.4.0）。客户端采用 Electron 独立打包且零环境依赖，设备密钥经 Windows DPAPI 加密保存；针对真实运营环境反复攻克了滚动重叠检查点、边缘裁切行放大与二值化复读、高分屏压缩保坐标、三轮焦点恢复、锁屏与远程桌面会话交接、验证码暂停人工接管、限频保护及单场双 Excel（实时大屏表与复盘表）SHA-256 哈希校验；配合云端缺口补采计划（优先昨日并回溯近 60 至 65 天）、每日 05:00 自动定时任务与 COMMITTED 强回执，实现多设备备机去重与可审计入库。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>全业务工作台与平台治理</dt>
+                  <dd>管理控制台与钉钉微应用员工端分离，员工端按角色动态呈现个性化工作台，完整覆盖老板经营驾驶舱、直播数据与人工补报管理、多店铺日常经营分析、直播排期日历与变更通知、招商跟进、品牌合作资料与网盘集成、主播助理直播日常与样品全流程登记、快递 100 物流追踪、财务发票补交催收与备用金管理、运营行程、个人备忘，以及支持模板、关联业务对象与钉钉原生待办同步的任务中心；控制台配套钉钉通讯录每日定时同步与身份绑定、细粒度 RBAC 与数据范围授权、角色测试沙箱、定时任务调度中心、外部只读排期开放接口及敏感联系人字段加密存储。</dd>
                 </div>
               </dl>
               <ul class="stack-list" aria-label="技术栈">
-                <li>Java 17</li><li>Vue 3</li><li>TypeScript</li><li>Vite</li><li>MySQL</li><li>RBAC</li><li>钉钉集成</li><li>大模型 API</li><li>配置加密</li>
+                <li>Java 17</li><li>Spring Boot</li><li>MySQL 8</li><li>Vue 3</li><li>TypeScript</li><li>Vite</li><li>Electron</li><li>Windows UIA / OCR</li><li>本地视觉大模型 (VLM / Ollama)</li><li>多国产大模型 API</li><li>RBAC 与字段加密</li><li>钉钉微应用/机器人/待办</li><li>PDFBox</li><li>快递 100 API</li>
               </ul>
-              <p class="status-note">全栈实践，功能描述结合简历与本地文档</p>
+              <p class="status-note">全栈自研，业务主体匿名展示，已投入真实联调与云端运行</p>
             </article>
           </div>
         </div>
@@ -1390,31 +1398,39 @@ body.motion-paused .live-indicator {
               <span class="ledger-item__id">04</span>
               <span class="ledger-item__title-wrap">
                 <span class="ledger-item__title">企业经营中台</span>
-                <span class="ledger-item__sub">Operations Hub，全栈开发</span>
+                <span class="ledger-item__sub">Operations Hub，全业务经营中台与视觉采集系统</span>
               </span>
               <span class="ledger-item__cat">业务系统</span>
-              <span class="ledger-item__status">全栈实践，功能描述结合简历与本地文档</span>
+              <span class="ledger-item__status">全栈自研，业务主体匿名展示，已投入真实联调与云端运行</span>
               <span class="ledger-item__toggle">展开 / 收起</span>
             </summary>
             <div class="ledger-item__body">
               <figure class="ledger-item__figure">
-                <img src="assets/project-7.svg" alt="企业经营中台项目流程示意" width="800" height="500" loading="lazy">
-                <figcaption>流程架构：排期计划，员工协同，工作汇报</figcaption>
+                <img src="assets/project-7.svg" alt="企业经营中台 AI 协同与视觉 RPA 采集系统流程示意" width="800" height="500" loading="lazy">
+                <figcaption>流程架构：视觉 RPA 采集，AI 权限助手，全域经营中台</figcaption>
               </figure>
               <div class="ledger-item__details">
-                <p class="ledger-item__lead">以管理端和员工端串联直播、招商、财务与任务通知，统一日常业务入口。</p>
+                <p class="ledger-item__lead">面向直播电商团队的双端经营中台，以细粒度 RBAC 与钉钉微应用单入口为底座，整合多模型 AI 工作助手、历经数十版迭代的本地视觉/RPA 采集体系，以及覆盖直播、店铺、招商、样品物流、财务与任务协同的十余个核心业务工作台。</p>
                 <dl class="dossier-grid">
                 <div class="dossier-block">
                   <dt>解决什么问题</dt>
-                  <dd>资料散落在表格与聊天记录中，直播排期变动难同步，自然语言查询也需要遵守业务权限。</dd>
+                  <dd>直播电商团队的日常运转横跨直播排期、招商与品牌合作、主播助理日常及样品物流、多店铺与多场次直播数据、财务收票与备用金报销、运营行程和跨部门任务等十余个高频环节，原有信息散落在平台后台、表格、审批单与聊天群中，协同断层且口径不一；同时人工逐场导出直播双表极易漏采，而在企业内部落地 AI 问答与自动简报时，又必须严守跨岗位数据权限、防提示注入与财务隐私红线。</dd>
                 </div>
                 <div class="dossier-block">
-                  <dt>主要功能</dt>
-                  <dd>直播排期与变更通知、合作资料、报销汇总和发票催收提醒；直播数据采集、上传解析、入库与分析报告；行程语音报备与结构化整理；自然语言指令先经 RBAC 校验再查询业务信息。</dd>
+                  <dt>AI 能力与安全边界</dt>
+                  <dd>内置多国产大模型配置中心（支持 DeepSeek、GLM、MiMo、Kimi、Qwen 加密托管与 Agent 策略治理）。员工端首页提供受控 AI 输入台，支持自然语言查询分时段直播经营指标与运营总监近 3 天行程、语音或文字报备行程与工作记录整理（自动抽取时间、地点、人物、品牌并生成带时效的操作草案，人工确认后再落库通知）；所有涉密经营查询均由后端基于已验证的钉钉会话先行完成 RBAC 权限点与店铺/直播间/公司级数据范围校验，未授权请求不进入模型，彻底拦截伪造身份等提示注入风险。同时支持按权限范围定时推送每日与每周直播经营简报；财务审批发票附件则限定在本地通过 PDFBox 与 OCR 核验，敏感单据绝不外发第三方模型。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>多代采集器演进（数十版实战打磨）</dt>
+                  <dd>针对直播双表与热浪/联盟榜单采集需求，采集器从早期 Playwright 浏览器验证工具，历经桌面采集端、Windows 原生 UIA 加中文 OCR 桌面 RPA（0.3.x 系列持续打磨数十版），最终升级为融合本机视觉大模型（支持 Ollama / OpenAI 兼容 VLM 严格列表识别模式）与 UIA 页面控件交叉核验的视觉采集器（0.4.0）。客户端采用 Electron 独立打包且零环境依赖，设备密钥经 Windows DPAPI 加密保存；针对真实运营环境反复攻克了滚动重叠检查点、边缘裁切行放大与二值化复读、高分屏压缩保坐标、三轮焦点恢复、锁屏与远程桌面会话交接、验证码暂停人工接管、限频保护及单场双 Excel（实时大屏表与复盘表）SHA-256 哈希校验；配合云端缺口补采计划（优先昨日并回溯近 60 至 65 天）、每日 05:00 自动定时任务与 COMMITTED 强回执，实现多设备备机去重与可审计入库。</dd>
+                </div>
+                <div class="dossier-block">
+                  <dt>全业务工作台与平台治理</dt>
+                  <dd>管理控制台与钉钉微应用员工端分离，员工端按角色动态呈现个性化工作台，完整覆盖老板经营驾驶舱、直播数据与人工补报管理、多店铺日常经营分析、直播排期日历与变更通知、招商跟进、品牌合作资料与网盘集成、主播助理直播日常与样品全流程登记、快递 100 物流追踪、财务发票补交催收与备用金管理、运营行程、个人备忘，以及支持模板、关联业务对象与钉钉原生待办同步的任务中心；控制台配套钉钉通讯录每日定时同步与身份绑定、细粒度 RBAC 与数据范围授权、角色测试沙箱、定时任务调度中心、外部只读排期开放接口及敏感联系人字段加密存储。</dd>
                 </div>
                 </dl>
                 <ul class="stack-list" aria-label="技术栈">
-                  <li>Java 17</li><li>Vue 3</li><li>TypeScript</li><li>Vite</li><li>MySQL</li><li>RBAC</li><li>钉钉集成</li><li>大模型 API</li><li>配置加密</li>
+                  <li>Java 17</li><li>Spring Boot</li><li>MySQL 8</li><li>Vue 3</li><li>TypeScript</li><li>Vite</li><li>Electron</li><li>Windows UIA / OCR</li><li>本地视觉大模型 (VLM / Ollama)</li><li>多国产大模型 API</li><li>RBAC 与字段加密</li><li>钉钉微应用/机器人/待办</li><li>PDFBox</li><li>快递 100 API</li>
                 </ul>
               </div>
             </div>

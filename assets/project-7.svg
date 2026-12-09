@@ -12,28 +12,28 @@
         <path d="M44 136V128h8M252 128h8v8M44 332v8h8M252 340h8v-8" fill="none" stroke="#455666" stroke-width="1"/>
         
         <text x="64" y="157" fill="#7b8c9c" font-size="13" font-weight="500">01</text>
-        <text x="64" y="196" fill="#edf3f7" font-size="21" font-weight="500">排期计划</text>
+        <text x="64" y="196" fill="#edf3f7" font-size="21" font-weight="500">视觉 RPA 采集</text>
         <line x1="64" y1="220" x2="240" y2="220" stroke="#222f3b" stroke-width="1"/>
-        <text x="64" y="256" fill="#b3c1ce" font-size="14">直播排期与变更</text>
-        <text x="64" y="286" fill="#8b9ba9" font-size="14">合作资料与提醒</text>
+        <text x="64" y="256" fill="#b3c1ce" font-size="14">本地 VLM 与 UIA 双校验</text>
+        <text x="64" y="286" fill="#8b9ba9" font-size="14">近 65 天双表与榜单回执</text>
       </g><g>
         <rect x="292" y="128" width="216" height="212" rx="3" fill="#11181f" stroke="#24313d" stroke-width="1"/>
         <path d="M292 136V128h8M500 128h8v8M292 332v8h8M500 340h8v-8" fill="none" stroke="#455666" stroke-width="1"/>
         
         <text x="312" y="157" fill="#7b8c9c" font-size="13" font-weight="500">02</text>
-        <text x="312" y="196" fill="#edf3f7" font-size="21" font-weight="500">员工协同</text>
+        <text x="312" y="196" fill="#edf3f7" font-size="21" font-weight="500">AI 权限助手</text>
         <line x1="312" y1="220" x2="488" y2="220" stroke="#222f3b" stroke-width="1"/>
-        <text x="312" y="256" fill="#b3c1ce" font-size="14">报销与发票催收</text>
-        <text x="312" y="286" fill="#8b9ba9" font-size="14">行程语音结构化</text>
+        <text x="312" y="256" fill="#b3c1ce" font-size="14">多模型配置与防注入</text>
+        <text x="312" y="286" fill="#8b9ba9" font-size="14">RBAC 问答简报与本地 OCR</text>
       </g><g>
         <rect x="540" y="128" width="216" height="212" rx="3" fill="#11181f" stroke="#435769" stroke-width="1"/>
         <path d="M540 138V128h10M746 128h10v10M540 330v10h10M746 340h10v-10" fill="none" stroke="#c5f04e" stroke-width="1.5"/>
         <circle cx="736" cy="152" r="3.5" fill="#c5f04e"/>
         <text x="560" y="157" fill="#c5f04e" font-size="13" font-weight="500">03</text>
-        <text x="560" y="196" fill="#edf3f7" font-size="21" font-weight="500">工作汇报</text>
+        <text x="560" y="196" fill="#edf3f7" font-size="21" font-weight="500">全域经营中台</text>
         <line x1="560" y1="220" x2="736" y2="220" stroke="#222f3b" stroke-width="1"/>
-        <text x="560" y="256" fill="#b3c1ce" font-size="14">数据解析与报告</text>
-        <text x="560" y="286" fill="#8b9ba9" font-size="14">RBAC 权限问答</text>
+        <text x="560" y="256" fill="#b3c1ce" font-size="14">直播店铺样品物流财务</text>
+        <text x="560" y="286" fill="#8b9ba9" font-size="14">任务待办与钉钉闭环治理</text>
       </g>
     <g stroke="#4a5d70" stroke-width="1.2" fill="none">
       <line x1="260" y1="234" x2="286" y2="234"/>
@@ -52,17 +52,17 @@
         <rect x="216" y="410" width="75" height="28" rx="3" fill="#131b23" stroke="#283542" stroke-width="1"/>
         <text x="253.5" y="429" text-anchor="middle" fill="#b7c5d2" font-size="12">Vue 3</text>
       </g><g>
-        <rect x="299" y="410" width="127" height="28" rx="3" fill="#131b23" stroke="#283542" stroke-width="1"/>
-        <text x="362.5" y="429" text-anchor="middle" fill="#b7c5d2" font-size="12">TypeScript</text>
+        <rect x="299" y="410" width="106" height="28" rx="3" fill="#131b23" stroke="#283542" stroke-width="1"/>
+        <text x="352" y="429" text-anchor="middle" fill="#b7c5d2" font-size="12">Electron</text>
       </g><g>
-        <rect x="434" y="410" width="75" height="28" rx="3" fill="#131b23" stroke="#283542" stroke-width="1"/>
-        <text x="471.5" y="429" text-anchor="middle" fill="#b7c5d2" font-size="12">MySQL</text>
+        <rect x="413" y="410" width="117" height="28" rx="3" fill="#131b23" stroke="#283542" stroke-width="1"/>
+        <text x="471.5" y="429" text-anchor="middle" fill="#b7c5d2" font-size="12">VLM / OCR</text>
       </g><g>
-        <rect x="517" y="410" width="64" height="28" rx="3" fill="#131b23" stroke="#283542" stroke-width="1"/>
-        <text x="549" y="429" text-anchor="middle" fill="#b7c5d2" font-size="12">RBAC</text>
+        <rect x="538" y="410" width="64" height="28" rx="3" fill="#131b23" stroke="#283542" stroke-width="1"/>
+        <text x="570" y="429" text-anchor="middle" fill="#b7c5d2" font-size="12">RBAC</text>
       </g><g>
-        <rect x="589" y="410" width="64" height="28" rx="3" fill="#131b23" stroke="#283542" stroke-width="1"/>
-        <text x="621" y="429" text-anchor="middle" fill="#b7c5d2" font-size="12">钉钉集成</text>
+        <rect x="610" y="410" width="64" height="28" rx="3" fill="#131b23" stroke="#283542" stroke-width="1"/>
+        <text x="642" y="429" text-anchor="middle" fill="#b7c5d2" font-size="12">钉钉集成</text>
       </g>
   </g>
 </svg>
