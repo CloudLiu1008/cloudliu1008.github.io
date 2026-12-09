@@ -33,7 +33,10 @@
   --color-ink: oklch(95% 0.006 230); --color-ink-2: oklch(82% 0.012 230); --color-muted: oklch(66% 0.016 230);
   --color-rule: oklch(27% 0.014 235); --color-rule-2: oklch(34% 0.016 235);
   --color-accent: oklch(89% 0.19 126); --color-accent-hi: oklch(93% 0.17 126); --color-accent-ink: oklch(19% 0.04 126); --color-focus: oklch(89% 0.19 126);
-  --point-lo: oklch(42% 0.04 245); --point-mid: oklch(70% 0.04 232); --point-hi: oklch(96% 0.02 215);
+  --point-lo: oklch(48% 0.065 225); --point-mid: oklch(76% 0.065 205); --point-hi: oklch(97% 0.025 190);
+  --contour-lo: oklch(40% 0.055 215 / 0.34); --contour-hi: oklch(74% 0.09 175 / 0.56);
+  --bloom-a: oklch(26% 0.065 215 / 0.55); --bloom-b: oklch(24% 0.075 155 / 0.38); --bloom-cursor: oklch(68% 0.14 140 / 0.18);
+  --sweep-beam: oklch(88% 0.17 132 / 0.24);
   --color-slot: oklch(21% 0.016 235);
   --color-surface-hover: oklch(20% 0.016 235);
   --color-canvas-fade: oklch(13.5% 0.012 235 / 0);
@@ -70,9 +73,30 @@ button, input, select, textarea { font: inherit; }
 /* photographs: muted con=6 sat=-20 */
 [data-slot] > img { filter: saturate(0.8) contrast(1.06); }
 body {
+  position: relative;
   font-weight: 300;
   font-variation-settings: "SHRP" 0;
   color: var(--color-ink-2);
+  background: var(--color-paper);
+}
+
+/* Full-viewport ambient LiDAR + topographic contour canvas */
+.ambient-field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+.utility-bar,
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: var(--z-base);
 }
 
 h1, h2, h3 {
@@ -107,10 +131,11 @@ h3 {
 
 /* Top contact utility bar */
 .utility-bar {
-  background: var(--color-paper-2);
+  background: color-mix(in oklab, var(--color-paper-2) 78%, transparent);
   color: var(--color-ink-2);
   border-bottom: var(--rule-hair) solid var(--color-rule);
   font-size: var(--text-sm);
+  backdrop-filter: blur(10px);
 }
 
 .utility-bar__inner {
@@ -170,8 +195,9 @@ h3 {
   position: sticky;
   top: 0;
   z-index: var(--z-sticky-nav);
-  background: color-mix(in oklab, var(--color-paper) 92%, transparent);
+  background: color-mix(in oklab, var(--color-paper) 72%, transparent);
   border-bottom: var(--rule-hair) solid var(--color-rule);
+  backdrop-filter: blur(12px);
 }
 
 .site-header__inner {
@@ -311,7 +337,7 @@ h3 {
   mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, var(--color-ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
 }
 
-/* Hero stage */
+/* Hero stage open directly over full-viewport terrain */
 .hero {
   padding-block: var(--space-xl) var(--space-2xl);
   min-height: calc(100dvh - 124px);
@@ -321,9 +347,9 @@ h3 {
 
 .hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
   gap: var(--space-2xl);
-  align-items: center;
+  align-items: end;
 }
 
 .hero__copy {
@@ -341,7 +367,7 @@ h3 {
 }
 
 .hero__lead {
-  color: var(--color-ink-2);
+  color: var(--color-ink);
   max-width: 44ch;
 }
 
@@ -359,6 +385,8 @@ h3 {
   width: 100%;
   padding: var(--space-md);
   margin: var(--space-sm) 0 0;
+  background: color-mix(in oklab, var(--color-paper-2) 64%, transparent);
+  backdrop-filter: blur(8px);
 }
 
 .hero__facts div {
@@ -385,41 +413,48 @@ h3 {
   margin-left: var(--space-2xs);
 }
 
-/* Topographic point cloud canvas stage */
-.stage-canvas {
-  position: relative;
-  min-height: 480px;
-  height: 62dvh;
-  max-height: 600px;
-  border-radius: var(--radius-card);
-  background: var(--color-paper);
-  overflow: hidden;
-}
-
-.stage-canvas canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.stage-canvas__hud {
-  position: absolute;
-  inset-inline: var(--space-md);
-  bottom: var(--space-md);
+/* Transparent telemetry HUD anchored on right side of hero (no opaque box blocking terrain) */
+.hero-hud {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  font-size: var(--text-xs);
-  color: var(--color-muted);
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  min-height: 440px;
+  gap: var(--space-md);
   pointer-events: none;
 }
 
-.stage-canvas__status {
+.hero-hud__card {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-md) var(--space-lg);
+  background: color-mix(in oklab, var(--color-paper) 58%, transparent);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  pointer-events: auto;
+}
+
+.hero-hud__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.hero-hud__status {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
+  color: var(--color-ink);
+}
+
+.hero-hud__readout {
+  font-variant-numeric: tabular-nums;
   color: var(--color-ink-2);
 }
 
@@ -435,13 +470,14 @@ body.motion-paused .live-indicator {
   background: var(--color-muted);
 }
 
-/* Sections */
+/* Sections: keep outer canvas crisp and unblurred all the way down the page */
 .section {
   padding-block: var(--section-gap-s);
+  background: transparent;
 }
 
 .section--quiet {
-  background: var(--color-paper-2);
+  background: color-mix(in oklab, var(--color-paper-2) 18%, transparent);
   color: var(--color-ink-2);
   border-block: var(--rule-hair) solid var(--color-rule);
 }
@@ -471,6 +507,8 @@ body.motion-paused .live-indicator {
   display: flex;
   flex-direction: column;
   border-top: var(--rule-hair) solid var(--color-rule);
+  background: color-mix(in oklab, var(--color-paper) 64%, transparent);
+  backdrop-filter: blur(8px);
 }
 
 .workbench__tab {
@@ -533,9 +571,10 @@ body.motion-paused .live-indicator {
 
 .workbench__panel {
   padding: var(--space-lg);
-  background: var(--color-paper);
+  background: color-mix(in oklab, var(--color-paper) 74%, transparent);
   color: var(--color-ink-2);
   border-radius: var(--radius-card);
+  backdrop-filter: blur(10px);
 }
 
 .workbench__media {
@@ -686,6 +725,8 @@ body.motion-paused .live-indicator {
 
 .ledger {
   border-top: var(--rule-hair) solid var(--color-rule-2);
+  background: color-mix(in oklab, var(--color-paper) 66%, transparent);
+  backdrop-filter: blur(8px);
 }
 
 .ledger-head {
@@ -831,6 +872,9 @@ body.motion-paused .live-indicator {
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
+  padding: var(--space-lg);
+  background: color-mix(in oklab, var(--color-paper) 62%, transparent);
+  backdrop-filter: blur(8px);
 }
 
 .about-copy p {
@@ -840,7 +884,10 @@ body.motion-paused .live-indicator {
 
 .skills-dl {
   margin: 0;
+  padding-inline: var(--space-lg);
   border-top: var(--rule-hair) solid var(--color-rule);
+  background: color-mix(in oklab, var(--color-paper) 66%, transparent);
+  backdrop-filter: blur(8px);
 }
 
 .skills-dl__row {
@@ -880,6 +927,7 @@ body.motion-paused .live-indicator {
 /* Footer */
 .site-footer {
   padding-block: var(--space-2xl) var(--space-xl);
+  background: color-mix(in oklab, var(--color-paper) 54%, transparent);
   border-top: var(--rule-hair) solid var(--color-rule);
 }
 
@@ -947,9 +995,13 @@ body.motion-paused .live-indicator {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .stage-canvas {
-    min-height: 320px;
-    height: 44dvh;
+  .hero-hud {
+    min-height: 120px;
+    align-items: stretch;
+  }
+
+  .hero-hud__card {
+    max-width: none;
   }
 
   .ledger-head {
@@ -1033,6 +1085,7 @@ body.motion-paused .live-indicator {
   </style>
 </head>
 <body id="top">
+  <canvas id="vantage-cloud" class="ambient-field" aria-hidden="true"></canvas>
   <a class="skip" href="#work">跳到项目档案</a>
 
   <aside class="utility-bar" aria-label="个人信息与联系方式">
@@ -1089,11 +1142,16 @@ body.motion-paused .live-indicator {
           </dl>
         </div>
 
-        <div class="stage-canvas ticks" id="terrain-stage">
-          <canvas id="vantage-cloud" aria-hidden="true"></canvas>
-          <div class="stage-canvas__hud">
-            <span class="stage-canvas__status"><span class="live-indicator" aria-hidden="true"></span><span id="motion-status">地形点云运行中</span></span>
-            <span>AI 应用 / 业务系统 / 数据与创作</span>
+        <div class="hero-hud">
+          <div class="hero-hud__card ticks">
+            <div class="hero-hud__row">
+              <span class="hero-hud__status"><span class="live-indicator" aria-hidden="true"></span><span id="motion-status">全屏地形扫描运行中</span></span>
+              <span class="hero-hud__readout" id="sweep-readout">扫描相位 42%</span>
+            </div>
+            <div class="hero-hud__row">
+              <span>AI 应用 / 业务系统 / 数据与创作</span>
+              <span>杭州</span>
+            </div>
           </div>
         </div>
       </div>
@@ -2038,23 +2096,25 @@ body.motion-paused .live-indicator {
 
       ledgerItems.forEach((item) => item.addEventListener('toggle', syncExpandLabel));
 
-      // Motion toggle + Vantage oblique topographic point-cloud canvas (points only, no lines, no glow)
+      // Full-viewport cinematic LiDAR point-cloud + topographic contour terrain engine
       const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
       const motionBtn = document.getElementById('motion-toggle');
       const motionStatus = document.getElementById('motion-status');
-      const stage = document.getElementById('terrain-stage');
+      const sweepReadout = document.getElementById('sweep-readout');
       const canvas = document.getElementById('vantage-cloud');
       const ctx = canvas.getContext('2d');
 
       let paused = motionQuery.matches;
-      let inView = true;
       let w = 0;
       let h = 0;
-      let t = 1.8;
+      let t = 2.4;
       let last = 0;
       let raf = 0;
-      let tiltX = 0;
-      let tiltY = 0;
+      let targetMx = 0.68;
+      let targetMy = 0.44;
+      let mx = 0.68;
+      let my = 0.44;
+      let scrollRatio = 0;
 
       const cs = getComputedStyle(document.documentElement);
       const colPaper = cs.getPropertyValue('--color-paper').trim();
@@ -2062,29 +2122,45 @@ body.motion-paused .live-indicator {
       const colMid = cs.getPropertyValue('--point-mid').trim();
       const colHi = cs.getPropertyValue('--point-hi').trim();
       const colLime = cs.getPropertyValue('--color-accent').trim();
+      const colContourLo = cs.getPropertyValue('--contour-lo').trim();
+      const colContourHi = cs.getPropertyValue('--contour-hi').trim();
+      const colBloomA = cs.getPropertyValue('--bloom-a').trim();
+      const colBloomB = cs.getPropertyValue('--bloom-b').trim();
+      const colBloomCursor = cs.getPropertyValue('--bloom-cursor').trim();
+      const colSweepBeam = cs.getPropertyValue('--sweep-beam').trim();
 
+      // Wide full-bleed 3D terrain mesh spanning entire monitor width
       const pts = [];
-      const cols = 64;
-      const rows = 44;
+      const cols = 74;
+      const rows = 34;
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
-          const nx = (c / (cols - 1)) * 2 - 1;
-          const nz = (r / (rows - 1)) * 2 - 1;
-          const ridge1 = Math.exp(-((nx - 0.35) ** 2 * 5 + (nz + 0.15) ** 2 * 4)) * 0.65;
-          const ridge2 = Math.exp(-((nx + 0.42) ** 2 * 6 + (nz - 0.25) ** 2 * 5)) * 0.48;
-          const ridge3 = Math.exp(-((nx - 0.05) ** 2 * 8 + (nz - 0.42) ** 2 * 7)) * 0.38;
-          const wave = Math.sin(nx * 5.2) * Math.cos(nz * 4.1) * 0.08;
-          const ny = ridge1 + ridge2 + ridge3 + wave;
-          const found = ridge1 > 0.42 || ridge2 > 0.34;
-          pts.push({ nx, ny, nz, found });
+          const u = c / (cols - 1);
+          const v = r / (rows - 1);
+          const nx = (u - 0.5) * 2.55;
+          const nz = (v - 0.5) * 2.1;
+          const peakA = Math.exp(-((nx - 0.55) ** 2 * 2.4 + (nz + 0.12) ** 2 * 2.6)) * 0.78;
+          const peakB = Math.exp(-((nx + 0.62) ** 2 * 2.8 + (nz - 0.28) ** 2 * 2.8)) * 0.54;
+          const peakC = Math.exp(-((nx - 0.08) ** 2 * 4.2 + (nz + 0.42) ** 2 * 3.8)) * 0.44;
+          const ripple = Math.sin(nx * 3.6 + nz * 1.4) * Math.cos(nz * 3.2) * 0.09;
+          const ny = peakA + peakB + peakC + ripple;
+          const found = peakA > 0.44 || peakB > 0.34 || peakC > 0.3;
+          pts.push({ u, v, nx, ny, nz, found });
         }
       }
 
+      function paintGlow(px, py, radius, color) {
+        const g = ctx.createRadialGradient(px, py, 0, px, py, radius);
+        g.addColorStop(0, color);
+        g.addColorStop(1, 'transparent');
+        ctx.fillStyle = g;
+        ctx.fillRect(px - radius, py - radius, radius * 2, radius * 2);
+      }
+
       function resize() {
-        const rect = stage.getBoundingClientRect();
-        w = Math.max(1, Math.round(rect.width));
-        h = Math.max(1, Math.round(rect.height));
-        const dpr = Math.min(devicePixelRatio || 1, 1.5);
+        w = Math.max(1, window.innerWidth);
+        h = Math.max(1, window.innerHeight);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2095,37 +2171,90 @@ body.motion-paused .live-indicator {
         ctx.fillStyle = colPaper;
         ctx.fillRect(0, 0, w, h);
 
-        const angle = t * 0.052 + tiltX * 0.08;
-        const cosA = Math.cos(angle);
-        const sinA = Math.sin(angle);
-        const pitch = 0.62 + tiltY * 0.04;
-        const sweep = ((t * 0.14) % 2.4) - 1.2;
-        const scale = Math.min(w, h) * 0.56;
-        const cx = w * 0.52;
+        // 1. Deep atmospheric horizon blooms across full width
+        const driftX = Math.sin(t * 0.12) * w * 0.04;
+        const driftY = Math.cos(t * 0.09) * h * 0.03;
+        paintGlow(w * 0.74 + driftX, h * 0.36 + driftY, Math.max(w, h) * 0.52, colBloomA);
+        paintGlow(w * 0.22 - driftX * 0.6, h * 0.78 - driftY, Math.max(w, h) * 0.44, colBloomB);
+        paintGlow(mx * w, my * h, Math.min(w, h) * 0.34, colBloomCursor);
+
+        // Sweep wave travels cleanly across entire viewport width
+        const sweepNorm = (t * 0.09) % 1.24 - 0.12;
+        const sweepX = sweepNorm * w;
+
+        // 2. Full-bleed flowing topographic contour waves
+        const contourCount = 30;
+        const stepX = w > 1400 ? 18 : 12;
+        const scrollShift = scrollRatio * 2.2;
+        for (let j = 0; j < contourCount; j++) {
+          const baseV = j / (contourCount - 1);
+          const isMajor = j % 5 === 0;
+          ctx.beginPath();
+          for (let px = -24; px <= w + 24; px += stepX) {
+            const u = px / w;
+            const ridgeR = Math.exp(-Math.pow((u - 0.72) * 3.1, 2));
+            const ridgeL = Math.exp(-Math.pow((u - 0.22) * 3.5, 2));
+            const cursorDist = Math.hypot(u - mx, baseV - my);
+            const cursorLift = Math.exp(-cursorDist * cursorDist * 26) * 26;
+            const elevation =
+              ridgeR * Math.sin(u * 6.5 + t * 0.28 + scrollShift + j * 0.16) * h * 0.17 +
+              ridgeL * Math.cos(u * 5.2 - t * 0.22 - scrollShift * 0.7 + j * 0.13) * h * 0.11 +
+              Math.sin(u * 10 + j * 0.22 + t * 0.24 + scrollShift * 0.5) * 14 +
+              cursorLift;
+            const py = h * 0.1 + baseV * h * 0.88 - elevation;
+            if (px === -24) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = isMajor ? colContourHi : colContourLo;
+          ctx.lineWidth = isMajor ? 1.15 : 0.7;
+          ctx.stroke();
+        }
+
+        // 3. Soft vertical LiDAR sweep beam across full height
+        const beamW = Math.max(110, w * 0.09);
+        const beamGrad = ctx.createLinearGradient(sweepX - beamW, 0, sweepX + beamW * 0.35, 0);
+        beamGrad.addColorStop(0, 'transparent');
+        beamGrad.addColorStop(0.75, colSweepBeam);
+        beamGrad.addColorStop(1, 'transparent');
+        ctx.fillStyle = beamGrad;
+        ctx.fillRect(sweepX - beamW, 0, beamW * 1.35, h);
+
+        // 4. Full-viewport 3D LiDAR point-cloud crests with live sweep activation
+        const yaw = Math.sin(t * 0.14) * 0.18 + (mx - 0.5) * 0.22;
+        const cosA = Math.cos(yaw);
+        const sinA = Math.sin(yaw);
+        const pitch = 0.52 + (my - 0.5) * 0.1;
+        const scaleX = w * 0.56;
+        const scaleY = h * 0.58;
+        const cx = w * 0.53;
         const cy = h * 0.56;
 
         for (let i = 0; i < pts.length; i++) {
           const p = pts[i];
+          const waveY = p.ny + Math.sin(p.nx * 2.8 + t * 0.65 + p.nz * 1.6) * 0.055;
           const rx = p.nx * cosA - p.nz * sinA;
           const rz = p.nx * sinA + p.nz * cosA;
-          const depth = rz + 2.4;
-          const persp = 1.9 / depth;
-          const sx = cx + rx * scale * persp;
-          const sy = cy + (rz * pitch - p.ny * 1.15) * scale * persp;
+          const depth = rz + 2.35;
+          const persp = 1.95 / depth;
+          const sx = cx + rx * scaleX * persp;
+          const sy = cy + (rz * pitch - waveY * 0.92) * scaleY * persp;
 
-          const edgeFade = Math.max(0, 1 - Math.hypot(p.nx, p.nz) * 0.72);
-          if (edgeFade <= 0.05) continue;
+          if (sx < -10 || sx > w + 10 || sy < -10 || sy > h + 10) continue;
 
-          const distSweep = Math.abs(rx - sweep);
-          const lit = distSweep < 0.12;
-          const size = Math.max(1, persp * (lit ? 2.2 : p.found ? 1.85 : 1.35));
+          const distSweep = Math.abs(sx - sweepX) / Math.max(1, w);
+          const lit = distSweep < 0.065;
+          const distMouse = Math.hypot(sx - mx * w, sy - my * h);
+          const nearMouse = distMouse < 170;
 
-          ctx.globalAlpha = Math.min(1, edgeFade * (lit ? 0.96 : 0.78));
-          if (p.found && (lit || p.ny > 0.5)) {
+          const edgeFade = Math.max(0.18, 1 - Math.abs(p.v - 0.5) * 1.35);
+          const size = Math.max(1.2, persp * (lit ? 2.9 : nearMouse ? 2.5 : p.found ? 2.2 : 1.55));
+
+          ctx.globalAlpha = Math.min(1, edgeFade * (lit ? 0.98 : nearMouse ? 0.92 : p.found ? 0.84 : 0.62));
+          if (p.found && (lit || nearMouse || waveY > 0.52)) {
             ctx.fillStyle = colLime;
-          } else if (lit) {
+          } else if (lit || nearMouse) {
             ctx.fillStyle = colHi;
-          } else if (p.ny > 0.28) {
+          } else if (waveY > 0.24) {
             ctx.fillStyle = colMid;
           } else {
             ctx.fillStyle = colLo;
@@ -2133,14 +2262,22 @@ body.motion-paused .live-indicator {
           ctx.fillRect(sx, sy, size, size);
         }
         ctx.globalAlpha = 1;
+
+        if (sweepReadout) {
+          const pct = Math.max(0, Math.min(100, Math.round(sweepNorm * 100)));
+          sweepReadout.textContent = '扫描相位 ' + String(pct).padStart(2, '0') + '%';
+        }
       }
 
       function tick(now) {
-        if (paused || !inView || document.hidden) {
+        if (paused || document.hidden) {
           raf = 0;
           return;
         }
-        t += Math.min((now - last) / 1000, 0.05);
+        const dt = Math.min((now - last) / 1000, 0.05);
+        t += dt;
+        mx += (targetMx - mx) * Math.min(1, dt * 4.5);
+        my += (targetMy - my) * Math.min(1, dt * 4.5);
         last = now;
         draw();
         raf = requestAnimationFrame(tick);
@@ -2150,11 +2287,11 @@ body.motion-paused .live-indicator {
         document.body.classList.toggle('motion-paused', paused);
         motionBtn.setAttribute('aria-pressed', String(paused));
         motionBtn.textContent = paused ? '恢复动效' : '暂停动效';
-        motionStatus.textContent = paused ? '地形点云已暂停（静态帧）' : '地形点云运行中';
+        motionStatus.textContent = paused ? '全屏地形扫描已暂停（静态帧）' : '全屏地形扫描运行中';
         if (raf) cancelAnimationFrame(raf);
         raf = 0;
         draw();
-        if (!paused && inView && !document.hidden) {
+        if (!paused && !document.hidden) {
           last = performance.now();
           raf = requestAnimationFrame(tick);
         }
@@ -2169,19 +2306,17 @@ body.motion-paused .live-indicator {
         syncMotion();
       });
       document.addEventListener('visibilitychange', syncMotion);
-      stage.addEventListener('pointermove', (e) => {
+      window.addEventListener('pointermove', (e) => {
         if (paused) return;
-        const r = stage.getBoundingClientRect();
-        tiltX = ((e.clientX - r.left) / r.width - 0.5) * 2;
-        tiltY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        targetMx = e.clientX / Math.max(1, w);
+        targetMy = e.clientY / Math.max(1, h);
       });
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(([entry]) => {
-          inView = entry.isIntersecting;
-          syncMotion();
-        }).observe(stage);
-      }
-      addEventListener('resize', resize);
+      window.addEventListener('scroll', () => {
+        if (paused) return;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        scrollRatio = window.scrollY / maxScroll;
+      }, { passive: true });
+      window.addEventListener('resize', resize);
       resize();
       syncMotion();
     })();
