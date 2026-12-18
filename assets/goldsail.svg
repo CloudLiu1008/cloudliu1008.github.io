@@ -12,28 +12,28 @@
         <path d="M44 136V128h8M252 128h8v8M44 332v8h8M252 340h8v-8" fill="none" stroke="#455666" stroke-width="1"/>
         
         <text x="64" y="157" fill="#7b8c9c" font-size="13" font-weight="500">01</text>
-        <text x="64" y="196" fill="#edf3f7" font-size="21" font-weight="500">背调与闸门一</text>
+        <text x="64" y="196" fill="#edf3f7" font-size="21" font-weight="500">询盘与规格</text>
         <line x1="64" y1="220" x2="240" y2="220" stroke="#222f3b" stroke-width="1"/>
-        <text x="64" y="256" fill="#b3c1ce" font-size="14">MX 验活与官网解析</text>
-        <text x="64" y="286" fill="#8b9ba9" font-size="14">十条否决与分级守卫</text>
+        <text x="64" y="256" fill="#b3c1ce" font-size="14">买家背景与原文核对</text>
+        <text x="64" y="286" fill="#8b9ba9" font-size="14">确认材料、单位与数量</text>
       </g><g>
         <rect x="292" y="128" width="216" height="212" rx="3" fill="#11181f" stroke="#24313d" stroke-width="1"/>
         <path d="M292 136V128h8M500 128h8v8M292 332v8h8M500 340h8v-8" fill="none" stroke="#455666" stroke-width="1"/>
         
         <text x="312" y="157" fill="#7b8c9c" font-size="13" font-weight="500">02</text>
-        <text x="312" y="196" fill="#edf3f7" font-size="21" font-weight="500">规格与归一比价</text>
+        <text x="312" y="196" fill="#edf3f7" font-size="21" font-weight="500">比价与成交</text>
         <line x1="312" y1="220" x2="488" y2="220" stroke="#222f3b" stroke-width="1"/>
-        <text x="312" y="256" fill="#b3c1ce" font-size="14">Spec 量化与闸门二</text>
-        <text x="312" y="286" fill="#8b9ba9" font-size="14">三厂归一与确定性 FOB</text>
+        <text x="312" y="256" fill="#b3c1ce" font-size="14">统一工厂报价口径</text>
+        <text x="312" y="286" fill="#8b9ba9" font-size="14">核算 FOB 与确认港口</text>
       </g><g>
         <rect x="540" y="128" width="216" height="212" rx="3" fill="#11181f" stroke="#435769" stroke-width="1"/>
         <path d="M540 138V128h10M746 128h10v10M540 330v10h10M746 340h10v-10" fill="none" stroke="#c5f04e" stroke-width="1.5"/>
         <circle cx="736" cy="152" r="3.5" fill="#c5f04e"/>
         <text x="560" y="157" fill="#c5f04e" font-size="13" font-weight="500">03</text>
-        <text x="560" y="196" fill="#edf3f7" font-size="21" font-weight="500">防跳单与履约</text>
+        <text x="560" y="196" fill="#edf3f7" font-size="21" font-weight="500">履约与对账</text>
         <line x1="560" y1="220" x2="736" y2="220" stroke="#222f3b" stroke-width="1"/>
-        <text x="560" y="256" fill="#b3c1ce" font-size="14">独立 Critic 双向脱敏</text>
-        <text x="560" y="286" fill="#8b9ba9" font-size="14">闸门三与 61 例 Eval</text>
+        <text x="560" y="256" fill="#b3c1ce" font-size="14">核对实收与放单条件</text>
+        <text x="560" y="286" fill="#8b9ba9" font-size="14">比较预估和实际损益</text>
       </g>
     <g stroke="#4a5d70" stroke-width="1.2" fill="none">
       <line x1="260" y1="234" x2="286" y2="234"/>
@@ -62,7 +62,7 @@
         <text x="558.5" y="429" text-anchor="middle" fill="#b7c5d2" font-size="12">Vue 3</text>
       </g><g>
         <rect x="604" y="410" width="148" height="28" rx="3" fill="#131b23" stroke="#283542" stroke-width="1"/>
-        <text x="678" y="429" text-anchor="middle" fill="#b7c5d2" font-size="12">Fernet / JWT</text>
+        <text x="678" y="429" text-anchor="middle" fill="#b7c5d2" font-size="12">Python / FastAPI</text>
       </g>
   </g>
 </svg>
