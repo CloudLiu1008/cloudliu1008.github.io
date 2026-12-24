@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>企业级供应链管理系统 | Kiwi</title>
+  <meta name="description" content="从一件样品到一批大货，把审款、物料、采购、生产、质检与供应商结算串在同一条业务线上。">
+  <meta name="theme-color" content="#0a1012">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://cloudliu1008.github.io/projects/scm/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="企业级供应链管理系统 | Kiwi">
+  <meta property="og:description" content="从一件样品到一批大货，把审款、物料、采购、生产、质检与供应商结算串在同一条业务线上。">
+  <meta property="og:url" content="https://cloudliu1008.github.io/projects/scm/">
+  <meta property="og:image" content="https://cloudliu1008.github.io/assets/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+
+</head>
+<body id="top">
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="wrap bar">
+  <a href="/#top" class="brand"><img width="34" height="34" src="/favicon.svg" alt="">Kiwi<span>.</span></a>
+  <nav id="nav" aria-label="主导航">
+    <a href="/#featured">代表作品</a>
+<a href="/#practice">跨领域实践</a>
+<a href="/#work">项目档案</a>
+<a href="/#about">关于我</a>
+<a href="/#contact">联系我</a>
+  </nav>
+  <a class="github" target="_blank" rel="noopener noreferrer" href="https://github.com/cloudliu1008">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg></button>
+</div></header>
+<main id="main"><article class="wrap case">
+ <div class="crumb"><a href="/#featured">← 代表作品</a> / 01 · 企业项目 <span class="status" data-state="阶段验收">阶段验收</span></div>
+ <div class="case-intro"><div>
+   <h1><span class="keep">企业级供应链</span><span class="keep">管理系统</span></h1><strong>SCM · 饰品与服装供应链管理</strong><p>饰品团队关心一件样品从选款到结算走到了哪一步，服装团队还要管理物料、工艺和翻单。我分别梳理两条业务线，把采购、仓库和财务需要核对的单据串起来。</p>
+
+ </div>
+ <img src="/assets/scm.svg" alt="选款与研发 → 采购与生产 → 质检入库 → 对账结算"></div>
+ <dl class="scope"><div><dt>我的工作</dt><dd>梳理饰品与服装两条业务线，开发采购、跟单与单据核对流程，参与旧系统迁移验证及仓库打印集成。</dd></div><div><dt>项目进度</dt><dd>饰品线已交付，服装线分阶段验收。旧系统迁移按单据逐项验证，完整切换仍在评估。</dd></div></dl>
+ <section><h2>业务流程与架构</h2>
+ <ol class="flow"><li><b>01</b>选款与研发</li>
+<li><b>02</b>采购与生产</li>
+<li><b>03</b>质检入库</li>
+<li><b>04</b>对账结算</li></ol>
+ <p>以款式、SKU 和 BOM 组织产品资料。业务服务按来源明细关联采购、外发与收货单据，供应商端按主体和账号隔离数据。OCR 和本地打印服务分别处理资料录入与吊牌输出。</p>
+ <details class="domains"><summary>查看 12 个业务模块与对接范围</summary><dl><div><dt>商品研发</dt><dd>样品池、审款、样衣借还、开发进度</dd></div>
+<div><dt>产品档案</dt><dd>SPU、颜色尺码、SKU、工艺资料</dd></div>
+<div><dt>物料管理</dt><dd>BOM、面辅料库存、调拨与流水</dd></div>
+<div><dt>采购管理</dt><dd>采购需求、订单合并、来源与变更</dd></div>
+<div><dt>生产跟单</dt><dd>首单、翻单、外发加工、交期预警</dd></div>
+<div><dt>供应商协同</dt><dd>门户、主子账号、送货预约、权限隔离</dd></div>
+<div><dt>仓储作业</dt><dd>成品出入库、调拨、条码与吊牌</dd></div>
+<div><dt>品质管理</dt><dd>物料与成品质检、返修及退货</dd></div>
+<div><dt>财务结算</dt><dd>供应商对账、结算、付款与调价</dd></div>
+<div><dt>合同管理</dt><dd>合同模板、版本管理、审批记录</dd></div>
+<div><dt>经营分析</dt><dd>开发漏斗、交期、供应商与异常追踪</dd></div>
+<div><dt>外部集成</dt><dd>OCR、打印服务、ERP 适配与迁移设计</dd></div></dl><p>以上为业务梳理范围，包含适配设计。外部 ERP 与合同平台的正式接入仍需联调。</p></details>
+ </section>
+ <section><h2>业务难点与实现</h2><div class="breakdown">
+ <div><small>01 /</small><h3>饰品供应链与现场作业</h3><p>从选款、样品开发到采购、预约送货、入仓质检和供应商结算，各岗位沿同一批单据接力。本地打印助手负责吊牌与面单，OCR 从合同和检测报告中提取字段，供经办人核对回填。</p></div>
+<div><small>02 /</small><h3>服装研发与生产</h3><p>自研款和外供款进入样品池后，交期、质量与价格可并行确认。审款通过后归集 SKU、物料清单、尺寸与工艺资料，首单和翻单按物料采购、外发加工或成品采购分流。</p></div>
+<div><small>03 /</small><h3>合并采购后，物料归谁</h3><p>几张生产单用了同一种面料，采购按总量下单，车间仍要按原单领料。合并时保留每行需求的来源、规格与数量，核对时可以从汇总单逐行查回生产单。</p></div>
+<div><small>04 /</small><h3>一批货分几次送达</h3><p>供应商按订单预约送货。仓库分批登记实收数量，质检记录区分合格、返修和退货，财务可沿着每次入库记录核对结算依据。</p></div>
+<div><small>05 /</small><h3>从历史记录确定迁移范围</h3><p>结合历史操作记录梳理八个业务域，先核对高频单据的录入、审批与撤销。针对 SQL Server 到 PostgreSQL 的迁移，逐项复验草稿、审核和并发写入。销售出库原型另用历史样本比对货品、数量与金额。</p></div>
+<div><small>06 /</small><h3>并发和数据核对</h3><p>对关键单据使用 Redis 锁和审核状态比较更新，减少重复提交。按角色检查按钮权限，并从采购、入库追溯到成本对账和供应商结算。</p></div>
+ </div></section>
+
+ <section><h2>技术栈</h2><ul class="tags"><li>Java 17</li>
+<li>Spring Boot</li>
+<li>Spring Security</li>
+<li>MyBatis</li>
+<li>MySQL</li>
+<li>PostgreSQL</li>
+<li>SQL Server</li>
+<li>Redis</li>
+<li>Vue 3</li>
+<li>Vite</li>
+<li>Element Plus</li>
+<li>Pinia</li>
+<li>OCR</li>
+<li>本地打印 Agent</li>
+<li>Docker Compose</li>
+<li>Nginx</li></ul></section>
+ <section><h2>关联项目</h2><div class="related"><a href="/#print-agent"><h3>标签打印助手 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>用 Electron 连接业务网页与热敏打印机，支持模板排版、条码生成、预览试打和批量打印。</p></a>
+<a href="/#warehouse"><h3>智能仓储系统 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>参与智能仓储系统建设，通过 RFID 与二维码绑定货物，配合 STM32 控制货架灯光与语音，辅助先进先出拣货。</p></a>
+<a href="/#manufacturing"><h3>制造业 ERP 与设备联网 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>参与 ERP 二次开发与设备集成，通过 Modbus 和无线网关接入 PLC，为产能分析、质量追溯和设备维护提供数据。</p></a></div></section>
+ <nav class="pager" aria-label="案例翻页"><a href="/projects/kiwi-desk/">← 上一个案例<span>Kiwi Desk</span></a><a href="/#work">全部项目</a><a href="/projects/talentbay/">下一个案例 →<span>TalentBay 才湾</span></a></nav>
+ </article></main>
+<footer id="contact"><div class="wrap">
+  <div class="contact">
+    <h2>联系我<span>.</span></h2>
+    <div><small>EMAIL</small><a href="mailto:kiwi1008@foxmail.com">kiwi1008@foxmail.com</a></div>
+    <div><small>GITHUB</small><a class="" target="_blank" rel="noopener noreferrer" href="https://github.com/cloudliu1008">cloudliu1008 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <div><small>PHONE</small><a href="tel:+8617682307996">+86 176 8230 7996</a></div>
+  </div>
+  <div class="bottom"><span>© Kiwi</span><span lang="en">Talk is cheap. Show me the code.</span><a href="#top">返回顶部 ↑</a></div>
+</div></footer>
+</body></html>

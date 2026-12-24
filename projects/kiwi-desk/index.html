@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiwi Desk | Kiwi</title>
+  <meta name="description" content="从文档入库到引用核验，让知识库更新有版本、回答有出处、中断的后台任务能继续执行。">
+  <meta name="theme-color" content="#0a1012">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://cloudliu1008.github.io/projects/kiwi-desk/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kiwi Desk | Kiwi">
+  <meta property="og:description" content="从文档入库到引用核验，让知识库更新有版本、回答有出处、中断的后台任务能继续执行。">
+  <meta property="og:url" content="https://cloudliu1008.github.io/projects/kiwi-desk/">
+  <meta property="og:image" content="https://cloudliu1008.github.io/assets/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+
+</head>
+<body id="top">
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="wrap bar">
+  <a href="/#top" class="brand"><img width="34" height="34" src="/favicon.svg" alt="">Kiwi<span>.</span></a>
+  <nav id="nav" aria-label="主导航">
+    <a href="/#featured">代表作品</a>
+<a href="/#practice">跨领域实践</a>
+<a href="/#work">项目档案</a>
+<a href="/#about">关于我</a>
+<a href="/#contact">联系我</a>
+  </nav>
+  <a class="github" target="_blank" rel="noopener noreferrer" href="https://github.com/cloudliu1008">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg></button>
+</div></header>
+<main id="main"><article class="wrap case">
+ <div class="crumb"><a href="/#featured">← 代表作品</a> / 06 · 独立研发 <span class="status" data-state="持续迭代">持续迭代</span></div>
+ <div class="case-intro"><div>
+   <h1>Kiwi Desk</h1><strong>通用 AI 助手与知识服务平台</strong><p>当客服和内部助手共用一份知识库，回答要能追到原文，更新也要有审核记录。Kiwi Desk 把文档索引、问答引用和后台任务放进同一套工作流。</p>
+
+ </div>
+ <img src="/assets/kiwi-desk.svg" alt="知识索引 → 引用问答 → 任务编排"></div>
+ <dl class="scope"><div><dt>我的工作</dt><dd>独立开发知识检索和任务编排服务，验证索引更新、引用复核及异常恢复。</dd></div><div><dt>项目进度</dt><dd>持续优化检索质量与任务处理能力。</dd></div></dl>
+ <section><h2>业务流程与架构</h2>
+ <ol class="flow"><li><b>01</b>知识索引</li>
+<li><b>02</b>引用问答</li>
+<li><b>03</b>任务编排</li></ol>
+ <p>检索前限定组织范围，索引分候选版与生效版。业务服务将任务和待发事件共同落库，经消息队列交给后台服务执行。</p>
+
+ </section>
+ <section><h2>业务难点与实现</h2><div class="breakdown">
+ <div><small>01 /</small><h3>知识如何更新</h3><p>新资料先构建候选索引。审核人核对后再将它切换为当前版本，让线上问答在更新期间继续使用已确认的资料。</p></div>
+<div><small>02 /</small><h3>回答如何核实</h3><p>按组织限定可检索的资料范围，核对模型引用与检索片段的对应关系。需要人工复核时，审核人能同时看到回复草稿和原文依据。</p></div>
+<div><small>03 /</small><h3>从通用能力到具体产品</h3><p>Rulio 把检索和审核用在商品咨询，BotLoom 尝试在桌面消息中复核回复草稿。单 Agent 版本定型后，我又独立开发了外贸协作工具 GoldSail。</p></div>
+<div><small>04 /</small><h3>索引与任务的一致性</h3><p>任务记录与 Outbox 事件同事务写入，避免任务已创建却没有发出消息。消费者用租约识别中断的工作，通过幂等回执处理重复投递。</p></div>
+<div><small>05 /</small><h3>工程验证</h3><p>使用 Docker Compose 做服务联调，再在本地 kind 集群检查前端部署、服务发现和访问链路。升级演练单独替换目标服务，确认其他服务不受影响。</p></div>
+ </div></section>
+
+ <section><h2>技术栈</h2><ul class="tags"><li>Java</li>
+<li>Vue 3</li>
+<li>TypeScript</li>
+<li>Vite</li>
+<li>Python</li>
+<li>FastAPI</li>
+<li>PostgreSQL</li>
+<li>RabbitMQ</li>
+<li>RAG</li>
+<li>Embedding</li>
+<li>LangGraph</li>
+<li>MCP</li>
+<li>Docker</li></ul></section>
+ <section><h2>关联项目</h2><div class="related"><a href="/#rulio"><h3>Rulio（如流） <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>把商品规格、店铺规则和顾客问题放在同一处核对，让客服在发出回复前看到引用依据。</p></a>
+<a href="/projects/goldsail/"><h3>GoldSail 金帆 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>把三家工厂的报价换算到同一规格，从询盘、单证一路追到实际收款和损益。</p></a></div></section>
+ <nav class="pager" aria-label="案例翻页"><a href="/projects/membership/">← 上一个案例<span>会员积分小程序</span></a><a href="/#work">全部项目</a><a href="/projects/scm/">下一个案例 →<span>企业级供应链管理系统</span></a></nav>
+ </article></main>
+<footer id="contact"><div class="wrap">
+  <div class="contact">
+    <h2>联系我<span>.</span></h2>
+    <div><small>EMAIL</small><a href="mailto:kiwi1008@foxmail.com">kiwi1008@foxmail.com</a></div>
+    <div><small>GITHUB</small><a class="" target="_blank" rel="noopener noreferrer" href="https://github.com/cloudliu1008">cloudliu1008 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <div><small>PHONE</small><a href="tel:+8617682307996">+86 176 8230 7996</a></div>
+  </div>
+  <div class="bottom"><span>© Kiwi</span><span lang="en">Talk is cheap. Show me the code.</span><a href="#top">返回顶部 ↑</a></div>
+</div></footer>
+</body></html>

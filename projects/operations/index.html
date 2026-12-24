@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>企业经营中台 | Kiwi</title>
+  <meta name="description" content="从直播排期到场次复盘，用桌面采集补齐报表，让员工在钉钉内查询自己有权查看的经营数据。">
+  <meta name="theme-color" content="#0a1012">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://cloudliu1008.github.io/projects/operations/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="企业经营中台 | Kiwi">
+  <meta property="og:description" content="从直播排期到场次复盘，用桌面采集补齐报表，让员工在钉钉内查询自己有权查看的经营数据。">
+  <meta property="og:url" content="https://cloudliu1008.github.io/projects/operations/">
+  <meta property="og:image" content="https://cloudliu1008.github.io/assets/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+
+</head>
+<body id="top">
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="wrap bar">
+  <a href="/#top" class="brand"><img width="34" height="34" src="/favicon.svg" alt="">Kiwi<span>.</span></a>
+  <nav id="nav" aria-label="主导航">
+    <a href="/#featured">代表作品</a>
+<a href="/#practice">跨领域实践</a>
+<a href="/#work">项目档案</a>
+<a href="/#about">关于我</a>
+<a href="/#contact">联系我</a>
+  </nav>
+  <a class="github" target="_blank" rel="noopener noreferrer" href="https://github.com/cloudliu1008">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg></button>
+</div></header>
+<main id="main"><article class="wrap case">
+ <div class="crumb"><a href="/#featured">← 代表作品</a> / 03 · 企业项目 <span class="status" data-state="运行中">运行中</span></div>
+ <div class="case-intro"><div>
+   <h1>企业经营中台</h1><strong>直播电商运营、数据采集与 AI 协作</strong><p>一场直播从排期到复盘，涉及招商、样品寄送、场次数据和财务单据。团队在钉钉里处理日常事项，管理端按店铺和场次查进度，采集端负责补齐缺失的报表。</p>
+
+ </div>
+ <img src="/assets/operations.svg" alt="排期招商 → 直播采集 → 数据核对 → 经营复盘"></div>
+ <dl class="scope"><div><dt>我的工作</dt><dd>开发经营后台、桌面采集端与钉钉协作流程，处理报表去重、权限校验和 AI 查询。</dd></div><div><dt>项目进度</dt><dd>云端运行与业务联调。</dd></div></dl>
+ <section><h2>业务流程与架构</h2>
+ <ol class="flow"><li><b>01</b>排期招商</li>
+<li><b>02</b>直播采集</li>
+<li><b>03</b>数据核对</li>
+<li><b>04</b>经营复盘</li></ol>
+ <p>采集端组合 UIA、OCR 与本地视觉模型，按店铺和场次提交数据。经营服务核验回执后向 Web、钉钉和会员端提供各自需要的字段。</p>
+
+ </section>
+ <section><h2>业务难点与实现</h2><div class="breakdown">
+ <div><small>01 /</small><h3>排期与跨团队协作</h3><p>把直播日历、品牌合作、样品寄送和物流跟踪放在同一工作台。排期变更可以通知相关成员，对外只提供展示需要的字段，供会员小程序读取。</p></div>
+<div><small>02 /</small><h3>从报表采集到缺口复查</h3><p>桌面采集端结合 Windows 控件识别、OCR 和本地视觉模型核对场次。对实时与复盘两份报表分别校验，记录已入库的文件，重试时优先补齐缺失的一份。</p></div>
+<div><small>03 /</small><h3>员工如何使用 AI</h3><p>员工可用自然语言查询经营指标，或把语音报备整理成行程草稿。后端先校验岗位与店铺的数据权限，员工确认草稿后才写入并通知。发票附件在本地解析和核验。</p></div>
+<div><small>04 /</small><h3>经营复盘与任务跟进</h3><p>管理端按店铺和场次查看经营数据，跟进发票补交、备用金和运营任务。日报、周报按可见范围生成，待办关联具体业务对象，方便从简报回到原始记录。</p></div>
+<div><small>05 /</small><h3>采集器的演进</h3><p>从浏览器验证到桌面工具，再把 UIA、中文 OCR 与本地视觉模型结合起来。滚动列表时保留重叠行，核对边缘文字，使用文件摘要和入库回执识别多设备重复采集。</p></div>
+<div><small>06 /</small><h3>业务协作与权限</h3><p>在员工端关联招商、样品、快递、发票和备用金等事项，待办同步到钉钉。管理端按角色、公司、店铺和直播间限定数据范围，在模型调用前完成权限判断。</p></div>
+ </div></section>
+
+ <section><h2>技术栈</h2><ul class="tags"><li>Java 17</li>
+<li>Spring Boot</li>
+<li>MySQL 8</li>
+<li>Vue 3</li>
+<li>TypeScript</li>
+<li>Vite</li>
+<li>Electron</li>
+<li>Windows UIA / OCR</li>
+<li>本地视觉大模型 (VLM / Ollama)</li>
+<li>多国产大模型 API</li>
+<li>RBAC 与字段加密</li>
+<li>钉钉微应用/机器人/待办</li>
+<li>PDFBox</li>
+<li>快递 100 API</li></ul></section>
+ <section><h2>关联项目</h2><div class="related"><a href="/#live-room"><h3>独立直播间 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>基于 Owncast 定制电脑与手机直播间，支持 RTMP 推流、HLS 播放、实时互动和房管操作。</p></a>
+<a href="/projects/membership/"><h3>会员积分小程序 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>连接直播排期、订单积分和商品兑换。遇到重复导入或售后退款，运营人员能查清每一次变动。</p></a></div></section>
+ <nav class="pager" aria-label="案例翻页"><a href="/projects/talentbay/">← 上一个案例<span>TalentBay 才湾</span></a><a href="/#work">全部项目</a><a href="/projects/goldsail/">下一个案例 →<span>GoldSail 金帆</span></a></nav>
+ </article></main>
+<footer id="contact"><div class="wrap">
+  <div class="contact">
+    <h2>联系我<span>.</span></h2>
+    <div><small>EMAIL</small><a href="mailto:kiwi1008@foxmail.com">kiwi1008@foxmail.com</a></div>
+    <div><small>GITHUB</small><a class="" target="_blank" rel="noopener noreferrer" href="https://github.com/cloudliu1008">cloudliu1008 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <div><small>PHONE</small><a href="tel:+8617682307996">+86 176 8230 7996</a></div>
+  </div>
+  <div class="bottom"><span>© Kiwi</span><span lang="en">Talk is cheap. Show me the code.</span><a href="#top">返回顶部 ↑</a></div>
+</div></footer>
+</body></html>

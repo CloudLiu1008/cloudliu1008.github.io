@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>会员积分小程序 | Kiwi</title>
+  <meta name="description" content="连接直播排期、订单积分和商品兑换。遇到重复导入或售后退款，运营人员能查清每一次变动。">
+  <meta name="theme-color" content="#0a1012">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://cloudliu1008.github.io/projects/membership/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="会员积分小程序 | Kiwi">
+  <meta property="og:description" content="连接直播排期、订单积分和商品兑换。遇到重复导入或售后退款，运营人员能查清每一次变动。">
+  <meta property="og:url" content="https://cloudliu1008.github.io/projects/membership/">
+  <meta property="og:image" content="https://cloudliu1008.github.io/assets/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+
+</head>
+<body id="top">
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="wrap bar">
+  <a href="/#top" class="brand"><img width="34" height="34" src="/favicon.svg" alt="">Kiwi<span>.</span></a>
+  <nav id="nav" aria-label="主导航">
+    <a href="/#featured">代表作品</a>
+<a href="/#practice">跨领域实践</a>
+<a href="/#work">项目档案</a>
+<a href="/#about">关于我</a>
+<a href="/#contact">联系我</a>
+  </nav>
+  <a class="github" target="_blank" rel="noopener noreferrer" href="https://github.com/cloudliu1008">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg></button>
+</div></header>
+<main id="main"><article class="wrap case">
+ <div class="crumb"><a href="/#featured">← 代表作品</a> / 05 · 企业项目 <span class="status" data-state="阶段验收">阶段验收</span></div>
+ <div class="case-intro"><div>
+   <h1>会员积分小程序</h1><strong>直播排期、会员兑换与履约后台</strong><p>会员在微信里看直播排期、签到、用积分兑商品，运营人员在后台导入订单、发货和处理售后。最容易出错的环节，是同一笔订单多次出现时，积分和库存应该怎样变化。</p>
+
+ </div>
+ <img src="/assets/membership.svg" alt="排期与会员 → 订单与兑换 → 发货与售后"></div>
+ <dl class="scope"><div><dt>我的工作</dt><dd>开发会员小程序和运营后台，处理订单导入、积分兑换、库存及售后核对。</dd></div><div><dt>项目进度</dt><dd>运营后台已部署，小程序分阶段验收。</dd></div></dl>
+ <section><h2>业务流程与架构</h2>
+ <ol class="flow"><li><b>01</b>排期与会员</li>
+<li><b>02</b>订单与兑换</li>
+<li><b>03</b>发货与售后</li></ol>
+ <p>微信端读取公开排期，运营端预检订单文件。服务端按子订单识别重复行，兑换时将扣分与库存变动写入同一事务。</p>
+
+ </section>
+ <section><h2>业务难点与实现</h2><div class="breakdown">
+ <div><small>01 /</small><h3>会员端与直播排期</h3><p>从经营中台读取计划场次，按北京时间展示。休息、暂无排期和加载失败有各自的提示，计划时间不代表已经开播。会员还可以签到、浏览兑换商品、提交心愿并查看积分流水。</p></div>
+<div><small>02 /</small><h3>同一笔订单只处理一次</h3><p>成交表与佣金明细表都支持 CSV 和 XLSX。导入前先预检，按文本保存长订单号。相同子订单的重复行只处理一次，关键字段冲突则提示复核，避免用旧表覆盖新的收货记录。</p></div>
+<div><small>03 /</small><h3>兑换与售后如何对账</h3><p>提交兑换时统一核对积分、商品规格和库存，在同一事务内记录扣分与库存变化。重复请求返回原结果。售后处理关联原订单，运营人员可回查积分和库存的变动依据。</p></div>
+<div><small>04 /</small><h3>从后台操作到微信通知</h3><p>运营人员维护活动页、商品和物流信息。发货订阅通知已在真机验证，可从订单详情核对发货与售后记录。正式环境使用 PostgreSQL，本地保留 SQLite 兼容模式。</p></div>
+<div><small>05 /</small><h3>订单乱序到达怎么办</h3><p>把收货时间与收货金额分开核对，避免按文件导入顺序判断哪份记录更新。预检后如果同一订单已被其他批次修改，运营人员需要重新预检。</p></div>
+<div><small>06 /</small><h3>怎样验证跨端一致性</h3><p>金额按整数分保存，订单号始终按文本处理。核对一笔兑换时，要同时查看重复提交的回执、事务回滚情况和售后记录。排期按北京时间换日，过期数据不会当作新一天的计划继续展示。</p></div>
+ </div></section>
+
+ <section><h2>技术栈</h2><ul class="tags"><li>微信小程序</li>
+<li>Vant</li>
+<li>Node.js</li>
+<li>PostgreSQL</li>
+<li>SQLite</li>
+<li>Python</li>
+<li>CSV / XLSX</li>
+<li>微信订阅消息</li></ul></section>
+ <section><h2>关联项目</h2><div class="related"><a href="/projects/operations/"><h3>企业经营中台 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>从直播排期到场次复盘，用桌面采集补齐报表，让员工在钉钉内查询自己有权查看的经营数据。</p></a>
+<a href="/#live-room"><h3>独立直播间 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>基于 Owncast 定制电脑与手机直播间，支持 RTMP 推流、HLS 播放、实时互动和房管操作。</p></a></div></section>
+ <nav class="pager" aria-label="案例翻页"><a href="/projects/goldsail/">← 上一个案例<span>GoldSail 金帆</span></a><a href="/#work">全部项目</a><a href="/projects/kiwi-desk/">下一个案例 →<span>Kiwi Desk</span></a></nav>
+ </article></main>
+<footer id="contact"><div class="wrap">
+  <div class="contact">
+    <h2>联系我<span>.</span></h2>
+    <div><small>EMAIL</small><a href="mailto:kiwi1008@foxmail.com">kiwi1008@foxmail.com</a></div>
+    <div><small>GITHUB</small><a class="" target="_blank" rel="noopener noreferrer" href="https://github.com/cloudliu1008">cloudliu1008 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <div><small>PHONE</small><a href="tel:+8617682307996">+86 176 8230 7996</a></div>
+  </div>
+  <div class="bottom"><span>© Kiwi</span><span lang="en">Talk is cheap. Show me the code.</span><a href="#top">返回顶部 ↑</a></div>
+</div></footer>
+</body></html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GoldSail 金帆 | Kiwi</title>
+  <meta name="description" content="把三家工厂的报价换算到同一规格，从询盘、单证一路追到实际收款和损益。">
+  <meta name="theme-color" content="#0a1012">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://cloudliu1008.github.io/projects/goldsail/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GoldSail 金帆 | Kiwi">
+  <meta property="og:description" content="把三家工厂的报价换算到同一规格，从询盘、单证一路追到实际收款和损益。">
+  <meta property="og:url" content="https://cloudliu1008.github.io/projects/goldsail/">
+  <meta property="og:image" content="https://cloudliu1008.github.io/assets/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+
+</head>
+<body id="top">
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="wrap bar">
+  <a href="/#top" class="brand"><img width="34" height="34" src="/favicon.svg" alt="">Kiwi<span>.</span></a>
+  <nav id="nav" aria-label="主导航">
+    <a href="/#featured">代表作品</a>
+<a href="/#practice">跨领域实践</a>
+<a href="/#work">项目档案</a>
+<a href="/#about">关于我</a>
+<a href="/#contact">联系我</a>
+  </nav>
+  <a class="github" target="_blank" rel="noopener noreferrer" href="https://github.com/cloudliu1008">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg></button>
+</div></header>
+<main id="main"><article class="wrap case">
+ <div class="crumb"><a href="/#featured">← 代表作品</a> / 04 · 独立研发 <span class="status" data-state="流程验证">流程验证</span></div>
+ <div class="case-intro"><div>
+   <h1>GoldSail 金帆</h1><strong>多 Agent 外贸采购与履约工作台</strong><p>同一笔询盘，三家工厂的报价可能分别按件、按箱或按不同起订量计算。金帆先统一规格和计价口径，再把买家确认的报价连到收款、发货和最终损益。</p>
+
+ </div>
+ <img src="/assets/goldsail.svg" alt="询盘与规格 → 比价与成交 → 履约与对账"></div>
+ <dl class="scope"><div><dt>我的工作</dt><dd>独立研发采购工作台，设计多智能体分工、人工审核、履约状态及流程评测。</dd></div><div><dt>项目进度</dt><dd>已验证报价、履约和对账流程。</dd></div></dl>
+ <section><h2>业务流程与架构</h2>
+ <ol class="flow"><li><b>01</b>询盘与规格</li>
+<li><b>02</b>比价与成交</li>
+<li><b>03</b>履约与对账</li></ol>
+ <p>总控调度四个专职 Agent，独立审查角色复核结果。模型整理报价与单证，后端计算费用、检查协议与放单条件，经办人确认外发动作。</p>
+
+ </section>
+ <section><h2>业务难点与实现</h2><div class="breakdown">
+ <div><small>01 /</small><h3>从询盘到规格确认</h3><p>从 Kiwi Desk 的单 Agent 实践出发，独立搭建总控与专职 Agent 协作的工作流。分工处理买家背景、产品规格、供应商比价与单证，关键判断保留原文，缺少的信息交给经办人确认。</p></div>
+<div><small>02 /</small><h3>如何比较工厂报价</h3><p>统一数量、单位和包装规格后并排比价。正式报价明确 FOB 港口和贸易条款，费用与税额由后端按规则计算。记录成交时采用的工厂报价，后续改价仍能追溯原先的依据。</p></div>
+<div><small>03 /</small><h3>邮件与单证复核</h3><p>在发信前检查收件人和附件，分开处理买家与供应商的联系方式。经办人确认后发送，系统保存回执，便于区分草稿、已发送和待核对的邮件。</p></div>
+<div><small>04 /</small><h3>从报价到实际损益</h3><p>逐笔核对收款主体、实收金额与放单条件。结案时比较预计成本和实际支出，追查差额来自采购、物流还是其他费用。用独立的流程评测和容器化测试复验关键路径。</p></div>
+<div><small>05 /</small><h3>分工和决策边界</h3><p>一个总控协调四个专职 Agent，另设独立审查角色。模型负责整理材料，后端状态机检查规格确认、协议和放单条件。人工确认动作带有唯一编号，防止重试时重复执行。</p></div>
+<div><small>06 /</small><h3>如何复验工作流</h3><p>沿用 Kiwi Desk 的引用核对和跨服务跟踪。按执行轨迹运行 61 条评测用例，检查工具调用、人工审批和异常分支。另行验证了真实邮件收发、模型配置、供应商资料更新与对账流程。</p></div>
+ </div></section>
+
+ <section><h2>技术栈</h2><ul class="tags"><li>Java 17</li>
+<li>Spring Boot</li>
+<li>PostgreSQL (pgvector)</li>
+<li>Flyway</li>
+<li>Python 3.12</li>
+<li>FastAPI</li>
+<li>LangGraph</li>
+<li>MCP</li>
+<li>Vue 3</li>
+<li>TypeScript</li>
+<li>Vite</li>
+<li>Docker Compose</li>
+<li>Kubernetes (kind)</li>
+<li>JWT / Fernet</li>
+<li>IMAP / SMTP</li>
+<li>Trajectory Eval</li></ul></section>
+ <section><h2>关联项目</h2><div class="related"><a href="/projects/kiwi-desk/"><h3>Kiwi Desk <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>从文档入库到引用核验，让知识库更新有版本、回答有出处、中断的后台任务能继续执行。</p></a>
+<a href="/#pft"><h3>个人外贸代理 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>沿着一次客户询价整理选品、供应商资料和运费比较，把报价依据与消息草稿留在同一条跟进记录里，便于下次沟通时继续。</p></a></div></section>
+ <nav class="pager" aria-label="案例翻页"><a href="/projects/operations/">← 上一个案例<span>企业经营中台</span></a><a href="/#work">全部项目</a><a href="/projects/membership/">下一个案例 →<span>会员积分小程序</span></a></nav>
+ </article></main>
+<footer id="contact"><div class="wrap">
+  <div class="contact">
+    <h2>联系我<span>.</span></h2>
+    <div><small>EMAIL</small><a href="mailto:kiwi1008@foxmail.com">kiwi1008@foxmail.com</a></div>
+    <div><small>GITHUB</small><a class="" target="_blank" rel="noopener noreferrer" href="https://github.com/cloudliu1008">cloudliu1008 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <div><small>PHONE</small><a href="tel:+8617682307996">+86 176 8230 7996</a></div>
+  </div>
+  <div class="bottom"><span>© Kiwi</span><span lang="en">Talk is cheap. Show me the code.</span><a href="#top">返回顶部 ↑</a></div>
+</div></footer>
+</body></html>

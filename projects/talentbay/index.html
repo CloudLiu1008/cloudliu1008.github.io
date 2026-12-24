@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TalentBay 才湾 | Kiwi</title>
+  <meta name="description" content="从岗位描述找到合适的人。每一项匹配分都能回到简历原文，再跟进面试、录用和入职。">
+  <meta name="theme-color" content="#0a1012">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://cloudliu1008.github.io/projects/talentbay/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="TalentBay 才湾 | Kiwi">
+  <meta property="og:description" content="从岗位描述找到合适的人。每一项匹配分都能回到简历原文，再跟进面试、录用和入职。">
+  <meta property="og:url" content="https://cloudliu1008.github.io/projects/talentbay/">
+  <meta property="og:image" content="https://cloudliu1008.github.io/assets/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+
+</head>
+<body id="top">
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="wrap bar">
+  <a href="/#top" class="brand"><img width="34" height="34" src="/favicon.svg" alt="">Kiwi<span>.</span></a>
+  <nav id="nav" aria-label="主导航">
+    <a href="/#featured">代表作品</a>
+<a href="/#practice">跨领域实践</a>
+<a href="/#work">项目档案</a>
+<a href="/#about">关于我</a>
+<a href="/#contact">联系我</a>
+  </nav>
+  <a class="github" target="_blank" rel="noopener noreferrer" href="https://github.com/cloudliu1008">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg></button>
+</div></header>
+<main id="main"><article class="wrap case">
+ <div class="crumb"><a href="/#featured">← 代表作品</a> / 02 · 独立研发 <span class="status" data-state="公开测试">公开测试</span></div>
+ <div class="case-intro"><div>
+   <h1>TalentBay 才湾</h1><strong>AI 招聘与企业人事管理平台</strong><p>招聘人员输入岗位需求后，可以从匹配结果直接跳回简历原文。岗位要求、候选人的相关经历和还需面试核实的问题放在一起，方便招聘团队决定先联系谁。</p>
+   <div class="actions"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://119.45.248.237:8443/product">产品介绍 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="btn primary" target="_blank" rel="noopener noreferrer" href="https://119.45.248.237:8443/register">免费试用 30 天 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><small>公开测试中，请只使用虚构资料。</small>
+ </div>
+ <img src="/assets/talentbay.svg" alt="岗位确认 → 匹配复核 → 面试录用 → 入职排班"></div>
+ <dl class="scope"><div><dt>我的工作</dt><dd>独立完成产品设计、前后端开发、部署和试用运营，覆盖招聘、人事与平台管理。</dd></div><div><dt>项目进度</dt><dd>已开放 30 天自助试用。产品截图使用虚构资料，展示匹配结果、简历复核和周报。</dd></div></dl>
+ <section><h2>业务流程与架构</h2>
+ <ol class="flow"><li><b>01</b>岗位确认</li>
+<li><b>02</b>匹配复核</li>
+<li><b>03</b>面试录用</li>
+<li><b>04</b>入职排班</li></ol>
+ <p>React 工作台通过 FastAPI 访问岗位和简历数据。PostgreSQL 保存业务记录，Qdrant 支持向量检索。企业空间隔离数据，账号权限决定谁能看原件、下载和移交记录。</p>
+
+ </section>
+ <section><h2>业务难点与实现</h2><div class="breakdown">
+ <div><small>01 /</small><h3>先把需求变成可核对的岗位</h3><p>将一段招聘需求整理成岗位草稿，区分必备条件和加分项。招聘人员核对后，可以只搜索一次、复用相似岗位，或保存为新岗位，避免反复建岗。</p></div>
+<div><small>02 /</small><h3>从匹配分回到原文</h3><p>批量解析 PDF、DOCX 和 TXT 简历，按岗位条件展示匹配分、证据覆盖率与缺失项。点击理由可定位原文，支持并排比较 2 至 5 人。是否推进由招聘人员决定。</p></div>
+<div><small>03 /</small><h3>从初筛跟到入职</h3><p>同一人的多份简历可对照版本，人工确认合并后仍能撤销。按岗位记录沟通、面试、录用和入职，单独安排下次回访。重新上传旧简历不会刷新实际投递日期。</p></div>
+<div><small>04 /</small><h3>多人协作与交接</h3><p>主管按成员设置简历查看、原件下载与岗位管理权限，离职时可移交待跟进的候选人。批量收藏或删除简历后，误删的资料可以从回收站恢复。</p></div>
+<div><small>05 /</small><h3>企业试用与模型用量</h3><p>试用企业自助注册后获得独立空间。平台侧统一管理试用模型、企业配置、调用额度和 Token 用量。登录与敏感操作受动态验证、访问控制和安全通知保护。</p></div>
+<div><small>06 /</small><h3>区分匹配度与联系顺序</h3><p>匹配分依据岗位条件和简历证据。联系顺序还要参考实际投递或最近确认意向的时间。岗位关闭后停止推荐，团队可按时间范围回顾招聘进度。</p></div>
+<div><small>07 /</small><h3>招聘数字从哪里来</h3><p>按日、周、月、年统计收到的简历、邀约、Offer 和入职人数。主管可看团队和成员明细，招聘人员可回顾自己的跟进结果。</p></div>
+<div><small>08 /</small><h3>从入职到第一次排班</h3><p>将已入职人员衔接到组织与员工档案。办公室和生产线可以分别安排班次、工时与休息日，再按适用的班次核对考勤。</p></div>
+ </div></section>
+ <section><h2>产品实录</h2><div class="gallery"><figure><a href="/assets/talentbay-rank.jpg" target="_blank" rel="noopener"><img src="/assets/talentbay-rank.jpg" loading="lazy" alt="按岗位条件查看匹配结果（虚构资料）"><figcaption>按岗位条件查看匹配结果 ↗</figcaption></a></figure>
+<figure><a href="/assets/talentbay-evidence.jpg" target="_blank" rel="noopener"><img src="/assets/talentbay-evidence.jpg" loading="lazy" alt="对照原文复核评分依据（虚构资料）"><figcaption>对照原文复核评分依据 ↗</figcaption></a></figure>
+<figure><a href="/assets/talentbay-week.jpg" target="_blank" rel="noopener"><img src="/assets/talentbay-week.jpg" loading="lazy" alt="按周查看招聘进展（虚构资料）"><figcaption>按周查看招聘进展 ↗</figcaption></a></figure></div></section>
+ <section><h2>技术栈</h2><ul class="tags"><li>Python</li>
+<li>FastAPI</li>
+<li>SQLAlchemy</li>
+<li>PostgreSQL</li>
+<li>Qdrant</li>
+<li>ONNX Runtime</li>
+<li>React</li>
+<li>TypeScript</li>
+<li>Vite</li>
+<li>PDF.js</li>
+<li>Playwright</li></ul></section>
+ <section><h2>关联项目</h2><div class="related"><a href="/projects/kiwi-desk/"><h3>Kiwi Desk <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>从文档入库到引用核验，让知识库更新有版本、回答有出处、中断的后台任务能继续执行。</p></a>
+<a href="/projects/operations/"><h3>企业经营中台 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>从直播排期到场次复盘，用桌面采集补齐报表，让员工在钉钉内查询自己有权查看的经营数据。</p></a></div></section>
+ <nav class="pager" aria-label="案例翻页"><a href="/projects/scm/">← 上一个案例<span>企业级供应链管理系统</span></a><a href="/#work">全部项目</a><a href="/projects/operations/">下一个案例 →<span>企业经营中台</span></a></nav>
+ </article></main>
+<footer id="contact"><div class="wrap">
+  <div class="contact">
+    <h2>联系我<span>.</span></h2>
+    <div><small>EMAIL</small><a href="mailto:kiwi1008@foxmail.com">kiwi1008@foxmail.com</a></div>
+    <div><small>GITHUB</small><a class="" target="_blank" rel="noopener noreferrer" href="https://github.com/cloudliu1008">cloudliu1008 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <div><small>PHONE</small><a href="tel:+8617682307996">+86 176 8230 7996</a></div>
+  </div>
+  <div class="bottom"><span>© Kiwi</span><span lang="en">Talk is cheap. Show me the code.</span><a href="#top">返回顶部 ↑</a></div>
+</div></footer>
+</body></html>
