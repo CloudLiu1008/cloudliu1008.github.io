@@ -26,7 +26,7 @@ for (const path of paths) {
   for (const id of ['terrain','motion','cursor-count','draw-speed','rebuild','exit-rebuild']) {
     assert.equal(ids.includes(id),path==='/',path+' #'+id)
   }
-  assert.deepEqual([...html.matchAll(/<script defer src="\/assets\/(\w+)\.js"/g)].map(m=>m[1]),
+  assert.deepEqual([...html.matchAll(/<script defer src="\/assets\/(\w+)\.js\?v=[a-f0-9]{10}"/g)].map(m=>m[1]),
     path==='/' ? ['site','terrain','swarm'] : ['site'])
   assert.equal(html.match(/<h1>/g).length,1)
   assert.ok(sitemap.includes('https://cloudliu1008.github.io'+path+'</loc>'))

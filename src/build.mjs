@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)))
@@ -14,6 +15,12 @@ const number = i => String(i).padStart(2,'0')
 const headingName = p => p.name.replace('企业级供应链管理系统','<span class="keep">企业级供应链</span><span class="keep">管理系统</span>')
 const page = p => p.featured ? `/projects/${p.id}/` : `/#${p.id}`
 const each = (list, render) => list.map(render).join('\n')
+// Keep the homepage, its styles and cooperating scripts on the same revision.
+function asset(name) {
+  const path = '/assets/'+name
+  const version = createHash('sha256').update(readFileSync('.'+path,'utf8').replaceAll('\r\n','\n')).digest('hex').slice(0,10)
+  return path+'?v='+version
+}
 const icons = {
  arrow:'M4 12h16m-6-6 6 6-6 6', out:'M5 19 19 5M6 5h13v13', down:'M12 4v16m-6-6 6 6 6-6',
  search:'M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
@@ -49,9 +56,8 @@ function shell(content, project) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css">
-  <script defer src="/assets/site.js"></script>
-  ${project?'':'<script defer src="/assets/terrain.js"></script>\n  <script defer src="/assets/swarm.js"></script>'}
+  <link rel="stylesheet" href="${asset('site.css')}">
+  ${(project ? ['site'] : ['site','terrain','swarm']).map(name=>`<script defer src="${asset(name+'.js')}"></script>`).join('\n  ')}
 </head>
 <body id="top">
 <a href="#main" class="skip">跳到正文</a>

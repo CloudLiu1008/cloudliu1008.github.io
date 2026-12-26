@@ -71,12 +71,12 @@ em{font-style:normal}
 #motion .icon{stroke-width:3}
 #motion[aria-pressed=false] svg:last-child,#motion[aria-pressed=true] svg:first-child{display:none}
 /* The drawing overlay never participates in selection, hit testing or layout. */
-.swarm-layer,.swarm-mark,.swarm-guide{pointer-events:none;user-select:none;position:absolute;inset:0}
-.swarm-layer{overflow:hidden;z-index:3}
-.swarm-mark{inset:0 auto auto;width:0;height:0;z-index:4;filter:drop-shadow(0 2px 4px #01080670)}
+.swarm-layer,.swarm-mark,.swarm-guide{pointer-events:none;user-select:none;position:absolute;top:0;left:0}
+.swarm-layer{right:0;bottom:0;overflow:hidden;z-index:3}
+.swarm-mark{width:20px;height:23px;transform-origin:0 0;z-index:4;filter:drop-shadow(0 2px 4px #01080670)}
 .swarm-mark::before,.swarm-mark::after,.swarm-options label:first-child::before{
- content:"";display:block;clip-path:polygon(0 0,98% 60%,54% 63%,30% 100%);width:20px;height:23px;background:var(--pen,var(--lime))}
-.swarm-mark::before,.swarm-mark::after{position:absolute;transform-origin:0 0}
+ content:"";display:block;-webkit-clip-path:polygon(0 0,98% 60%,54% 63%,30% 100%);clip-path:polygon(0 0,98% 60%,54% 63%,30% 100%);width:20px;height:23px;background:var(--pen,var(--lime))}
+.swarm-mark::before,.swarm-mark::after{position:absolute;top:0;left:0;transform-origin:0 0}
 .swarm-mark::before{background:#081312;transform:translate(-2px,-2.8px) scale(1.21)}
 .swarm-options{display:flex;align-items:center;height:38px;border:1px solid #49615d;border-radius:20px;background:#0e1b1cee}
 .swarm-options label{position:relative;display:flex;align-items:center}
@@ -92,8 +92,8 @@ em{font-style:normal}
 .swarm-mark.assist::before,.swarm-mark.assist::after{rotate:var(--heading,0deg)}
 .swarm-mark span{position:absolute;left:15px;top:18px;padding:4px 10px 5px;border-radius:3px 11px 11px 11px;background:var(--pen);color:#0b1715;font:600 13px/1.1 "Segoe UI",system-ui,sans-serif;letter-spacing:.01em}
 .swarm-mark.above span{top:-24px;border-radius:11px 11px 11px 3px}
-.swarm-mark.inward span{left:auto;right:7px;border-radius:11px 3px 11px 11px}
-.swarm-guide{inset:0 auto auto;border:1px solid var(--pen);background:color-mix(in srgb,var(--pen) 5%,transparent);z-index:3}
+.swarm-mark.inward span{left:auto;right:27px;border-radius:11px 3px 11px 11px}
+.swarm-guide{border:1px solid var(--pen);background:color-mix(in srgb,var(--pen) 5%,transparent);z-index:3;transform-origin:0 0}
 .swarm-guide::before,.swarm-guide::after{content:"";position:absolute;width:6px;height:6px;border:1px solid var(--pen);background:var(--bg)}
 .swarm-guide::before{top:-4px;left:-4px}
 .swarm-guide::after{bottom:-4px;right:-4px}
@@ -287,9 +287,12 @@ figcaption{font-size:14px;color:var(--mute);margin-top:10px}
  .map-control{position:static;justify-content:flex-end;margin:160px 0 22px;font-size:11px}
  .map-control span{display:flex;margin-right:auto;text-shadow:0 1px 4px #000}
  #rebuild{padding:0 11px}
- .swarm-mark{--size:.8}
- .swarm-mark.assist{--size:.63}
- .swarm-layer.drawing .swarm-mark span{display:none}
+ .swarm-mark{--size:.92;filter:none}
+ .swarm-mark.assist{--size:.73}
+ .swarm-layer.drawing .swarm-mark span{font-size:11px;top:15px;padding:3px 7px}
+ .swarm-layer.drawing .swarm-guide[hidden]+.swarm-mark span{display:none}
+ .swarm-layer.drawing .swarm-mark.above span{top:-22px}
+ .swarm-layer.drawing .swarm-mark.inward span{display:none}
  .swarm-guide[data-size]::after{display:none}
  .stats{width:auto;margin:0;justify-content:space-between}
  .stats a{font-size:12px;gap:6px}

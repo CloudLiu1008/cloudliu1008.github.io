@@ -1,6 +1,6 @@
 // The hero coordinates terrain timing, visibility and motion preferences.
 function createTerrain(canvas) {
-  const ctx = canvas?.getContext?.('2d')
+  const ctx = canvas && canvas.getContext && canvas.getContext('2d')
   if (!ctx) return () => {}
 
   let width, height, scale, columns, rows, field, x, wave, horizon, shade, sky
@@ -56,7 +56,7 @@ function createTerrain(canvas) {
   return function draw(seconds=0, pointerX=.5, pointerY=.5) {
     const w = canvas.clientWidth, h = canvas.clientHeight
     if (!w || !h) return
-    const ratio = Math.min(globalThis.devicePixelRatio || 1, 1.6)
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.6)
     if (w!==width || h!==height || ratio!==scale) resize(w, h, ratio)
 
     ctx.fillStyle = sky

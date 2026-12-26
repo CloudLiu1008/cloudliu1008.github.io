@@ -2,7 +2,7 @@
 ;(() => {
   const hero = document.querySelector('.hero')
   const canvas = hero.querySelector('#terrain')
-  const draw = createTerrain(canvas)
+  const draw = typeof createTerrain==='function' ? createTerrain(canvas) : () => {}
   const motion = document.querySelector('#motion')
   const replay = document.querySelector('#rebuild')
   const exit = document.querySelector('#exit-rebuild')
@@ -118,6 +118,7 @@
   function reveal(kind) {
     if (kind==='type') return {clipPath:['inset(0 100% 0 0)','inset(0 0% 0 0)']}
     if (kind==='sweep') return {clipPath:['inset(0 '+(mobile.matches?78:72)+'% 0 0)','inset(0 0% 0 0)']}
+    if (!('maskSize' in hero.style)) return {opacity:[0,1]}
     const fill = 'linear-gradient(#000, #000)'
     return {maskImage:[fill,fill],maskRepeat:['no-repeat','no-repeat'],
       maskSize:[kind==='box'?'0% 0%':'0% 100%','100% 100%']}
@@ -177,7 +178,7 @@
     // All stations use a common clock, including live speed changes.
     const clock = layer.animate({opacity:[1,1]},duration*1000)
     const animations = [clock]
-    for (const task of tracks.flat()) {
+    for (const track of tracks) for (const task of track) {
       const {node,kind,start,end} = task
       const easing = kind==='type' ? 'steps('+node.textContent.length+',end)' :
         kind==='paragraph' ? 'linear' : 'cubic-bezier(.3333,0,.6667,1)'
@@ -202,7 +203,8 @@
   function trace(pen,task) {
     const {x,y,w,h,kind} = task
     const type = kind==='type', box = kind==='box', sweep = kind==='sweep'
-    const progress = task.reveal.effect.getComputedTiming().progress ?? 1
+    const timing = task.reveal.effect.getComputedTiming()
+    const progress = timing.progress==null ? 1 : timing.progress
     const guide = pen.guide
     guide.hidden = false
     if (task.stops) {
@@ -224,11 +226,12 @@
   }
 
   function orbit(i,time) {
-    const angle = 2*Math.PI*i/count + time*.95
+    // Space the labelled pointers apart even on a short phone viewport.
+    const angle = 2*Math.PI*(i*5%count)/count + time*.95
     const radius = (i%2===0 ? .75 : 1) + Math.sin(i+time*2)*.1
     const a = mobile.matches ? 18 : textEdge, b = width-60
-    const cx = (a+b)/2, cy = mobile.matches ? map.y+99 : height*.42
-    return [cx+(b-a)*.43*radius*Math.cos(angle),cy+(mobile.matches ? 57 : height*.28)*radius*Math.sin(angle)]
+    const cx = (a+b)/2, cy = mobile.matches ? Math.min(height*.43,innerHeight*.45) : height*.42
+    return [cx+(b-a)*.43*radius*Math.cos(angle),cy+(mobile.matches ? 80 : height*.28)*radius*Math.sin(angle)]
   }
 
   function choreograph(pen,i,time) {
@@ -249,7 +252,7 @@
         return place(pen,mix(fromX,task.x,f),mix(fromY,edge,f)-Math.sin(f*Math.PI)*24)
       }
       if (time<end) return trace(pen,task)
-      const stop = task.stops?.at(-1)
+      const stop = task.stops && task.stops[task.stops.length-1]
       fromX = task.x+(stop ? stop.x : task.w)
       fromY = stop ? task.y+stop.y+task.lineHeight*.6 : kind==='box' ? task.y+task.h : edge
       previous = end
@@ -308,9 +311,9 @@
     motion.setAttribute('aria-pressed',String(paused))
     motion.title = paused?'恢复动效':'暂停动效'
     motion.setAttribute('aria-label',motion.title)
-    if (paused || document.hidden || !visible) {
+    if (paused || !visible) {
       finish()
-    } else {
+    } else if (!document.hidden) {
       last = painted = performance.now()
       frame = requestAnimationFrame(tick)
     }
@@ -327,88 +330,126 @@
     mouse.over = false
   })
 
-  // Replay extends to the rest of the homepage only when explicitly requested.
-  // Each new block gets a brief pass as it enters view. No scroll interception.
-  const effects = new Set()
+  // Both the first visit and manual replay draw each visible block once. Observe
+  // artwork and copy separately: they stack vertically on a phone.
+  const effects = new Map()
   const busy = new Set()
-  let observer
+  const pending = new Set()
+  const blocks = document.querySelectorAll('.heading,.feature .art,.feature .copy,.practice,.filters,.row,.bio,.contact')
+  let observer, drawn = new Set(), started = false
+  const canAnimate = typeof Element.prototype.animate === 'function'
+  const canObserve = typeof IntersectionObserver === 'function'
+
   function ink(node,i,delay) {
     const rect = node.getBoundingClientRect()
-    if (!rect.width || rect.bottom<80 || rect.top>innerHeight || node.matches(':focus-within')) return
-    // Fast scrolling may reveal a whole list. Only draw one cursor per maker.
-    if (busy.size>=Math.min(count,mobile.matches ? 5 : 10)) return
-    if (busy.has(i)) i = team.findIndex((_,id)=>id<count && !busy.has(id))
-    if (i===-1) return
     busy.add(i)
     const pen = marker(i)
-    if (i>=3 || node.matches('.row')) pen.classList.add('assist')
-    const span = Math.min(rect.width,document.documentElement.clientWidth-rect.left-76)
+    const small = i>=3 || node.matches('.row')
+    if (small) pen.classList.add('assist')
+    const span = Math.min(rect.width,document.documentElement.clientWidth-rect.left-(small?25:76))
     const box = node.matches('.art,.practice,.filters')
     const y = rect.top+window.scrollY+rect.height*(box ? .80 : .56)
-    const startY = box?rect.top+window.scrollY:y-9
+    const startY = box ? rect.top+window.scrollY : y-9
     const x = rect.left
     const duration = (box ? 1640 : 1280)/rate
     delay /= rate
     document.body.append(pen)
+    const scale = mobile.matches ? (small ? .73 : .92) : (small ? .74 : 1)
+    const position = (x,y) => 'translate3d('+x+'px,'+y+'px,0) scale('+scale+')'
     const movement = pen.animate([
-      {transform:at(x,startY),opacity:0},
-      {transform:at(x+span*.06,startY),opacity:1,offset:.12},
-      {transform:at(x+span,y),opacity:1,offset:.85},
-      {transform:at(x+span,y-14),opacity:0}
+      {transform:position(x,startY),opacity:0},
+      {transform:position(x+span*.06,startY),opacity:1,offset:.12},
+      {transform:position(x+span,y),opacity:1,offset:.85},
+      {transform:position(x+span,y-14),opacity:0}
     ],{duration,delay,easing:'ease-in-out',fill:'both'})
     const content = node.animate(reveal(box?'box':'line'),
       {duration:duration*.88,delay,easing:'ease-in-out',fill:'backwards'})
-    const clear = () => {
-      effects.delete(clear)
+    function clear() {
+      effects.delete(node)
       busy.delete(i)
+      movement.onfinish = null
       movement.cancel()
       content.cancel()
       pen.remove()
     }
-    effects.add(clear)
-    movement.onfinish = clear
+    effects.set(node,clear)
+    movement.onfinish = () => {
+      clear()
+      drain()
+    }
+  }
+
+  function drain() {
+    if (!observer || paused || document.hidden) return
+    let n = 0
+    for (const node of pending) {
+      if (busy.size>=Math.min(count,mobile.matches ? 5 : 10)) break
+      pending.delete(node)
+      const rect = node.getBoundingClientRect()
+      if (!rect.width || rect.bottom<=65 || rect.top>=innerHeight) continue
+      // Leave focused controls and the destination of a deep link readable.
+      if (!node.matches(':focus-within') && !node.closest(':target.row')) {
+        const preferred = node.matches('.art') ? 2 : node.matches('.copy') ? 0 : 1
+        const pen = busy.has(preferred) ? team.findIndex((_,i)=>!busy.has(i)) : preferred
+        ink(node,pen,Math.min(n++,4)*105)
+      }
+      drawn.add(node)
+      observer.unobserve(node)
+    }
+  }
+  function stopWatching() {
+    if (observer) observer.disconnect()
+    observer = null
+    pending.clear()
+    for (const clear of effects.values()) clear()
+  }
+  function watchWork() {
+    if (observer || !canObserve || !canAnimate || paused || document.hidden) return
+    observer = new IntersectionObserver((entries,source)=>{
+      if (source!==observer) return
+      for (const {target,isIntersecting,intersectionRatio} of entries) {
+        if (isIntersecting && intersectionRatio>=.22) pending.add(target)
+        else pending.delete(target)
+      }
+      drain()
+    },{rootMargin:'-64px 0px -4% 0px',threshold:[0,.22]})
+    for (const node of blocks) if (!drawn.has(node)) observer.observe(node)
   }
   function tour(on) {
     if (on) wasPaused = paused
     else if (building) paused = wasPaused
     building = on
-    observer?.disconnect()
-    for (const clear of effects) clear()
+    stopWatching()
     finish()
     replay.textContent = on?'结束重绘':'重绘页面'
     replay.title = on?'结束重绘 (Esc)':'让光标重新绘制首页，向下滚动可继续观看'
     replay.setAttribute('aria-pressed',String(on))
     exit.hidden = !on || visible
-    if (!on) return sync()
-    paused = false
+    if (on) {
+      paused = false
+      drawn.clear()
+      begin()
+      watchWork()
+    } else {
+      // An explicit stop skips the remaining blocks for this pass.
+      drawn = new Set(blocks)
+    }
     sync()
-    begin()
-    observer = new IntersectionObserver(entries=>{
-      let n = 0
-      for (const {target,isIntersecting} of entries) {
-        if (!isIntersecting) continue
-        observer.unobserve(target)
-        if (document.hidden || target.getBoundingClientRect().top<80) continue
-        const delay = Math.min(n++,7)*135
-        if (target.matches('.feature')) {
-          ink(target.querySelector('.art'),2,delay)
-          ink(target.querySelector('.copy'),0,delay+100)
-        } else {
-          ink(target,n%3,delay)
-        }
-      }
-    },{rootMargin:'-75px 0px -6% 0px'})
-    document.querySelectorAll('.heading,.feature,.practice,.filters,.row,.bio,.contact').forEach(el=>observer.observe(el))
   }
   function pause(on) {
     if (on && building) tour(false)
     paused = on
+    if (on) stopWatching()
+    else watchWork()
     sync()
   }
-  function interrupt(e) {
-    if (e && options.contains(e.target)) return
-    finish()
-    for (const clear of effects) clear()
+  function activate(e) {
+    // A touch starts both taps and scrolls. Only actual interactions should
+    // reveal a control early. A finger moving the page must not stop drawing.
+    if (options.contains(e.target) || !e.target.closest('a,button,input,select,summary')) return
+    if (hero.contains(e.target) && !e.target.closest('.map-control')) finish()
+    for (const [node,clear] of effects) if (node.contains(e.target)) clear()
+    drain()
   }
   countControl.onchange = () => {
     count = Number(countControl.value)
@@ -417,35 +458,65 @@
   }
   rateControl.onchange = () => {
     rate = Number(rateControl.value)
-    intro?.animations.forEach(a=>a.updatePlaybackRate(rate))
+    if (intro) intro.animations.forEach(a=>{
+      if (a.updatePlaybackRate) a.updatePlaybackRate(rate)
+      else a.playbackRate = rate
+    })
   }
   replay.onclick = () => tour(!building)
   exit.onclick = () => tour(false)
   motion.onclick = () => pause(!paused)
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')tour(false)})
-  document.addEventListener('focusin',interrupt)
-  document.addEventListener('pointerdown',interrupt,{passive:true})
-  document.addEventListener('visibilitychange',()=>{
-    if (document.hidden) interrupt()
-    sync()
+  document.addEventListener('keydown',e=>{
+    if (e.key==='Escape' && (building || intro || effects.size) && !e.target.closest('input,select')) tour(false)
   })
-  reduce.addEventListener('change',e=>pause(e.matches))
-  new ResizeObserver(()=>{
-    if (Math.abs(width-hero.offsetWidth)>.5 || Math.abs(height-hero.offsetHeight)>.5) {
-      interrupt()
-      measure()
+  document.addEventListener('focusin',activate)
+  document.addEventListener('click',activate)
+  function startVisible() {
+    if (document.hidden) {
+      stopWatching()
+      if (intro) for (const animation of intro.animations) {
+        if (animation.playState==='running') animation.pause()
+      }
+    } else {
+      if (!started) {
+        started = true
+        if (!paused && canAnimate && (!location.hash || location.hash==='#top') && window.scrollY<=2) begin()
+      } else if (intro) {
+        for (const animation of intro.animations) if (animation.playState==='paused') animation.play()
+      }
+      watchWork()
     }
-  }).observe(hero)
-  new IntersectionObserver(([entry])=>{
+    sync()
+  }
+  document.addEventListener('visibilitychange',startVisible)
+  window.addEventListener('pageshow',startVisible)
+  const changeMotion = e=>pause(e.matches)
+  if (reduce.addEventListener) reduce.addEventListener('change',changeMotion)
+  else reduce.addListener(changeMotion)
+  function resize() {
+    if (Math.abs(width-hero.offsetWidth)<=.5 && Math.abs(height-hero.offsetHeight)<=.5) return
+    const rotated = Math.abs(width-hero.offsetWidth)>40
+    const elapsed = intro && intro.clock.currentTime
+    finish()
+    stopWatching()
+    measure()
+    if (elapsed!=null && !rotated && visible && !paused && !document.hidden) {
+      begin()
+      for (const animation of intro.animations) animation.currentTime = elapsed
+    }
+    watchWork()
+  }
+  if (typeof ResizeObserver==='function') new ResizeObserver(resize).observe(hero)
+  else window.addEventListener('resize',resize)
+  if (canObserve) new IntersectionObserver(([entry])=>{
     visible = entry.isIntersecting
     exit.hidden = !building || visible
     sync()
   },{rootMargin:'-64px 0px 0px'}).observe(hero)
 
-  options.hidden = false
+  options.hidden = !canAnimate
   motion.hidden = false
-  replay.hidden = !Element.prototype.animate
+  replay.hidden = !canAnimate
   measure()
-  if (!paused && !replay.hidden && !document.hidden && !location.hash && window.scrollY===0) begin()
-  sync()
+  startVisible()
 })()
