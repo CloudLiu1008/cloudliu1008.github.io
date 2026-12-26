@@ -51,7 +51,7 @@ function shell(content, project) {
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/site.css">
   <script defer src="/assets/site.js"></script>
-  ${project?'':'<script defer src="/assets/terrain.js"></script>'}
+  ${project?'':'<script defer src="/assets/terrain.js"></script>\n  <script defer src="/assets/swarm.js"></script>'}
 </head>
 <body id="top">
 <a href="#main" class="skip">跳到正文</a>
@@ -127,14 +127,27 @@ function home(){
   <canvas aria-hidden="true" id="terrain"></canvas>
   <div class="wrap hero-inner">
     <div class="identity"><span></span> KIWI <i></i> 资深全栈工程师 · 独立产品开发者</div>
-    <h1>理解业务，<br><em>交付系统。</em></h1>
+    <h1><span>理解业务，</span><br><em>交付系统。</em></h1>
     <p>从制造车间的 PLC，到仓库里的智能货架，从企业供应链到 AI 招聘平台，我一直在做同一件事——用软件解决真实业务中的问题。</p>
     <div class="hero-links"><a class="btn primary" href="#featured">浏览代表作品 ${icon('down')}</a>
     ${linkOut(trial+'/product','体验 TalentBay','btn')}<a class="text-link" href="#contact">联系我 ${icon('arrow')}</a></div>
-    <div class="map-control"><span>${icon('pin')} 杭州 · HANGZHOU</span><button aria-pressed="false" id="motion" aria-label="暂停动效" title="暂停动效">${icon('pause')}${icon('play')}</button></div>
+    <div class="map-control">
+      <span>${icon('pin')} 杭州 · HANGZHOU</span>
+      <div class="swarm-options" hidden>
+        <label title="光标数量"><select id="cursor-count" aria-label="光标数量">
+          ${each([6,8,12,18,24],n=>`<option value="${n}"${n===24?' selected':''}>${n}</option>`)}
+        </select></label>
+        <label title="绘制速度"><select id="draw-speed" aria-label="绘制速度">
+          <option value="0.5">0.5×</option><option value="0.75" selected>0.75×</option><option value="1">1×</option><option value="1.5">1.5×</option>
+        </select></label>
+      </div>
+      <button hidden id="rebuild" type="button" aria-pressed="false" title="让光标重新绘制首页，向下滚动可继续观看">重绘页面</button>
+      <button hidden type="button" aria-pressed="false" id="motion" aria-label="暂停动效" title="暂停动效">${icon('pause')}${icon('play')}</button>
+    </div>
     <div class="stats">${each([[projects,'项目实践','work'],[cases,'重点案例','featured'],[practices,'跨领域实践','practice']],([arr,label,id])=>`<a href="#${id}"><b>${number(arr.length)}</b>${label}</a>`)}</div>
   </div>
 </section>
+<button hidden type="button" id="exit-rebuild" title="结束重绘 (Esc)">结束重绘 <span aria-hidden="true">×</span></button>
 <div class="wrap">
  <section id="featured">${head(1,'代表作品','Selected work','<a href="#work">全部项目 '+icon('arrow')+'</a>')}
  <div class="grid">${each(cases,feature)}</div></section>

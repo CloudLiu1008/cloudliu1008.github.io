@@ -14,11 +14,20 @@ assert.equal(home.match(/class="row"/g).length,projects.length)
 assert.equal(home.match(/class="practice"/g).length, projects.filter(p=>p.practice).length)
 assert.equal(home.match(/class="feature f/g).length,cases.length)
 assert.equal(cases[0].id,'scm')
+for (const [id,value] of [['cursor-count','24'],['draw-speed','0.75']]) {
+  const select = home.split('<select id="'+id+'"')[1]?.split('</select>')[0] ?? ''
+  assert.deepEqual([...select.matchAll(/<option value="([^"]+)" selected>/g)].map(m=>m[1]),[value],id)
+}
 let links = 0
 for (const path of paths) {
   const html = read('.'+path+'index.html')
   const ids = [...html.matchAll(/ id="(.+?)"/g)].map(m=>m[1])
   assert.equal(new Set(ids).size,ids.length,path+' duplicate id')
+  for (const id of ['terrain','motion','cursor-count','draw-speed','rebuild','exit-rebuild']) {
+    assert.equal(ids.includes(id),path==='/',path+' #'+id)
+  }
+  assert.deepEqual([...html.matchAll(/<script defer src="\/assets\/(\w+)\.js"/g)].map(m=>m[1]),
+    path==='/' ? ['site','terrain','swarm'] : ['site'])
   assert.equal(html.match(/<h1>/g).length,1)
   assert.ok(sitemap.includes('https://cloudliu1008.github.io'+path+'</loc>'))
   assert.ok(!/undefined|\bNaN\b|\u9886\u732b/.test(html),path)

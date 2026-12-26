@@ -22,7 +22,7 @@ const archive = document.querySelector('#archive')
 if (archive) {
   const items = [...archive.children]
   const search = document.querySelector('input[type=search]')
-  const select = document.querySelector('select')
+  const select = document.querySelector('.filters select')
   const reset = document.querySelector('#reset')
   const expand = document.querySelector('#expand')
   const kinds = [...document.querySelectorAll('.kinds button')]
