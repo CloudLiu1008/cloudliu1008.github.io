@@ -10,7 +10,7 @@ const origin = 'https://cloudliu1008.github.io'
 const trial = 'https://119.45.248.237:8443'
 const github = 'https://github.com/cloudliu1008'
 const title = 'Kiwi | 全栈工程师与独立产品开发者'
-const description = 'Kiwi 的个人项目与工程实践，涵盖企业供应链管理、工业物联网、AI 智能体、招聘 SaaS、直播电商及企业数字化系统。'
+const description = 'Kiwi 的个人项目与工程实践，涵盖企业供应链、会员积分小程序、AI 招聘、投标与合同核验、直播电商及工业物联网。'
 const number = i => String(i).padStart(2,'0')
 const headingName = p => p.name.replace('企业级供应链管理系统','<span class="keep">企业级供应链</span><span class="keep">管理系统</span>')
 const page = p => p.featured ? `/projects/${p.id}/` : `/#${p.id}`
@@ -87,16 +87,17 @@ function head(i,title,english,action=''){
 const tags = list => `<ul class="tags">${each(list,t=>`<li>${t}</li>`)}</ul>`
 const status = p=>`<span class="status" data-state="${p.state}">${p.state}</span>`
 function feature(p,i) {
-  const img = p.id==='talentbay' ? 'talentbay-evidence.jpg' : p.id+'.svg'
+  const isTrial = p.id==='talentbay'
+  const img = isTrial ? 'talentbay-evidence.jpg' : p.id+'.svg'
   return `<article class="feature f${i}" id="${p.id}">
   <div class="copy">
     <div class="meta"><b>${number(i+1)}</b> ${p.kind} ${status(p)}</div>
     <h3><a class="stretched" href="${page(p)}">${headingName(p)}</a></h3>
     <p>${p.intro}</p>
-    ${i===0?tags(['SCM','BOM','生产跟单','仓储质检']):''}
-    <div class="actions"><span aria-hidden="true">查看案例 ${icon('arrow')}</span>${i===1?linkOut(trial+'/register','免费试用 30 天'):''}</div>
+    ${p.id==='scm'?tags(['SCM','BOM','生产跟单','仓储质检']):''}
+    <div class="actions"><span aria-hidden="true">查看案例 ${icon('arrow')}</span>${isTrial?linkOut(trial+'/register','免费试用 30 天'):''}</div>
   </div>
-  <div class="art"><img loading="lazy" src="/assets/${img}" alt="${i===1?'虚构简历的原文与评分核对界面':''}"></div>
+  <div class="art"><img loading="lazy" src="/assets/${img}" alt="${isTrial?'虚构简历的原文与评分核对界面':''}"></div>
 </article>`
 }
 function practice(p){
@@ -107,7 +108,7 @@ function practice(p){
 }
 function row(p,i){
  const main=`<span class="no">${number(i+1)}</span><span class="rowtitle">${p.name}<small>${p.subtitle}</small></span><span class="field">${p.fields[0]}</span><span class="kind">${p.kind}</span>${status(p)}`
- const attrs=`class="row" data-kind="${p.kind}" data-fields="${p.fields.join('|')}" data-terms="${[p.intro,p.role,p.summary,...p.stack,...p.fields].join(' ')}"`
+ const attrs=`class="row" data-kind="${p.kind}" data-fields="${p.fields.join('|')}" data-terms="${[p.intro,p.role,p.summary,p.progress,...p.stack,...p.fields].join(' ')}"`
  if(p.featured)return `<a ${attrs} href="${page(p)}">${main} ${icon('out')}</a>`
  return `<details ${attrs} id="${p.id}">
   <summary>${main}<span class="plus" aria-hidden="true"></span></summary>

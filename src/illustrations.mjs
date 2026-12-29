@@ -57,3 +57,27 @@ paint('kiwi-desk',
  times(3,i=>at(319,238-i*45,plate(i===2?lime:teal),1.38))+
  line('M266 148l52 27 60-30M282 142l36 18 44-22M296 134l22 12 28-15',lime)+
  line('M182 145h-44V88M456 148h64v84M176 221H92M459 103l37-37',teal)+dot(138,88)+dot(520,232)+dot(92,221)+dot(496,66)+text(110,64,'RAG')+text(450,266,'INDEX',teal))
+
+// The sliding gauge links the same clause in two editions, with no document data.
+const gold='#ffca73'
+function termSheet(title,changed){
+ const accent=changed?gold:lime
+ const sheet='M0 0H163L196 33V244H0Z'
+ return at(5,6,line(sheet,'#355451','#112022'))+
+  line(sheet,teal,'#132528')+line('M163 0V33H196Z',teal,'#23413f')+
+  text(20,36,title,accent,19)+line('M20 51H175M20 198H175','#385554')+
+  line('M20 71h12m10 0h87m10 0h36M42 86h97M20 158h12m10 0h64m10 0h59M42 173h108','#679993')+
+  line('M15 104H181V140H15Z',accent,changed?'#403526':'#293f2c')+
+  dot(31,122,accent,3)+line('M43 122h46',accent)+
+  line(changed?'M101 118h27v8h-27Z':'M101 118h59v8h-59Z',accent,accent)+
+  line('M20 217h46m9 0h13M147 214h28M147 221h19','#527d78')
+}
+paint('goldruler',
+ line('M49 66V38h28M563 38h28v28M49 294v28h28M563 322h28v-28','#406462')+
+ at(70,56,termSheet('BID',false))+at(374,56,termSheet('CONTRACT',true))+
+ line('M303 31h34v298h-34Z',gold,'#322e23')+
+ times(41,i=>line(`M303 ${58+i*6}h${i%5===0?21:9}`,i%5===0?gold:'#af9160'))+
+ ring(320,44,4,gold)+line('M315 315h10',gold)+
+ line('M251 178h43',lime)+dot(251,178)+line('M346 178h43',gold)+dot(389,178,gold)+
+ line('M286 178l14-18h40l14 18-14 18h-40Z',gold,'#192524')+
+ '<g stroke-width="2.8">'+line('M310 174h20M310 182h20M326 168l-12 20',gold)+'</g>')

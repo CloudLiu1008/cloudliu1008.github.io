@@ -48,6 +48,64 @@
     mark.append(tag)
     return mark
   }
+  // Keep just the recent tip positions. The hero uses local coordinates, and
+  // the portfolio uses document coordinates so scrolling never draws a streak.
+  function trailSurface(parent) {
+    const surface = document.createElement('canvas')
+    surface.className = 'swarm-trails'
+    surface.setAttribute('aria-hidden','true')
+    parent.append(surface)
+    const ctx = surface.getContext('2d')
+    let w,h,dpr
+    function clear() {
+      if (!ctx) return
+      ctx.setTransform(1,0,0,1,0,0)
+      ctx.clearRect(0,0,surface.width,surface.height)
+    }
+    function start(width,height,scroll=0) {
+      if (!ctx) return
+      const scale = Math.min(window.devicePixelRatio || 1,1.6,Math.sqrt(3000000/(width*height)))
+      if (w!==width || h!==height || dpr!==scale) {
+        w=width; h=height; dpr=scale
+        surface.width=Math.round(w*dpr)
+        surface.height=Math.round(h*dpr)
+        surface.style.width=w+'px'
+        surface.style.height=h+'px'
+      } else clear()
+      ctx.setTransform(dpr,0,0,dpr,0,-scroll*dpr)
+      ctx.lineCap='round'
+      ctx.lineJoin='round'
+    }
+    function stroke(pen,now,life,opacity=1) {
+      if (!ctx) return
+      const {points,color,x,y} = pen
+      const last=points[points.length-1]
+      // Break the line on a jump, e.g. a caret returning to the next line.
+      if (last && (now-last.t>180 || Math.hypot(x-last.x,y-last.y)>100)) points.length=0
+      if (!points.length || now-last.t>=14) points.push({x,y,t:now})
+      const limit=mobile.matches?88:148
+      while (points.length && (now-points[0].t>life || Math.hypot(x-points[0].x,y-points[0].y)>limit)) points.shift()
+      const tail=points[0]
+      if (!tail || Math.hypot(x-tail.x,y-tail.y)<1) return
+      const paint=ctx.createLinearGradient(tail.x,tail.y,x,y)
+      paint.addColorStop(0,color+'00')
+      paint.addColorStop(.58,color+'88')
+      paint.addColorStop(1,color)
+      ctx.strokeStyle=paint
+      ctx.beginPath()
+      for (const p of points) ctx.lineTo(p.x+3,p.y+4)
+      ctx.lineTo(x+3,y+4)
+      ctx.globalAlpha=opacity*.15
+      ctx.lineWidth=6
+      ctx.stroke()
+      ctx.globalAlpha=opacity*.9
+      ctx.lineWidth=2
+      ctx.stroke()
+    }
+    return {start,stroke,clear}
+  }
+  const heroTrails = trailSurface(layer)
+  const workTrails = trailSurface(document.body)
   const pens = team.map(([,color],i) => {
     const mark = marker(i)
     const guide = document.createElement('div')
@@ -55,7 +113,7 @@
     guide.style.setProperty('--pen',color)
     guide.hidden = true
     layer.append(guide,mark)
-    return {mark,guide,x:0,y:0}
+    return {mark,guide,x:0,y:0,color,points:[]}
   })
   let paused = reduce.matches, visible = true, building = false, wasPaused = false
   let frame, last, painted, seconds = 0, intro = null
@@ -64,7 +122,8 @@
 
   function configure() {
     const named = width<1000 ? 3 : 6
-    pens.forEach(({mark,guide},i)=>{
+    pens.forEach(({mark,guide,points},i)=>{
+      points.length=0
       mark.hidden = i>=count
       if (mark.hidden) guide.hidden = true
       mark.classList.toggle('assist',i>=named)
@@ -76,8 +135,8 @@
     const phone = mobile.matches
     const [, ,u,v] = team[i]
     const phase = seconds*(.43+(i%4)*.06)+i*2.4
-    const dx = Math.sin(phase)*.022+Math.cos(phase*.6)*.012
-    const dy = Math.cos(phase*.95)*.028
+    const dx = Math.sin(phase*2.1)*.036+Math.cos(phase*.6)*.012
+    const dy = Math.cos(phase*2.25)*.046
     const a = phone ? 12 : textEdge
     const b = width-(phone ? 66 : 82)
     const c = phone ? map.y+38 : 24
@@ -146,6 +205,7 @@
 
   function begin() {
     finish()
+    for (const pen of pens) pen.points.length=0
     const base = hero.getBoundingClientRect()
     const tracks = team.map(()=>[])
     function job(i,selector,start,end,kind) {
@@ -194,6 +254,7 @@
     if (!intro) return
     for (const animation of intro.animations) animation.cancel()
     pens.forEach((pen,i)=>{
+      pen.points.length=0
       pen.guide.hidden = true
       place(pen,...perch(i))
     })
@@ -294,6 +355,7 @@
       painted = now
     }
     const time = intro ? intro.clock.currentTime/1000 : 0
+    heroTrails.start(width,height)
     for (let i=0;i<count;i++) {
       const pen = pens[i]
       if (intro) choreograph(pen,i,time)
@@ -302,12 +364,17 @@
         const k = 1-Math.exp(-(10-(i%6))*dt)
         place(pen,mix(pen.x,x,k),mix(pen.y,y,k))
       }
+      heroTrails.stroke(pen,now,intro || mouse.weight>.08 ? 470 : 1450)
     }
     if (intro && time>=duration-.001) finish()
     frame = requestAnimationFrame(tick)
   }
   function sync() {
     cancelAnimationFrame(frame)
+    if (paused || !visible || document.hidden) {
+      heroTrails.clear()
+      for (const pen of pens) pen.points.length=0
+    }
     motion.setAttribute('aria-pressed',String(paused))
     motion.title = paused?'恢复动效':'暂停动效'
     motion.setAttribute('aria-label',motion.title)
@@ -340,58 +407,121 @@
   const canAnimate = typeof Element.prototype.animate === 'function'
   const canObserve = typeof IntersectionObserver === 'function'
 
-  function ink(node,i,delay) {
-    const rect = node.getBoundingClientRect()
-    busy.add(i)
-    const pen = marker(i)
-    const small = i>=3 || node.matches('.row')
-    if (small) pen.classList.add('assist')
-    const span = Math.min(rect.width,document.documentElement.clientWidth-rect.left-(small?25:76))
-    const box = node.matches('.art,.practice,.filters')
-    const y = rect.top+window.scrollY+rect.height*(box ? .80 : .56)
-    const startY = box ? rect.top+window.scrollY : y-9
-    const x = rect.left
-    const duration = (box ? 1640 : 1280)/rate
-    delay /= rate
-    document.body.append(pen)
-    const scale = mobile.matches ? (small ? .73 : .92) : (small ? .74 : 1)
-    const position = (x,y) => 'translate3d('+x+'px,'+y+'px,0) scale('+scale+')'
-    const movement = pen.animate([
-      {transform:position(x,startY),opacity:0},
-      {transform:position(x+span*.06,startY),opacity:1,offset:.12},
-      {transform:position(x+span,y),opacity:1,offset:.85},
-      {transform:position(x+span,y-14),opacity:0}
-    ],{duration,delay,easing:'ease-in-out',fill:'both'})
-    const content = node.animate(reveal(box?'box':'line'),
-      {duration:duration*.88,delay,easing:'ease-in-out',fill:'backwards'})
+  // One clock per block drives the reveal and its whole crew. Keep the canvas
+  // viewport-sized and stop painting it as soon as the last crew finishes.
+  let workFrame=0
+  function paintWork(now) {
+    const scroll=window.scrollY
+    const viewport=document.documentElement.clientWidth
+    const bottom=innerHeight
+    workTrails.start(viewport,bottom,scroll)
+    for (const [node,pass] of effects) pass.rect=node.getBoundingClientRect()
+    for (const pass of effects.values()) {
+      const {rect}=pass
+      if (rect.bottom<=64 || rect.top>=bottom || !rect.width) pass.clear()
+      else pass.paint(rect,scroll,now,viewport)
+    }
+    workFrame=effects.size ? requestAnimationFrame(paintWork) : 0
+    if (pending.size) drain()
+  }
+
+  function ink(node,slots,delay) {
+    const art=node.matches('.art')
+    const row=node.matches('.row')
+    const box=art || node.matches('.practice')
+    const preferred=art ? 2 : node.matches('.copy') ? 0 : 1
+    const target=art ? 6 : row || node.matches('.heading,.filters') ? 3 : 4
+    const size=Math.min(target-(mobile.matches ? 1 : 0),slots,Math.ceil(count/3))
+    const crew=[]
+    for (let j=0;j<size;j++) {
+      const i=j===0 && !busy.has(preferred) ? preferred :
+        team.findIndex((_,id)=>id<count && !busy.has(id) && (j===0 || id>=3))
+      if (i<0) break
+      busy.add(i)
+      const mark=marker(i)
+      mark.style.opacity=0
+      const named=j===0 && i<3 && !row
+      if (!named) {
+        mark.classList.add('assist')
+        mark.style.setProperty('--heading',((i*31)%71-35)+'deg')
+      }
+      crew.push({i,mark,named,color:team[i][1],points:[]})
+      document.body.append(mark)
+    }
+
+    const duration=box ? 1640 : 1280
+    const content=node.animate(reveal(box?'box':'line'),
+      {duration,delay,easing:'ease-in-out',fill:'backwards'})
+    content.playbackRate=rate
+    function paint(rect,scroll,now,viewport) {
+      const t=clamp((content.currentTime-delay)/duration)
+      if (!t) return
+      const q=content.effect.getComputedTiming().progress
+      if (q==null) return
+      const opacity=clamp(Math.min(t*7,(1-t)*6))
+      const sweep=Math.sin(q*Math.PI)
+      // Helpers extend the two moving edges of an illustration. For text,
+      // stagger the tips across separate baselines along the same reveal.
+      for (let j=0;j<crew.length;j++) {
+        const pen=crew[j]
+        let u=q, v=q
+        if (box) {
+          // Assistants approach from different points along the top and left.
+          const along=[0,.1,.3,.55,.75,.90][j]+.06*Math.sin(4*q+j)
+          const bend=.08*sweep*Math.sin(5*q+pen.i)
+          if (j%2) {
+            u+=bend
+            v=along
+          } else if (j) {
+            u=along
+            v+=bend
+          }
+        } else {
+          u+=([0,-.11,.08,-.04][j]+.04*Math.sin(pen.i))*sweep
+          v=[.53,.1,.91,.35][j]+.055*Math.sin(5*q+pen.i)
+        }
+        pen.x=rect.left+5+u*(rect.width-24)
+        pen.y=rect.top+scroll+4+v*(rect.height-20)
+        if (pen.named) pen.mark.classList.toggle('inward',pen.x>viewport-72)
+        pen.mark.style.transform=at(pen.x,pen.y)
+        pen.mark.style.opacity=opacity
+        workTrails.stroke(pen,now,420,opacity)
+      }
+    }
     function clear() {
       effects.delete(node)
-      busy.delete(i)
-      movement.onfinish = null
-      movement.cancel()
+      content.onfinish=null
       content.cancel()
-      pen.remove()
+      for (const pen of crew) {
+        busy.delete(pen.i)
+        pen.mark.remove()
+      }
+      if (!effects.size) {
+        cancelAnimationFrame(workFrame)
+        workFrame=0
+        workTrails.clear()
+      }
     }
-    effects.set(node,clear)
-    movement.onfinish = () => {
+    effects.set(node,{paint,clear,content})
+    content.onfinish=()=>{
       clear()
       drain()
     }
+    if (!workFrame) workFrame=requestAnimationFrame(paintWork)
   }
 
   function drain() {
     if (!observer || paused || document.hidden) return
-    let n = 0
+    let n=0
     for (const node of pending) {
-      if (busy.size>=Math.min(count,mobile.matches ? 5 : 10)) break
+      if (busy.size>=count) break
+      // Share the chosen cursor budget between all newly visible blocks.
+      const slots=Math.max(1,Math.floor((count-busy.size)/pending.size))
       pending.delete(node)
-      const rect = node.getBoundingClientRect()
+      const rect=node.getBoundingClientRect()
       if (!rect.width || rect.bottom<=65 || rect.top>=innerHeight) continue
-      // Leave focused controls and the destination of a deep link readable.
       if (!node.matches(':focus-within') && !node.closest(':target.row')) {
-        const preferred = node.matches('.art') ? 2 : node.matches('.copy') ? 0 : 1
-        const pen = busy.has(preferred) ? team.findIndex((_,i)=>!busy.has(i)) : preferred
-        ink(node,pen,Math.min(n++,4)*105)
+        ink(node,slots,Math.min(n++,5)*85)
       }
       drawn.add(node)
       observer.unobserve(node)
@@ -401,7 +531,7 @@
     if (observer) observer.disconnect()
     observer = null
     pending.clear()
-    for (const clear of effects.values()) clear()
+    for (const pass of effects.values()) pass.clear()
   }
   function watchWork() {
     if (observer || !canObserve || !canAnimate || paused || document.hidden) return
@@ -448,20 +578,26 @@
     // reveal a control early. A finger moving the page must not stop drawing.
     if (options.contains(e.target) || !e.target.closest('a,button,input,select,summary')) return
     if (hero.contains(e.target) && !e.target.closest('.map-control')) finish()
-    for (const [node,clear] of effects) if (node.contains(e.target)) clear()
+    for (const [node,pass] of effects) if (node.contains(e.target)) pass.clear()
     drain()
   }
   countControl.onchange = () => {
     count = Number(countControl.value)
+    if (busy.size>count) {
+      for (const pass of effects.values()) pass.clear()
+      drain()
+    }
     configure()
     pens.forEach((pen,i)=>place(pen,...perch(i)))
   }
   rateControl.onchange = () => {
     rate = Number(rateControl.value)
-    if (intro) intro.animations.forEach(a=>{
+    const animations=Array.from(effects.values(),pass=>pass.content)
+    if (intro) animations.push(...intro.animations)
+    for (const a of animations) {
       if (a.updatePlaybackRate) a.updatePlaybackRate(rate)
       else a.playbackRate = rate
-    })
+    }
   }
   replay.onclick = () => tour(!building)
   exit.onclick = () => tour(false)

@@ -14,6 +14,21 @@ assert.equal(home.match(/class="row"/g).length,projects.length)
 assert.equal(home.match(/class="practice"/g).length, projects.filter(p=>p.practice).length)
 assert.equal(home.match(/class="feature f/g).length,cases.length)
 assert.equal(cases[0].id,'scm')
+const archive = home.split('<div id="archive">')[1]
+const rows = [...archive.matchAll(/class="rowtitle">([^<]+)<small>/g)].map(m=>m[1])
+assert.deepEqual(rows,projects.map(p=>p.name))
+const features = [...home.matchAll(/<article class="feature f\d+" id="([^"]+)">([\s\S]*?)<\/article>/g)]
+assert.deepEqual(features.map(m=>m[1]),cases.map(p=>p.id))
+for (const [,id,card] of features) {
+  assert.equal(card.includes('免费试用 30 天'),id==='talentbay')
+  assert.equal(card.includes('虚构简历的原文'),id==='talentbay')
+  assert.equal(card.includes('<li>SCM</li>'),id==='scm')
+}
+assert.ok(!home.includes('小程序分阶段验收'))
+assert.ok(features.find(m=>m[1]==='membership')[2].includes('data-state="已上线"'))
+assert.ok(archive.split('href="/projects/membership/">')[1].split('</a>')[0].includes('data-state="已上线"'))
+assert.ok(read('projects/membership/index.html').includes('小程序已上线'))
+assert.ok(read('projects/goldruler/index.html').includes('金尺 GoldRuler'))
 for (const [id,value] of [['cursor-count','24'],['draw-speed','0.75']]) {
   const select = home.split('<select id="'+id+'"')[1]?.split('</select>')[0] ?? ''
   assert.deepEqual([...select.matchAll(/<option value="([^"]+)" selected>/g)].map(m=>m[1]),[value],id)

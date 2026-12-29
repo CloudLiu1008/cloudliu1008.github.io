@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>金尺 GoldRuler | Kiwi</title>
+  <meta name="description" content="同样是质保 36 个月，从到货日还是验收日算起？把投标承诺和合同原文并排核对，找出条款里容易漏看的变化。">
+  <meta name="theme-color" content="#0a1012">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://cloudliu1008.github.io/projects/goldruler/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="金尺 GoldRuler | Kiwi">
+  <meta property="og:description" content="同样是质保 36 个月，从到货日还是验收日算起？把投标承诺和合同原文并排核对，找出条款里容易漏看的变化。">
+  <meta property="og:url" content="https://cloudliu1008.github.io/projects/goldruler/">
+  <meta property="og:image" content="https://cloudliu1008.github.io/assets/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=a44e86d7f2">
+  <script defer src="/assets/site.js?v=86e4f93fa0"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="wrap bar">
+  <a href="/#top" class="brand"><img width="34" height="34" src="/favicon.svg" alt="">Kiwi<span>.</span></a>
+  <nav id="nav" aria-label="主导航">
+    <a href="/#featured">代表作品</a>
+<a href="/#practice">跨领域实践</a>
+<a href="/#work">项目档案</a>
+<a href="/#about">关于我</a>
+<a href="/#contact">联系我</a>
+  </nav>
+  <a class="github" target="_blank" rel="noopener noreferrer" href="https://github.com/cloudliu1008">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg></button>
+</div></header>
+<main id="main"><article class="wrap case">
+ <div class="crumb"><a href="/#featured">← 代表作品</a> / 05 · 独立研发 <span class="status" data-state="本地验证">本地验证</span></div>
+ <div class="case-intro"><div>
+   <h1>金尺 GoldRuler</h1><strong>投标与合同承诺核验系统</strong><p>招标补遗把设备内存从 16 GB 改成了 32 GB，投标团队改了参数表，附件却还写着 16 GB。金尺把同一台设备在不同版本里的要求和承诺并排列出。封标前逐项查漏，签约前再用实际递交稿核对合同。</p>
+
+ </div>
+ <img src="/assets/goldruler.svg" alt="核对招标补遗 → 确认递交稿 → 比对合同条款 → 复核与补件"></div>
+ <dl class="scope"><div><dt>我的工作</dt><dd>开发文档解析、版本对照和人工复核工作台，支持扫描件识别、补件跟进与复核记录导出。</dd></div><div><dt>项目进度</dt><dd>0.1.0 本地验证版，使用脱敏或合成材料测试，尚未进入客户验收。</dd></div></dl>
+ <section><h2>业务流程与架构</h2>
+ <ol class="flow"><li><b>01</b>核对招标补遗</li>
+<li><b>02</b>确认递交稿</li>
+<li><b>03</b>比对合同条款</li>
+<li><b>04</b>复核与补件</li></ol>
+ <p>系统在本地读取 PDF、Word 和表格，扫描件通过 OCR 提取文字。经办人选取原文，按设备和核验项登记。系统按版本排列摘录，标记数值或条件变化，由复核人核实原件并记录处理意见。</p>
+
+ </section>
+ <section><h2>业务难点与实现</h2><div class="breakdown">
+ <div><small>01 /</small><h3>先确定拿哪一版核对</h3><p>封标前，按标包核对招标文件、补遗和投标响应。负责人确认递交稿并冻结版本。进入合同核对时，可以选用这份递交稿，也可以直接以本订单已批准的报价为依据。</p></div>
+<div><small>02 /</small><h3>都是 36 个月，起算日一样吗？</h3><p>投标时承诺从最终验收日起保修，合同却改成从到货日起算。把期限和起算事件分开核对，复核人可以直接对照两边的原句，标出需要澄清的差异。</p></div>
+<div><small>03 /</small><h3>顺着引用找到付款条件</h3><p>条款只写“按附件付款”时，可回查同一版附件，把付款比例、凭证、计费基数和期限放在一起核实。若材料缺失，登记缺件原因与跟进人，补齐后重新核对。</p></div>
+<div><small>04 /</small><h3>让接手的人能查到原文</h3><p>每次复核都保留两侧摘录、判断依据和处理意见。材料换版后，旧意见留在原版本。导出工作簿时，接手的人可以按设备、条款和版本回查每次修改。</p></div>
+ </div></section>
+
+ <section><h2>技术栈</h2><ul class="tags"><li>Python</li>
+<li>FastAPI</li>
+<li>PostgreSQL</li>
+<li>Vue 3</li>
+<li>TypeScript</li>
+<li>RapidOCR</li>
+<li>Docker Compose</li></ul></section>
+ <section><h2>关联项目</h2><div class="related"><a href="/projects/scm/"><h3>企业级供应链管理系统 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>从一件样品到一批大货，把审款、物料、采购、生产、质检与供应商结算串在同一条业务线上。</p></a>
+<a href="/projects/goldsail/"><h3>GoldSail 金帆 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>把三家工厂的报价换算到同一规格，从询盘、单证一路追到实际收款和损益。</p></a></div></section>
+ <nav class="pager" aria-label="案例翻页"><a href="/projects/operations/">← 上一个案例<span>企业经营中台</span></a><a href="/#work">全部项目</a><a href="/projects/kiwi-desk/">下一个案例 →<span>Kiwi Desk</span></a></nav>
+ </article></main>
+<footer id="contact"><div class="wrap">
+  <div class="contact">
+    <h2>联系我<span>.</span></h2>
+    <div><small>EMAIL</small><a href="mailto:kiwi1008@foxmail.com">kiwi1008@foxmail.com</a></div>
+    <div><small>GITHUB</small><a class="" target="_blank" rel="noopener noreferrer" href="https://github.com/cloudliu1008">cloudliu1008 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <div><small>PHONE</small><a href="tel:+8617682307996">+86 176 8230 7996</a></div>
+  </div>
+  <div class="bottom"><span>© Kiwi</span><span lang="en">Talk is cheap. Show me the code.</span><a href="#top">返回顶部 ↑</a></div>
+</div></footer>
+</body></html>
