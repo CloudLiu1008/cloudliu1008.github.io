@@ -29,6 +29,14 @@ assert.ok(features.find(m=>m[1]==='membership')[2].includes('data-state="已上�
 assert.ok(archive.split('href="/projects/membership/">')[1].split('</a>')[0].includes('data-state="已上线"'))
 assert.ok(read('projects/membership/index.html').includes('小程序已上线'))
 assert.ok(read('projects/goldruler/index.html').includes('金尺 GoldRuler'))
+const canvas = projects.find(p=>p.id==='canvas')
+assert.ok(canvas.featured && canvas.kind==='企业项目')
+assert.equal(canvas.state,'已交付 · 持续升级中')
+for (const block of [features.find(m=>m[1]==='canvas')[2],archive.split('href="/projects/canvas/">')[1].split('</a>')[0],read('projects/canvas/index.html')]) {
+  assert.ok(block.includes(`data-state="${canvas.state}"`))
+  assert.ok(block.includes(canvas.name))
+}
+assert.ok(!home.includes('Infinite Canvas，开源项目扩展'))
 for (const [id,value] of [['cursor-count','24'],['draw-speed','0.75']]) {
   const select = home.split('<select id="'+id+'"')[1]?.split('</select>')[0] ?? ''
   assert.deepEqual([...select.matchAll(/<option value="([^"]+)" selected>/g)].map(m=>m[1]),[value],id)

@@ -81,3 +81,43 @@ paint('goldruler',
  line('M251 178h43',lime)+dot(251,178)+line('M346 178h43',gold)+dot(389,178,gold)+
  line('M286 178l14-18h40l14 18-14 18h-40Z',gold,'#192524')+
  '<g stroke-width="2.8">'+line('M310 174h20M310 182h20M326 168l-12 20',gold)+'</g>')
+
+// A cut stone and a lighting reference feed the selected artwork, then two exports.
+const glint=(x,y,s)=>at(x,y,line('M0-11 1.8-2 9 0 1.8 2 0 11-1.8 2-9 0-1.8-2Z','#fff1c1','#fff1c1'),s)
+const pendant=
+ line('M0-79C-24-79-28-121-4-126C16-130 26-103 12-90L7-94C16-108 7-122-3-119C-18-114-15-87 0-87Z','#ffdda1','url(#metal)')+
+ line('M-12-114C-17-105-13-94-10-92M0-81V-65','#fff1bd')+ring(0,-76,6,gold)+
+ times(8,i=>{
+  const r=i%2?44:i%4?62:68
+  return `<g transform="rotate(${45*i})">`+
+   line(`M-10-24 0-${r} 10-24 0-8Z`,gold,'url(#metal)')+
+   line(`M0-${r} 10-24 0-8Z`,'none',i%3?'#ad672b':'#f6b850')+
+   line(`M-10-24 0-${r}`,'#ffefbb')+dot(0,-29,'#ffefbb',1.6)+'</g>'
+ })+
+ ring(0,0,22,gold)+
+ times(8,i=>`<g transform="rotate(${45*i})">`+
+  line('M-7-17 7-17 0 0Z','#80d8ba',['#447e76','#254d49','#185f58','#87debd'][i%4])+'</g>')+
+ line('M-8-4 0-10 8-4 7 6 0 9-7 6Z','#b2ffe0','#277d71')
+paint('canvas',
+ '<defs><linearGradient id="metal" x2="1" y2=".65"><stop stop-color="#af6b32"/><stop offset=".43" stop-color="#fff3b2"/><stop offset="1" stop-color="#e39239"/></linearGradient>'+
+ '<radialGradient id="studio"><stop stop-color="#28534b"/><stop offset="1" stop-color="#102022"/></radialGradient></defs>'+
+ line('M139 100C177 100 172 145 210 145M151 259C182 259 176 211 210 211',teal)+
+ line('M430 145C466 145 453 101 490 101M430 211C472 211 451 264 487 264',lime)+
+ at(35,60,line('M0 0H104V80H0Z',teal,'#142427')+
+  line('M21 33 36 18H68L83 33 52 62Z',gold,'#433521')+
+  line('M21 33H83M36 18 41 33 52 62 63 33 68 18M41 33 52 18 63 33',gold))+
+ at(47,221,line('M0 0H104V76H0Z',teal,'#142427')+
+  dot(74,21,gold,7)+line('M10 62 38 25 57 49 70 38 94 62Z',teal,'#22433f')+
+  line('M23 62 43 41 64 62',lime))+
+ line('M210 41H430V315H210Z',lime,'url(#studio)')+
+ line('M226 77V57h20M394 57h20v20M226 279v20h20M394 299h20v-20','#54867d')+
+ at(320,193,pendant)+glint(268,109,.85)+glint(377,147,.58)+glint(272,249,.52)+
+ at(490,39,line('M0 0H107V124H0Z',teal,'#142427')+
+  line('M10 10H97V80H10Z','#315553','url(#studio)')+at(53,55,pendant,.32)+
+  line('M13 94H67',lime)+line('M13 106H53M77 106H94',teal))+
+ at(487,227,line('M0 0H119V74H0Z',teal,'#142427')+
+  times(9,i=>line(`M${8+i*12} 7h6m-6 60h6`,teal))+
+  line('M0 14H119M0 60H119M23 14V60M96 14V60','#4a807a')+
+  line('M52 24 73 37 52 50Z',lime,lime))+
+ [[139,100],[151,259],[210,145],[210,211],[430,145],[430,211],[490,101],[487,264]]
+  .map(([x,y],i)=>ring(x,y,5,i<2?teal:lime)+dot(x,y,i<2?teal:lime,1.8)).join(''))

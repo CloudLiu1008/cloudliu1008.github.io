@@ -137,7 +137,8 @@ body>.swarm-trails{position:fixed}
 .meta b,.meta svg{color:var(--lime);font-size:16px}
 .status{color:var(--soft);font-size:13px;display:flex;align-items:center;gap:7px}
 .status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mute)}
-.status:is([data-state=已交付],[data-state=运行中],[data-state=已上线]):before{background:#8ae5a8}
+.status:is([data-state^=已交付],[data-state=运行中],[data-state=已上线]):before{background:#8ae5a8}
+.state-note{white-space:nowrap}
 .status:is([data-state=公开测试],[data-state=持续迭代]):before{background:#7cc9ff}
 .status:is([data-state=阶段验收],[data-state=待验收]):before{background:#edc681}
 .meta .status{margin-left:auto}
@@ -222,6 +223,21 @@ figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 .pager{justify-content:space-between;margin:60px 0 0;border-top:1px solid var(--line);padding-top:32px;font-size:14px}
 .pager a:last-child{text-align:right}
 .pager span{display:block;color:var(--ink);font-size:18px;margin-top:6px}
+/* Keep the final row balanced after the full-width introductory case. */
+@media(min-width:1000px){
+ .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .feature:not(.f0){grid-column:span 3}
+ .grid:has(>.feature:last-child:nth-child(even))>.feature:nth-last-child(-n+3){grid-column:span 2}
+ .grid:has(>.feature:last-child:nth-child(even))>.feature:nth-last-child(-n+3) .art{height:clamp(154px,15vw,220px)}
+}
+@media(min-width:681px) and (max-width:999px){
+ .feature:last-child:nth-child(even){grid-column:1/-1;flex-direction:row-reverse}
+ .feature:last-child:nth-child(even) .art{width:46%;height:auto;border:0}
+}
+@media(max-width:1080px){
+ .row .state-note{display:block;font-size:12px;color:var(--mute)}
+ .row .state-note span{display:none}
+}
 @media(max-width:1100px){
  .wrap{width:90%}
  .bar{gap:24px}
@@ -344,6 +360,9 @@ figcaption{font-size:14px;color:var(--mute);margin-top:10px}
  .map-control span{display:none}
 }
 @media(max-width:365px){
+ .crumb{gap:6px;font-size:12px}
+ .crumb .status:before{display:none}
+ .case h1{font-size:30px}
  .swarm-options select{width:66px}
  .swarm-options #cursor-count{width:57px}
  #rebuild{padding:0 9px}

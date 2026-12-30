@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>电商 AIGC 无限画布 | Kiwi</title>
+  <meta name="description" content="设计师用商品原片和模特图制作 AI 样片。核对材质、佩戴位置和光影后，再批量制作套图。选好的图可以直接排成详情页或编成视频分镜。">
+  <meta name="theme-color" content="#0a1012">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://cloudliu1008.github.io/projects/canvas/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="电商 AIGC 无限画布 | Kiwi">
+  <meta property="og:description" content="设计师用商品原片和模特图制作 AI 样片。核对材质、佩戴位置和光影后，再批量制作套图。选好的图可以直接排成详情页或编成视频分镜。">
+  <meta property="og:url" content="https://cloudliu1008.github.io/projects/canvas/">
+  <meta property="og:image" content="https://cloudliu1008.github.io/assets/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v=8ac9d94fe0">
+  <script defer src="/assets/site.js?v=86e4f93fa0"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="wrap bar">
+  <a href="/#top" class="brand"><img width="34" height="34" src="/favicon.svg" alt="">Kiwi<span>.</span></a>
+  <nav id="nav" aria-label="主导航">
+    <a href="/#featured">代表作品</a>
+<a href="/#practice">跨领域实践</a>
+<a href="/#work">项目档案</a>
+<a href="/#about">关于我</a>
+<a href="/#contact">联系我</a>
+  </nav>
+  <a class="github" target="_blank" rel="noopener noreferrer" href="https://github.com/cloudliu1008">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg></button>
+</div></header>
+<main id="main"><article class="wrap case">
+ <div class="crumb"><a href="/#featured">← 代表作品</a> / 03 · 企业项目 <span class="status" data-state="已交付 · 持续升级中"><span>已交付<span class="state-note"><span> · </span>持续升级中</span></span></span></div>
+ <div class="case-intro"><div>
+   <h1>电商 AIGC 无限画布</h1><strong>商品套图、详情页与分镜视频</strong><p>一对耳坠从白底图换到模特佩戴图，耳针要对准耳孔，金属高光要跟着主光走。设计师把商品原片、拍摄方案和候选图放在同一张画布上。审核人可以对照原图看细节，也能查到每一版用了哪些素材和参数。</p>
+
+ </div>
+ <img src="/assets/canvas.svg" alt="商品建档与参考图 → 拍摄方案与样张审核 → 批量制作与选片 → 详情页与分镜视频"></div>
+ <dl class="scope"><div><dt>我的工作</dt><dd>基于开源项目 Infinite Canvas 二次开发，负责商品档案与画布、拍摄方案、批量任务、质检选片、详情页和视频导出。</dd></div><div><dt>项目进度</dt><dd>已交付，持续升级中。近期重点完善珠宝佩戴图的生成参数、局部精修和光影复核。</dd></div></dl>
+ <section><h2>业务流程与架构</h2>
+ <ol class="flow"><li><b>01</b>商品建档与参考图</li>
+<li><b>02</b>拍摄方案与样张审核</li>
+<li><b>03</b>批量制作与选片</li>
+<li><b>04</b>详情页与分镜视频</li></ol>
+ <p>React 工作空间管理项目、成员和费用，画布保存素材节点及其连接关系。FastAPI 服务按镜头记录商品档案版本、参考图顺序和生成参数。Pillow 负责本地合成与排版，PyAV 处理视频片段和导出。</p>
+
+ </section>
+ <section><h2>业务难点与实现</h2><div class="breakdown">
+ <div><small>01 /</small><h3>一张图里有多件商品</h3><p>模特同时穿着印花上衣、戴着戒指，两件商品可以关联同一张参考图。预检时分别核对面料、印花和金属材质。若戒指选的是右手无名指，文字却要求戴在左手，系统会在提交前提示冲突。</p></div>
+<div><small>02 /</small><h3>耳针如何对准耳孔</h3><p>保留原片，沿耳饰外沿和镂空处提取透明层，再在商品图和模特图上分别标出耳针与耳孔。没有可靠的尺寸参照时，只调整相对构图。更换模特底图后，重新标定佩戴位置。</p></div>
+<div><small>03 /</small><h3>先审一张，再做整套</h3><p>每个镜头单独选参考图、布光和模型，提交前核对最终提示词和预估费用。每批最多安排 12 套方案、合计 64 张图。每套先出一张样片，核对主光、金属高光、阴影和遮挡，通过后再制作余图。</p></div>
+<div><small>04 /</small><h3>修阴影时保护商品细节</h3><p>用画笔圈出要压暗、提亮或柔化的区域，再标出需要保护的镶嵌和轮廓。两处重叠时优先保护细节。拖动滑杆核对修复前后变化，修复版另存、单独复核，原图随时可用。</p></div>
+<div><small>05 /</small><h3>同一版选片，两种用途</h3><p>选中的图片可以配合表格导入的商品资料排成多页详情，逐页导出 PNG 或整套打包。也可以编排分镜，调整每镜时长和运镜，混入本地视频后导出静音 MP4。替换一个镜头时，其余片段可以复用。</p></div>
+<div><small>06 /</small><h3>设计和审核如何交接</h3><p>项目负责人分别授予设计和审核权限。审核人逐项记录判断，设计师从通过复核的版本里选片。重开项目后可接着查看批次进度，按项目或发起人核对任务与费用。</p></div>
+ </div></section>
+
+ <section><h2>技术栈</h2><ul class="tags"><li>Python</li>
+<li>FastAPI</li>
+<li>SQLite</li>
+<li>React</li>
+<li>JavaScript</li>
+<li>Pillow</li>
+<li>PyAV</li>
+<li>ComfyUI</li></ul></section>
+ <section><h2>关联项目</h2><div class="related"><a href="/projects/operations/"><h3>企业经营中台 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>从直播排期到场次复盘，用桌面采集补齐报表，让员工在钉钉内查询自己有权查看的经营数据。</p></a>
+<a href="/projects/membership/"><h3>会员积分小程序 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h3><p>会员在微信里查直播排期、签到、用积分兑换商品。小程序已上线，运营团队可以追踪每笔积分的来源和去向。</p></a></div></section>
+ <nav class="pager" aria-label="案例翻页"><a href="/projects/membership/">← 上一个案例<span>会员积分小程序</span></a><a href="/#work">全部项目</a><a href="/projects/talentbay/">下一个案例 →<span>TalentBay 才湾</span></a></nav>
+ </article></main>
+<footer id="contact"><div class="wrap">
+  <div class="contact">
+    <h2>联系我<span>.</span></h2>
+    <div><small>EMAIL</small><a href="mailto:kiwi1008@foxmail.com">kiwi1008@foxmail.com</a></div>
+    <div><small>GITHUB</small><a class="" target="_blank" rel="noopener noreferrer" href="https://github.com/cloudliu1008">cloudliu1008 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <div><small>PHONE</small><a href="tel:+8617682307996">+86 176 8230 7996</a></div>
+  </div>
+  <div class="bottom"><span>© Kiwi</span><span lang="en">Talk is cheap. Show me the code.</span><a href="#top">返回顶部 ↑</a></div>
+</div></footer>
+</body></html>
